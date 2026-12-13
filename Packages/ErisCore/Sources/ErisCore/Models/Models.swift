@@ -7,6 +7,8 @@ public struct Message: Identifiable, Codable, Equatable, Sendable {
     public let timestamp: Date
     public let isAudioTranscript: Bool
     public var plan: DecomposedPlan?
+    /// Hata bildirimi olan asistan mesajları yapay zekâya geçmiş olarak gönderilmez.
+    public var isError: Bool
     
     public enum Role: String, Codable, Sendable {
         case user
@@ -15,13 +17,30 @@ public struct Message: Identifiable, Codable, Equatable, Sendable {
         case tool
     }
     
-    public init(id: UUID = UUID(), role: Role, content: String, timestamp: Date = Date(), isAudioTranscript: Bool = false, plan: DecomposedPlan? = nil) {
+    public init(id: UUID = UUID(), role: Role, content: String, timestamp: Date = Date(), isAudioTranscript: Bool = false, plan: DecomposedPlan? = nil, isError: Bool = false) {
         self.id = id
         self.role = role
         self.content = content
         self.timestamp = timestamp
         self.isAudioTranscript = isAudioTranscript
         self.plan = plan
+        self.isError = isError
+    }
+    
+    private enum CodingKeys: String, CodingKey {
+        case id, role, content, timestamp, isAudioTranscript, plan, isError
+    }
+    
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.decode(UUID.self, forKey: .id)
+        self.role = try container.decode(Role.self, forKey: .role)
+        self.content = try container.decode(String.self, forKey: .content)
+        self.timestamp = try container.decodeIfPresent(Date.self, forKey: .timestamp) ?? Date()
+        self.isAudioTranscript = try container.decodeIfPresent(Bool.self, forKey: .isAudioTranscript) ?? false
+        self.plan = try container.decodeIfPresent(DecomposedPlan.self, forKey: .plan)
+        // Eski kayıtlarla geriye dönük uyumluluk
+        self.isError = try container.decodeIfPresent(Bool.self, forKey: .isError) ?? false
     }
 }
 

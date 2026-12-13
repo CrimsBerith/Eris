@@ -338,8 +338,21 @@ struct IOSChatView: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel(appState.isListening ? L10n.tapToStop : L10n.tapToSpeak)
                 
-                // Gönder Butonu (Yalnızca metin varsa)
-                if !appState.inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                // Durdur Butonu (yanıt akarken)
+                if appState.isGenerating {
+                    Button(action: {
+                        ErisHaptics.medium()
+                        appState.stopGenerating()
+                    }) {
+                        Image(systemName: "stop.circle.fill")
+                            .font(.system(size: 32))
+                            .foregroundColor(ErisTheme.bronzeHighlight)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Yanıtı durdur")
+                    .transition(.scale.combined(with: .opacity))
+                } else if !appState.inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    // Gönder Butonu (Yalnızca metin varsa)
                     Button(action: {
                         ErisHaptics.medium()
                         appState.sendUserMessage(appState.inputText)
