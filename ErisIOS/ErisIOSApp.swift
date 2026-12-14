@@ -56,7 +56,7 @@ final class ErisIOSState: ErisChatSession {
     @Published var marineInfo = ExternalDataService.shared.getMarineWeather()
     @Published var marketItems = ExternalDataService.shared.getMarketSummary()
     
-    override init() {
+    init() {
         super.init()
         
         if !UserDefaults.standard.bool(forKey: "hasSeenOnboarding") {
@@ -86,6 +86,7 @@ final class ErisIOSState: ErisChatSession {
         }
         
         if UserDefaults.standard.bool(forKey: "sampleDataForScreenshots") {
+            self.persistsChat = false
             self.messages = [
                 Message(role: .user, content: "Hey Eris, bugünkü planlarımız nedir?"),
                 Message(role: .assistant, content: "Günaydın. Bugün saat 11:00'de Nişantaşı atölyesinde drapaj ve kumaş incelemen, 14:30'da İpek tedarikçisi görüşmen var. Hava 21°C ve açık."),

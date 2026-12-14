@@ -4,9 +4,35 @@ import UserNotifications
 public final class MorningBriefingService: @unchecked Sendable {
     public static let shared = MorningBriefingService()
     
-    public var isBriefingEnabled: Bool = true
-    public var briefingHour: Int = 8
-    public var briefingMinute: Int = 30
+    private static let enabledKey = "eris_morning_briefing_enabled"
+    private static let hourKey = "eris_morning_briefing_hour"
+    private static let minuteKey = "eris_morning_briefing_minute"
+
+    /// Kullanıcının tercihi kalıcıdır (UserDefaults); varsayılan açık, 08:30.
+    public var isBriefingEnabled: Bool {
+        get { UserDefaults.standard.object(forKey: Self.enabledKey) as? Bool ?? true }
+        set { UserDefaults.standard.set(newValue, forKey: Self.enabledKey) }
+    }
+    public var briefingHour: Int {
+        get { UserDefaults.standard.object(forKey: Self.hourKey) as? Int ?? 8 }
+        set { UserDefaults.standard.set(min(max(newValue, 0), 23), forKey: Self.hourKey) }
+    }
+    public var briefingMinute: Int {
+        get { UserDefaults.standard.object(forKey: Self.minuteKey) as? Int ?? 30 }
+        set { UserDefaults.standard.set(min(max(newValue, 0), 59), forKey: Self.minuteKey) }
+    }
+
+    /// Brifingi açar/kapatır; açılırken bildirim izni ister ve günlük bildirimi kurar.
+    @discardableResult
+    public func setBriefingEnabled(_ enabled: Bool) async -> Bool {
+        isBriefingEnabled = enabled
+        var granted = true
+        if enabled {
+            granted = await requestNotificationPermission()
+        }
+        scheduleDailyBriefing()
+        return granted
+    }
     
     private init() {}
     

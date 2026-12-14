@@ -9,7 +9,9 @@ import SwiftUI
 @MainActor
 open class ErisChatSession: ObservableObject {
     // MARK: - Sohbet
-    @Published public var messages: [Message] = []
+    @Published public var messages: [Message] = [] {
+        didSet { scheduleSave() }
+    }
     @Published public var inputText: String = ""
     @Published public var isThinking: Bool = false
     /// Yapay zekâ yanıtı üretiliyor mu (akış sürerken true). Durdur düğmesini gösterir.
@@ -33,20 +35,44 @@ open class ErisChatSession: ObservableObject {
     @Published public var memories: [ErisMemoryRecord] = []
 
     private var generationTask: Task<Void, Never>?
+    private var saveTask: Task<Void, Never>?
+    private let chatStore: ErisChatStore
+    /// Sohbetin diske yazılıp yazılmayacağı (ekran görüntüsü örnek verisinde kapatılır).
+    public var persistsChat: Bool = true
 
     /// Yeni ya da temizlenmiş sohbetin ilk mesajı.
     public static let greeting = "Eris hazır. Dinliyorum."
 
-    public init() {
+    public init(chatStore: ErisChatStore = .shared) {
+        self.chatStore = chatStore
         self.memories = ErisMemoryDatabase.shared.getAllMemories()
-        self.messages = [Message(role: .assistant, content: Self.greeting)]
+        let saved = chatStore.load()
+        self.messages = saved.isEmpty ? [Message(role: .assistant, content: Self.greeting)] : saved
         setupVoiceCallbacks()
+        MorningBriefingService.shared.scheduleDailyBriefing()
 
         ErisSyncService.shared.pullFromCloud()
         ErisSyncService.shared.onSyncUpdated = { [weak self] in
             Task { @MainActor [weak self] in
                 self?.refreshMemories()
             }
+        }
+    }
+
+    // MARK: - Kalıcılık
+
+    /// Akış sırasında her harfte diske yazmamak için kısa bir gecikmeyle kaydeder.
+    private func scheduleSave() {
+        guard persistsChat else { return }
+        saveTask?.cancel()
+        let snapshot = messages
+        let store = chatStore
+        saveTask = Task {
+            try? await Task.sleep(nanoseconds: 600_000_000)
+            guard !Task.isCancelled else { return }
+            await Task.detached(priority: .utility) {
+                store.save(snapshot)
+            }.value
         }
     }
 
@@ -271,11 +297,7 @@ open class ErisChatSession: ObservableObject {
 
         case .calendarEvent(let title, let start, let end, let dateStr):
             messages.append(Message(role: .user, content: trimmed))
-            pendingApproval = PendingAction(
-                actionType: .calendarWrite,
-                summary: "\(title) — Tarih: \(dateStr)",
-                payloadJson: "{\"title\": \"\(title)\", \"start\": \(start.timeIntervalSince1970), \"end\": \(end.timeIntervalSince1970)}"
-            )
+            pendingApproval = ErisCalendarDraft(title: title, start: start, end: end, dateLabel: dateStr).makePendingAction()
             messages.append(Message(role: .assistant, content: "Takvim kaydı hazır (\(title), \(dateStr)). Onaylıyor musun?"))
             speak("Takvim kaydını hazırladım. Onaylıyor musun?")
             return
@@ -435,15 +457,33 @@ open class ErisChatSession: ObservableObject {
             messages.append(Message(role: .assistant, content: "Onaylandı. '\(title)' Notlar & Dosyalar kasana kaydedildi."))
             speak("Onaylandı. Bilgi kasanıza eklendi.")
         } else if action.actionType == .calendarWrite {
-            _ = try? CalendarCapability.shared.createEvent(
-                title: action.summary,
-                start: Date().addingTimeInterval(3600),
-                end: Date().addingTimeInterval(7200)
-            )
-            messages.append(Message(role: .assistant, content: "Onaylandı. Ajandana ekledim: \(action.summary)"))
-            speak("Onaylandı. Ajandana ekledim.")
+            pendingApproval = nil
+            guard let draft = ErisCalendarDraft.from(action) else {
+                messages.append(Message(role: .assistant, content: "Takvim kaydının bilgileri okunamadı, etkinlik eklenmedi. Tarihi yeniden söyler misin?", isError: true))
+                return
+            }
+            Task { [weak self] in
+                await self?.writeCalendarEvent(draft)
+            }
+            return
         }
         pendingApproval = nil
+    }
+
+    /// Onaylanan takvim kaydını ayrıştırılan başlık, başlangıç ve bitişle yazar; hata olursa kullanıcıya söyler.
+    private func writeCalendarEvent(_ draft: ErisCalendarDraft) async {
+        let granted = await CalendarCapability.shared.requestAccess()
+        guard granted else {
+            messages.append(Message(role: .assistant, content: "Takvime erişim izni yok, etkinlik eklenmedi. Ayarlar'dan Eris'e takvim izni verebilirsin.", isError: true))
+            return
+        }
+        do {
+            _ = try CalendarCapability.shared.createEvent(title: draft.title, start: draft.start, end: draft.end)
+            messages.append(Message(role: .assistant, content: "Onaylandı. Ajandana ekledim: \(draft.title), \(draft.dateLabel)."))
+            speak("Onaylandı. Ajandana ekledim.")
+        } catch {
+            messages.append(Message(role: .assistant, content: "Etkinlik takvime yazılamadı: \(error.localizedDescription)", isError: true))
+        }
     }
 
     public func rejectPendingAction() {
