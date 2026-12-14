@@ -678,19 +678,19 @@ struct MainWindowView: View {
                                     .foregroundColor(ErisTheme.coldGray)
                                 
                                 HStack {
-                                    Text("\(Int(appState.marineInfo.airTempCelsius))°C")
+                                    Text(appState.marineInfo.airTempText)
                                         .font(.title3).bold()
                                         .foregroundColor(ErisTheme.coldWhite)
                                     Spacer()
                                     VStack(alignment: .trailing, spacing: 2) {
-                                        Text(appState.marineInfo.windDirection)
+                                        Text(appState.marineInfo.isLive ? appState.marineInfo.windDirection : "Rüzgar")
                                             .font(.caption2).foregroundColor(ErisTheme.coldGray)
-                                        Text("\(String(format: "%.1f", appState.marineInfo.windSpeedKnots)) kts")
+                                        Text(appState.marineInfo.isLive ? "\(String(format: "%.1f", appState.marineInfo.windSpeedKnots)) kts" : "—")
                                             .font(.caption).bold().foregroundColor(ErisTheme.coldWhite)
                                     }
                                 }
                                 
-                                Text("Deniz: \(appState.marineInfo.seaCondition) (\(String(format: "%.1f", appState.marineInfo.waveHeightMeters))m)")
+                                Text(appState.marineInfo.seaText)
                                     .font(.caption2)
                                     .foregroundColor(ErisTheme.coldGray)
                             }

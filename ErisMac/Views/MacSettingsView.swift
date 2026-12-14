@@ -120,6 +120,16 @@ struct GeneralSettingsTab: View {
                     .foregroundColor(ErisTheme.coldGray)
             }
             
+            Section(header: Text("Hava Durumu").font(.headline)) {
+                WeatherLocationSettingsView { location in
+                    appState.marineInfo = .placeholder(for: location)
+                    Task {
+                        let live = await ExternalDataService.shared.fetchLiveMarineWeather()
+                        appState.marineInfo = live
+                    }
+                }
+            }
+            
             Section(header: Text("Sabah Brifingi").font(.headline)) {
                 Text("Her sabah saat 08:30'da günün takvimini, hava durumunu, piyasaları ve kasanızdaki önemli notları sesli özetler.")
                     .font(.caption)

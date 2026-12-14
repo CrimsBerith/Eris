@@ -257,17 +257,26 @@ public final class ErisLifeOSEngine: Sendable {
         // 2.8 Hava Durumu & Deniz Raporu (Bölüm 31 & 32)
         if (lower.contains("hava") || lower.contains("deniz") || lower.contains("rüzgar") || lower.contains("dalga") || lower.contains("marine") || lower.contains("sıcaklık")) && (lower.contains("rapor") || lower.contains("durum") || lower.contains("nasıl") || lower.contains("kaç derece") || lower.contains("ver") || lower.contains("göster")) {
             let info = ExternalDataService.shared.getMarineWeather()
-            var reply = "🌊 Deniz & Hava Durumu Raporu (\(info.location)):\n\n"
-            reply += "🌡️ Hava Sıcaklığı: \(Int(info.airTempCelsius))°C\n"
-            reply += "🌊 Deniz Suyu: \(Int(info.seaTempCelsius))°C • Durum: \(info.seaCondition)\n"
+            guard info.isLive else {
+                return .marineWeatherSummary(
+                    reply: "\(info.location) için hava verisini henüz alamadım. İnternet bağlantısını kontrol edip biraz sonra tekrar sorabilirsin.",
+                    spokenReply: "Hava verisini henüz alamadım."
+                )
+            }
+            var reply = "🌊 Hava & Deniz Durumu (\(info.location)):\n\n"
+            reply += "🌡️ Hava Sıcaklığı: \(info.airTempText)\n"
             reply += "💨 Rüzgar: \(String(format: "%.1f", info.windSpeedKnots)) knot (\(info.windDirection))\n"
-            reply += "〰️ Dalga Yüksekliği: \(String(format: "%.1f", info.waveHeightMeters)) m\n"
+            if info.hasSeaData {
+                reply += "🌊 Deniz Suyu: \(Int(info.seaTempCelsius.rounded()))°C • Durum: \(info.seaCondition)\n"
+                reply += "〰️ Dalga Yüksekliği: \(String(format: "%.1f", info.waveHeightMeters)) m\n"
+            }
             if let warn = info.warning {
                 reply += "\n⚠️ Uyarı: \(warn)"
             }
+            let seaSpoken = info.hasSeaData ? ", deniz \(info.seaCondition.lowercased())" : ""
             return .marineWeatherSummary(
                 reply: reply,
-                spokenReply: "\(info.location) bölgesinde hava \(Int(info.airTempCelsius)) derece, deniz \(info.seaCondition) ve rüzgar \(Int(info.windSpeedKnots)) knot."
+                spokenReply: "\(info.location) bölgesinde hava \(Int(info.airTempCelsius.rounded())) derece\(seaSpoken), rüzgar \(Int(info.windSpeedKnots)) knot."
             )
         }
         

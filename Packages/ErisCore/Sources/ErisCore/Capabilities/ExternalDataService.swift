@@ -18,6 +18,21 @@ public struct MarketItem: Identifiable, Codable, Sendable {
     }
 }
 
+/// Hava ve deniz bilgisi için kullanıcının seçtiği konum.
+public struct ErisWeatherLocation: Codable, Equatable, Hashable, Sendable {
+    public var name: String
+    public var latitude: Double
+    public var longitude: Double
+
+    public init(name: String, latitude: Double, longitude: Double) {
+        self.name = name
+        self.latitude = latitude
+        self.longitude = longitude
+    }
+
+    public static let istanbul = ErisWeatherLocation(name: "İstanbul", latitude: 41.0082, longitude: 28.9784)
+}
+
 public struct MarineWeatherInfo: Codable, Sendable {
     public let location: String
     public let seaCondition: String
@@ -27,8 +42,12 @@ public struct MarineWeatherInfo: Codable, Sendable {
     public let seaTempCelsius: Double
     public let airTempCelsius: Double
     public let warning: String?
-    
-    public init(location: String = "Kalamış / Kadıköy, İstanbul", seaCondition: String = "Sakin / Çırpıntılı", windSpeedKnots: Double = 9.4, windDirection: String = "Poyraz (KKB)", waveHeightMeters: Double = 0.4, seaTempCelsius: Double = 21.0, airTempCelsius: Double = 23.5, warning: String? = nil) {
+    /// Canlı verinin alındığı an. `nil` ise henüz gerçek veri yok; ekranlar rakam yerine "—" gösterir.
+    public let updatedAt: Date?
+    /// Deniz verisi (dalga, su sıcaklığı) yalnızca kıyı konumlarında gelir.
+    public let hasSeaData: Bool
+
+    public init(location: String = ErisWeatherLocation.istanbul.name, seaCondition: String = "", windSpeedKnots: Double = 0, windDirection: String = "", waveHeightMeters: Double = 0, seaTempCelsius: Double = 0, airTempCelsius: Double = 0, warning: String? = nil, updatedAt: Date? = nil, hasSeaData: Bool = false) {
         self.location = location
         self.seaCondition = seaCondition
         self.windSpeedKnots = windSpeedKnots
@@ -37,44 +56,124 @@ public struct MarineWeatherInfo: Codable, Sendable {
         self.seaTempCelsius = seaTempCelsius
         self.airTempCelsius = airTempCelsius
         self.warning = warning
+        self.updatedAt = updatedAt
+        self.hasSeaData = hasSeaData
+    }
+
+    /// Veri gelmeden önce gösterilen boş kayıt.
+    public static func placeholder(for location: ErisWeatherLocation) -> MarineWeatherInfo {
+        MarineWeatherInfo(location: location.name)
+    }
+
+    public var isLive: Bool { updatedAt != nil }
+
+    public var airTempText: String {
+        isLive ? "\(Int(airTempCelsius.rounded()))°C" : "—°C"
+    }
+
+    public var windText: String {
+        isLive ? "\(windDirection) \(String(format: "%.1f", windSpeedKnots)) kts" : "—"
+    }
+
+    public var seaText: String {
+        guard isLive else { return "Hava verisi henüz alınamadı" }
+        guard hasSeaData else { return "Bu konum için deniz verisi yok" }
+        return "Deniz: \(seaCondition) (\(String(format: "%.1f", waveHeightMeters)) m)"
     }
 }
 
 public final class ExternalDataService: @unchecked Sendable {
     public static let shared = ExternalDataService()
     
-    public var customSymbols: [String] = ["BIST100", "USDTRY", "EURTRY", "XAUUSD", "BTC"]
-    public var marineLocation: String = "Kalamış / İstanbul"
-    
+    /// Yalnızca canlı kaynağı olan semboller gösterilir; uydurma yedek fiyat yoktur.
+    public static let liveSymbols: [(symbol: String, name: String)] = [
+        ("USDTRY", "Dolar / TL"),
+        ("EURTRY", "Euro / TL"),
+        ("BTC", "Bitcoin")
+    ]
+
+    private static let locationKey = "eris_weather_location"
+
     private let urlSession: URLSession = {
         let config = URLSessionConfiguration.default
         config.timeoutIntervalForRequest = 8
         config.timeoutIntervalForResource = 12
         return URLSession(configuration: config)
     }()
-    
+
     private let lock = NSLock()
-    private var cachedMarket: [MarketItem] = [
-        MarketItem(symbol: "BIST100", name: "Borsa İstanbul", price: "9,840.50", change: "+%1.12", isPositive: true),
-        MarketItem(symbol: "USDTRY", name: "Dolar / TL", price: "34.18", change: "+%0.08", isPositive: false),
-        MarketItem(symbol: "EURTRY", name: "Euro / TL", price: "38.22", change: "+%0.15", isPositive: false),
-        MarketItem(symbol: "XAUUSD", name: "Gram / Ons Altın", price: "$2,654.80", change: "+%0.74", isPositive: true),
-        MarketItem(symbol: "BTC", name: "Bitcoin", price: "$64,250", change: "+%2.40", isPositive: true)
-    ]
-    
-    private var cachedMarine: MarineWeatherInfo = MarineWeatherInfo(
-        location: "Kalamış / İstanbul",
-        seaCondition: "Sakin - Çırpıntılı",
-        windSpeedKnots: 8.5,
-        windDirection: "Poyraz (KKB)",
-        waveHeightMeters: 0.35,
-        seaTempCelsius: 20.8,
-        airTempCelsius: 23.0,
-        warning: nil
-    )
-    
-    private init() {}
-    
+    private let defaults: UserDefaults
+    private var cachedMarket: [MarketItem]
+    private var cachedMarketUpdatedAt: Date?
+    private var cachedMarine: MarineWeatherInfo
+
+    private convenience init() {
+        self.init(defaults: .standard)
+    }
+
+    init(defaults: UserDefaults) {
+        self.defaults = defaults
+        self.cachedMarket = Self.liveSymbols.map {
+            MarketItem(id: $0.symbol, symbol: $0.symbol, name: $0.name, price: "—", change: "", isPositive: true)
+        }
+        let location = Self.readLocation(from: defaults)
+        self.cachedMarine = .placeholder(for: location)
+    }
+
+    // MARK: - Konum
+
+    private static func readLocation(from defaults: UserDefaults) -> ErisWeatherLocation {
+        guard let data = defaults.data(forKey: locationKey),
+              let location = try? JSONDecoder().decode(ErisWeatherLocation.self, from: data) else {
+            return .istanbul
+        }
+        return location
+    }
+
+    public var weatherLocation: ErisWeatherLocation {
+        Self.readLocation(from: defaults)
+    }
+
+    /// Konumu kaydeder; eski konumun verisi gösterilmesin diye önbellek boşaltılır.
+    public func setWeatherLocation(_ location: ErisWeatherLocation) {
+        if let data = try? JSONEncoder().encode(location) {
+            defaults.set(data, forKey: Self.locationKey)
+        }
+        updateCachedMarine(.placeholder(for: location))
+    }
+
+    /// Open-Meteo şehir araması (ücretsiz, anahtarsız).
+    public func searchLocations(query: String) async -> [ErisWeatherLocation] {
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard trimmed.count >= 2 else { return [] }
+        var components = URLComponents(string: "https://geocoding-api.open-meteo.com/v1/search")
+        components?.queryItems = [
+            URLQueryItem(name: "name", value: trimmed),
+            URLQueryItem(name: "count", value: "8"),
+            URLQueryItem(name: "language", value: "tr"),
+            URLQueryItem(name: "format", value: "json")
+        ]
+        guard let url = components?.url,
+              let (data, response) = try? await urlSession.data(from: url),
+              (response as? HTTPURLResponse)?.statusCode == 200 else { return [] }
+        return Self.parseGeocodingResults(data)
+    }
+
+    static func parseGeocodingResults(_ data: Data) -> [ErisWeatherLocation] {
+        guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let results = json["results"] as? [[String: Any]] else { return [] }
+        return results.compactMap { item in
+            guard let name = item["name"] as? String,
+                  let lat = item["latitude"] as? Double,
+                  let lon = item["longitude"] as? Double else { return nil }
+            let detail = [item["admin1"] as? String, item["country"] as? String]
+                .compactMap { $0 }
+                .filter { !$0.isEmpty && $0 != name }
+            let label = ([name] + detail.prefix(2)).joined(separator: ", ")
+            return ErisWeatherLocation(name: label, latitude: lat, longitude: lon)
+        }
+    }
+
     // MARK: - Senkron Okuma & Yazma Yardımcıları
     public func getMarketSummary() -> [MarketItem] {
         lock.lock()
@@ -94,74 +193,83 @@ public final class ExternalDataService: @unchecked Sendable {
         lock.unlock()
     }
     
-    private func updateCachedMarket(_ updated: [MarketItem]) {
+    private func updateCachedMarket(_ updated: [MarketItem], updatedAt: Date?) {
         lock.lock()
         self.cachedMarket = updated
+        if let updatedAt { self.cachedMarketUpdatedAt = updatedAt }
         lock.unlock()
+    }
+
+    /// Piyasa verisinin en son canlı alındığı an; hiç alınamadıysa `nil`.
+    public var marketUpdatedAt: Date? {
+        lock.lock()
+        defer { lock.unlock() }
+        return cachedMarketUpdatedAt
     }
     
     // MARK: - Canlı Hava & Deniz Durumu (Open-Meteo Ücretsiz API)
     public func fetchLiveMarineWeather() async -> MarineWeatherInfo {
-        // Kalamış Marina koordinatları: 40.978 N, 29.043 E
-        guard let url = URL(string: "https://api.open-meteo.com/v1/forecast?latitude=40.978&longitude=29.043&current=temperature_2m,wind_speed_10m,wind_direction_10m,relative_humidity_2m&wind_speed_unit=kn") else {
+        let location = weatherLocation
+        let lat = String(format: "%.4f", location.latitude)
+        let lon = String(format: "%.4f", location.longitude)
+        guard let url = URL(string: "https://api.open-meteo.com/v1/forecast?latitude=\(lat)&longitude=\(lon)&current=temperature_2m,wind_speed_10m,wind_direction_10m&wind_speed_unit=kn") else {
             return getMarineWeather()
         }
-        
-        do {
-            let (data, response) = try await urlSession.data(from: url)
-            guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200,
-                  let json = try JSONSerialization.jsonObject(with: data) as? [String: Any],
-                  let current = json["current"] as? [String: Any] else {
-                return getMarineWeather()
-            }
-            
-            let temp = current["temperature_2m"] as? Double ?? 22.0
-            let windKnots = current["wind_speed_10m"] as? Double ?? 8.0
-            let windDeg = current["wind_direction_10m"] as? Double ?? 45.0
-            
-            // Rüzgar yönü Türkçe denizcilik terimleri
-            let windDirection = compassDirectionToTurkish(degree: windDeg)
-            
-            // Dalga boyu ve deniz durumu tahmini (knot hızına göre ampirik)
-            let waveMeters: Double
-            let condition: String
-            if windKnots < 5 {
-                waveMeters = 0.15
-                condition = "Liman / Çarşaf gibi"
-            } else if windKnots < 12 {
-                waveMeters = 0.35
-                condition = "Sakin - Hafif Çırpıntılı"
-            } else if windKnots < 20 {
-                waveMeters = 0.8
-                condition = "Dalgalı / Sert Rüzgarlı"
-            } else {
-                waveMeters = 1.6
-                condition = "Kuvvetli Fırtına / Deniz Çıkışı Sakıncalı"
-            }
-            
-            let warning = windKnots >= 20 ? "Kuvvetli rüzgar ve dalga uyarısı! Seyir emniyeti için marina kontrollerini yapın." : nil
-            
-            let updated = MarineWeatherInfo(
-                location: marineLocation,
-                seaCondition: condition,
-                windSpeedKnots: windKnots,
-                windDirection: "\(windDirection) (\(Int(windDeg))°)",
-                waveHeightMeters: waveMeters,
-                seaTempCelsius: max(temp - 2.5, 14.0),
-                airTempCelsius: temp,
-                warning: warning
-            )
-            
-            updateCachedMarine(updated)
-            return updated
-        } catch {
+
+        guard let (data, response) = try? await urlSession.data(from: url),
+              (response as? HTTPURLResponse)?.statusCode == 200,
+              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let current = json["current"] as? [String: Any],
+              let temp = current["temperature_2m"] as? Double,
+              let windKnots = current["wind_speed_10m"] as? Double else {
             return getMarineWeather()
         }
+        let windDeg = current["wind_direction_10m"] as? Double
+
+        // Dalga ve su sıcaklığı Open-Meteo Marine'den; iç kesimlerde boş döner.
+        var waveMeters: Double?
+        var seaTemp: Double?
+        if let marineURL = URL(string: "https://marine-api.open-meteo.com/v1/marine?latitude=\(lat)&longitude=\(lon)&current=wave_height,sea_surface_temperature"),
+           let (marineData, marineResponse) = try? await urlSession.data(from: marineURL),
+           (marineResponse as? HTTPURLResponse)?.statusCode == 200,
+           let marineJSON = try? JSONSerialization.jsonObject(with: marineData) as? [String: Any],
+           let marineCurrent = marineJSON["current"] as? [String: Any] {
+            waveMeters = marineCurrent["wave_height"] as? Double
+            seaTemp = marineCurrent["sea_surface_temperature"] as? Double
+        }
+
+        let condition: String
+        switch waveMeters ?? -1 {
+        case ..<0: condition = ""
+        case ..<0.25: condition = "Çarşaf gibi"
+        case ..<0.6: condition = "Hafif çırpıntılı"
+        case ..<1.25: condition = "Dalgalı"
+        default: condition = "Sert dalgalı"
+        }
+
+        let warning = windKnots >= 20 ? "Kuvvetli rüzgar uyarısı: \(Int(windKnots)) knot." : nil
+        let windDirection = windDeg.map { "\(compassDirectionToTurkish(degree: $0)) (\(Int($0))°)" } ?? ""
+
+        let updated = MarineWeatherInfo(
+            location: location.name,
+            seaCondition: condition,
+            windSpeedKnots: windKnots,
+            windDirection: windDirection,
+            waveHeightMeters: waveMeters ?? 0,
+            seaTempCelsius: seaTemp ?? 0,
+            airTempCelsius: temp,
+            warning: warning,
+            updatedAt: Date(),
+            hasSeaData: waveMeters != nil
+        )
+        updateCachedMarine(updated)
+        return updated
     }
-    
+
     // MARK: - Canlı Piyasa & Döviz Kurları
     public func fetchLiveMarketSummary() async -> [MarketItem] {
         var updatedItems = getMarketSummary()
+        var gotLiveData = false
         
         // 1. Döviz Kurları (Açık Döviz Kuru API)
         if let fxUrl = URL(string: "https://open.er-api.com/v6/latest/USD") {
@@ -171,6 +279,7 @@ public final class ExternalDataService: @unchecked Sendable {
                let rates = json["rates"] as? [String: Any] {
                 
                 if let tryRate = rates["TRY"] as? Double {
+                    gotLiveData = true
                     let formattedUSD = String(format: "%.2f", tryRate)
                     if let idx = updatedItems.firstIndex(where: { $0.symbol == "USDTRY" }) {
                         updatedItems[idx].price = formattedUSD
@@ -195,6 +304,7 @@ public final class ExternalDataService: @unchecked Sendable {
                let btcData = json["bitcoin"] as? [String: Any],
                let usdPrice = btcData["usd"] as? Double {
                 
+                gotLiveData = true
                 let change24h = btcData["usd_24h_change"] as? Double ?? 0.0
                 let isPos = change24h >= 0
                 // Pozitif değerlere "+" öneki ekle, her ikisinde de iki ondalık + % sembolü kullan
@@ -214,7 +324,7 @@ public final class ExternalDataService: @unchecked Sendable {
             }
         }
         
-        updateCachedMarket(updatedItems)
+        updateCachedMarket(updatedItems, updatedAt: gotLiveData ? Date() : nil)
         return updatedItems
     }
     

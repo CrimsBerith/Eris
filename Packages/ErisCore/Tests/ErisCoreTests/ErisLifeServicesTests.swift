@@ -30,33 +30,47 @@ final class ErisLifeServicesTests: XCTestCase {
     }
     
     // MARK: - 3. Vault & Document Expirations (Pillar 8)
-    func testVaultDocumentService() {
-        let service = ErisVaultDocumentService.shared
-        let docs = service.getDocuments()
-        XCTAssertFalse(docs.isEmpty, "Default vault documents (passport, lease, warranties) should exist")
-        
-        let expiring = service.getExpiringDocuments(withinDays: 180)
-        XCTAssertNotNil(expiring)
+    private func tempVaultURL() -> URL {
+        FileManager.default.temporaryDirectory
+            .appendingPathComponent("eris-vault-\(UUID().uuidString)")
+            .appendingPathComponent("vault.json")
     }
-    
+
+    func testVaultStartsEmptyAndPersistsDocuments() {
+        let url = tempVaultURL()
+        let service = ErisVaultDocumentService(fileURL: url)
+        XCTAssertTrue(service.getDocuments().isEmpty, "Kasa örnek belgeyle başlamamalı")
+
+        let doc = VaultDocumentRecord(
+            title: "Pasaport",
+            category: .passportId,
+            expirationDate: Calendar.current.date(byAdding: .month, value: 2, to: Date())
+        )
+        service.addDocument(doc)
+        XCTAssertEqual(service.getExpiringDocuments(withinDays: 180).map(\.id), [doc.id])
+
+        let reloaded = ErisVaultDocumentService(fileURL: url)
+        XCTAssertEqual(reloaded.getDocuments().map(\.id), [doc.id], "Belge yeniden açılışta geri gelmeli")
+
+        reloaded.deleteDocument(id: doc.id)
+        XCTAssertTrue(ErisVaultDocumentService(fileURL: url).getDocuments().isEmpty)
+    }
+
     func testVaultDocumentUpdate() {
-        let service = ErisVaultDocumentService.shared
-        guard var firstDoc = service.getDocuments().first else {
-            XCTFail("At least one document should exist")
-            return
-        }
-        
-        let originalTitle = firstDoc.title
-        firstDoc.title = "Güncellenmiş \(originalTitle)"
-        firstDoc.notes = "Notlar kullanıcı tarafından güncellendi."
-        
-        service.updateDocument(firstDoc)
-        
-        let fetched = service.getDocuments().first(where: { $0.id == firstDoc.id })
-        XCTAssertEqual(fetched?.title, "Güncellenmiş \(originalTitle)")
+        let url = tempVaultURL()
+        let service = ErisVaultDocumentService(fileURL: url)
+        var doc = VaultDocumentRecord(title: "Kira Sözleşmesi", category: .contract)
+        service.addDocument(doc)
+
+        doc.title = "Güncellenmiş Kira Sözleşmesi"
+        doc.notes = "Notlar kullanıcı tarafından güncellendi."
+        service.updateDocument(doc)
+
+        let fetched = ErisVaultDocumentService(fileURL: url).getDocuments().first(where: { $0.id == doc.id })
+        XCTAssertEqual(fetched?.title, "Güncellenmiş Kira Sözleşmesi")
         XCTAssertEqual(fetched?.notes, "Notlar kullanıcı tarafından güncellendi.")
     }
-    
+
     // MARK: - 4. Relationship CRM & Birthdays (Pillar 7)
     func testRelationshipCRMService() {
         let service = ErisRelationshipCRMService.shared

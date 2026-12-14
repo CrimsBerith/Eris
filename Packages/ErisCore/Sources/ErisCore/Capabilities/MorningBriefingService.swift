@@ -77,8 +77,9 @@ public final class MorningBriefingService: @unchecked Sendable {
     public func generateWalkingAgendaBriefing() -> String {
         let todayEvents = CalendarCapability.shared.getTodayEvents()
         let markets = ExternalDataService.shared.getMarketSummary()
-        let usd = markets.first(where: { $0.symbol == "USDTRY" })?.price ?? "34.18"
-        let eur = markets.first(where: { $0.symbol == "EURTRY" })?.price ?? "38.22"
+        let hasMarketData = ExternalDataService.shared.marketUpdatedAt != nil
+        let usd = markets.first(where: { $0.symbol == "USDTRY" })?.price ?? "—"
+        let eur = markets.first(where: { $0.symbol == "EURTRY" })?.price ?? "—"
         let marine = ExternalDataService.shared.getMarineWeather()
         
         // 1. Ajandayı saat saat sırala
@@ -111,7 +112,9 @@ public final class MorningBriefingService: @unchecked Sendable {
         }
         
         // 3. Piyasa & Ekonomi Nabzı
-        let economyUpdate = "Piyasalar: Dolar \(usd), Euro \(eur) seviyesinde."
+        let economyUpdate = hasMarketData ? "Piyasalar: Dolar \(usd), Euro \(eur) seviyesinde." : ""
+        let weatherTR = marine.isLive ? "Hava \(marine.location) tarafında \(Int(marine.airTempCelsius.rounded())) derece, rüzgar \(marine.windDirection)." : ""
+        let weatherEN = marine.isLive ? "Weather in \(marine.location): \(Int(marine.airTempCelsius.rounded()))°C, wind \(marine.windDirection)." : ""
         
         // 4. Hafızadaki Önemli Notlar
         let userMemories = ErisMemoryDatabase.shared.getAllMemories().filter { $0.pinned || $0.category == .preference || $0.category == .fabricCost || $0.category == .designIdea }
@@ -132,7 +135,7 @@ public final class MorningBriefingService: @unchecked Sendable {
                 agendaSection = "Here is today's schedule: " + eventStrings.joined(separator: ", ") + "."
             }
             
-            let economyUpdate = "Market benchmarks: USD/TRY at \(usd), EUR/TRY at \(eur)."
+            let economyUpdate = hasMarketData ? "Market benchmarks: USD/TRY at \(usd), EUR/TRY at \(eur)." : ""
             var memoryNote = ""
             if let top = userMemories.first {
                 memoryNote = " Memory note: \(top.content)"
@@ -143,7 +146,7 @@ public final class MorningBriefingService: @unchecked Sendable {
             \(agendaSection)
             \(agentPerspectiveEN)
             \(economyUpdate)
-            Weather in \(marine.location): \(Int(marine.airTempCelsius))°C, wind \(marine.windDirection).\(memoryNote)
+            \(weatherEN)\(memoryNote)
             You're ready for the day. I'm right beside you.
             """
         }
@@ -158,7 +161,7 @@ public final class MorningBriefingService: @unchecked Sendable {
         \(agendaSection)
         \(agentPerspectiveTR)
         \(economyUpdate)
-        Hava \(marine.location) tarafında \(Int(marine.airTempCelsius)) derece, rüzgar \(marine.windDirection).\(memoryNote)
+        \(weatherTR)\(memoryNote)
         Güne hazırsın, ben buradayım.
         """
     }
