@@ -68,7 +68,7 @@ struct IOSSettingsContentView: View {
                                         RoundedRectangle(cornerRadius: 10)
                                             .fill(ErisLanguageManager.shared.currentLanguage == lang ? ErisTheme.bronzeHighlight : ErisTheme.ink.opacity(0.06))
                                     )
-                                    .foregroundColor(ErisLanguageManager.shared.currentLanguage == lang ? .black : ErisTheme.coldWhite)
+                                    .foregroundColor(ErisLanguageManager.shared.currentLanguage == lang ? ErisTheme.onAccent : ErisTheme.coldWhite)
                                 }
                             }
                         }
@@ -123,7 +123,7 @@ struct IOSSettingsContentView: View {
                             }) {
                                 Text(appState.selectedVoiceTone == tone ? "Seçili" : "Seç")
                                     .font(.caption2).bold()
-                                    .foregroundColor(appState.selectedVoiceTone == tone ? .black : ErisTheme.coldWhite)
+                                    .foregroundColor(appState.selectedVoiceTone == tone ? ErisTheme.onAccent : ErisTheme.coldWhite)
                                     .padding(.horizontal, 10).padding(.vertical, 5)
                                     .background(Capsule().fill(appState.selectedVoiceTone == tone ? ErisTheme.bronzeHighlight : ErisTheme.ink.opacity(0.1)))
                             }
@@ -592,7 +592,7 @@ struct IOSModuleEditSheet: View {
                                         RoundedRectangle(cornerRadius: 10)
                                             .fill(selectedTemplateId == tmpl.id ? ErisTheme.bronzeHighlight : ErisTheme.ink.opacity(0.08))
                                     )
-                                    .foregroundColor(selectedTemplateId == tmpl.id ? .black : ErisTheme.coldWhite)
+                                    .foregroundColor(selectedTemplateId == tmpl.id ? ErisTheme.onAccent : ErisTheme.coldWhite)
                                 }
                             }
                         }
@@ -637,7 +637,7 @@ struct IOSModuleEditSheet: View {
                                     Button(action: { icon = sym }) {
                                         Image(systemName: sym)
                                             .font(.caption)
-                                            .foregroundColor(icon == sym ? .black : ErisTheme.coldWhite)
+                                            .foregroundColor(icon == sym ? ErisTheme.onAccent : ErisTheme.coldWhite)
                                             .padding(8)
                                             .background(Circle().fill(icon == sym ? ErisTheme.bronzeHighlight : ErisTheme.ink.opacity(0.1)))
                                     }

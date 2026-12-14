@@ -332,7 +332,7 @@ struct IOSChatView: View {
                         
                         Image(systemName: appState.isListening ? "stop.fill" : "mic.fill")
                             .font(.system(size: 16, weight: .semibold))
-                            .foregroundColor(appState.isListening ? .black : ErisTheme.bronzeHighlight)
+                            .foregroundColor(appState.isListening ? ErisTheme.onAccent : ErisTheme.bronzeHighlight)
                     }
                 }
                 .buttonStyle(.plain)
@@ -452,7 +452,7 @@ struct IOSAgentQuickSwitcherView: View {
                             }) {
                                 Text(module.isEnabled ? "Seçili" : "Seç")
                                     .font(.caption2).bold()
-                                    .foregroundColor(module.isEnabled ? .black : ErisTheme.coldWhite)
+                                    .foregroundColor(module.isEnabled ? ErisTheme.onAccent : ErisTheme.coldWhite)
                                     .padding(.horizontal, 10)
                                     .padding(.vertical, 5)
                                     .background(Capsule().fill(module.isEnabled ? ErisTheme.bronzeHighlight : ErisTheme.ink.opacity(0.1)))

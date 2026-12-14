@@ -155,7 +155,7 @@ private struct FilterPill: View {
             .background(
                 Capsule().fill(isSelected ? ErisTheme.bronzeHighlight : ErisTheme.ink.opacity(0.06))
             )
-            .foregroundColor(isSelected ? .black : ErisTheme.coldWhite)
+            .foregroundColor(isSelected ? ErisTheme.onAccent : ErisTheme.coldWhite)
         }
         .buttonStyle(.plain)
     }

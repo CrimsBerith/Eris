@@ -502,7 +502,7 @@ struct EditModuleSheetView: View {
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 5)
                                 .background(RoundedRectangle(cornerRadius: 6).fill(selectedTemplateId == tmpl.id ? ErisTheme.bronzeHighlight : ErisTheme.ink.opacity(0.08)))
-                                .foregroundColor(selectedTemplateId == tmpl.id ? .black : ErisTheme.coldWhite)
+                                .foregroundColor(selectedTemplateId == tmpl.id ? ErisTheme.onAccent : ErisTheme.coldWhite)
                             }
                             .buttonStyle(.plain)
                         }
@@ -536,7 +536,7 @@ struct EditModuleSheetView: View {
                                         Button(action: { icon = sym }) {
                                             Image(systemName: sym)
                                                 .font(.caption)
-                                                .foregroundColor(icon == sym ? .black : ErisTheme.coldWhite)
+                                                .foregroundColor(icon == sym ? ErisTheme.onAccent : ErisTheme.coldWhite)
                                                 .padding(6)
                                                 .background(Circle().fill(icon == sym ? ErisTheme.bronzeHighlight : ErisTheme.ink.opacity(0.1)))
                                         }

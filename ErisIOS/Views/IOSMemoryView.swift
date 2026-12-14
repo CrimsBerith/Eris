@@ -651,7 +651,7 @@ struct CategoryPill: View {
             .font(.caption2).bold()
             .padding(.horizontal, 10).padding(.vertical, 6)
             .background(Capsule().fill(isSelected ? color : ErisTheme.ink.opacity(0.08)))
-            .foregroundColor(isSelected ? .black : ErisTheme.coldWhite)
+            .foregroundColor(isSelected ? ErisTheme.onAccent : ErisTheme.coldWhite)
         }
     }
 }

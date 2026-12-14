@@ -348,7 +348,7 @@ struct MainWindowView: View {
                     }) {
                         Image(systemName: appState.isListening ? "stop.fill" : "mic.fill")
                             .font(.system(size: 14, weight: .semibold))
-                            .foregroundColor(appState.isListening ? .black : ErisTheme.bronzeHighlight)
+                            .foregroundColor(appState.isListening ? ErisTheme.onAccent : ErisTheme.bronzeHighlight)
                             .padding(7)
                             .background(
                                 Circle()
