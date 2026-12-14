@@ -133,7 +133,7 @@ public struct ActiveBadge: View {
     
     public var body: some View {
         Text("Aktif")
-            .font(.system(size: 9, weight: .bold))
+            .font(.caption2.weight(.bold))
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
             .background(Capsule().fill(ErisTheme.listeningGreen.opacity(0.2)))
@@ -154,7 +154,7 @@ public struct FileNameBadge: View {
             Image(systemName: "doc.text")
             Text(fileName)
         }
-        .font(.system(size: 8.5, weight: .medium))
+        .font(.caption2.weight(.medium))
         .padding(.horizontal, 5)
         .padding(.vertical, 2)
         .background(RoundedRectangle(cornerRadius: 4).fill(ErisTheme.ink.opacity(0.05)))

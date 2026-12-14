@@ -55,7 +55,7 @@ struct IOSSettingsContentView: View {
                                             .font(.caption).bold()
                                         if let badge = lang.strengthBadge {
                                             Text(badge)
-                                                .font(.system(size: 8, weight: .bold))
+                                                .font(.caption2.weight(.bold))
                                                 .padding(.horizontal, 4)
                                                 .padding(.vertical, 2)
                                                 .background(Capsule().fill(lang == .english ? Color.blue.opacity(0.4) : Color.red.opacity(0.4)))
@@ -150,7 +150,7 @@ struct IOSSettingsContentView: View {
                         Text(ErisAppConfig.isNeuralVoiceAvailable
                             ? "Eris stüdyo kalitesinde, nefes alan gerçek insan tonlamasıyla konuşuyor."
                             : "En yüksek yerel ses kalitesi için: iOS Ayarları > Erişilebilirlik > Seslendirilen İçerik > Sesler > Türkçe bölümünden 'Yelda (Gelişmiş)' sesini indirebilirsiniz.")
-                            .font(.system(size: 11))
+                            .font(.caption2)
                             .foregroundColor(ErisTheme.coldGray)
                             .lineSpacing(2)
                     }
@@ -280,7 +280,7 @@ struct IOSSettingsContentView: View {
                                                 .foregroundColor(module.isEnabled ? ErisTheme.coldWhite : ErisTheme.coldGray)
                                             if module.isEnabled {
                                                 Text("Aktif")
-                                                    .font(.system(size: 9, weight: .bold))
+                                                    .font(.caption2.weight(.bold))
                                                     .padding(.horizontal, 6)
                                                     .padding(.vertical, 1)
                                                     .background(Capsule().fill(ErisTheme.listeningGreen.opacity(0.2)))
@@ -496,7 +496,7 @@ struct IOSCustomDirectivesEditorView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             TextEditor(text: $text)
-                .font(.system(size: 12))
+                .font(.caption)
                 .frame(height: 70)
                 .padding(6)
                 .background(Color.black.opacity(0.25))
@@ -607,7 +607,7 @@ struct IOSModuleEditSheet: View {
                 Section(header: Text("AJAN KİMLİĞİ")) {
                     HStack(spacing: 12) {
                         Image(systemName: icon)
-                            .font(.system(size: 26))
+                            .font(.title)
                             .foregroundColor(ErisTheme.bronzeHighlight)
                             .frame(width: 48, height: 48)
                             .background(Circle().fill(ErisTheme.bronzeAccent.opacity(0.2)))
@@ -654,7 +654,7 @@ struct IOSModuleEditSheet: View {
                         .foregroundColor(ErisTheme.coldGray)
                     
                     TextEditor(text: $instructions)
-                        .font(.system(size: 13, design: .monospaced))
+                        .font(.system(.footnote, design: .monospaced))
                         .frame(minHeight: 160)
                 }
             }

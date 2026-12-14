@@ -163,7 +163,7 @@ public struct GlassCardHeader: View {
                     .font(.subheadline)
                     .accessibilityHidden(true) // Dekoratif — başlıkla birlikte okunmasın
                 Text(title)
-                    .font(.system(size: 11, weight: .bold))
+                    .font(.caption2.weight(.bold))
                     .tracking(1.2)
                     .foregroundColor(ErisTheme.bronzeHighlight)
             }

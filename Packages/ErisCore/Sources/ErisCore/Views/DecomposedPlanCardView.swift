@@ -35,17 +35,17 @@ public struct DecomposedPlanCardView: View {
             HStack(spacing: 8) {
                 Image(systemName: "sparkles")
                     .foregroundColor(ErisTheme.thinkingAmber)
-                    .font(.system(size: 14, weight: .bold))
+                    .font(.subheadline.weight(.bold))
                 
                 Text("ERIS ENTEGRE YAŞAM PLANI")
-                    .font(.system(size: 11, weight: .black, design: .monospaced))
+                    .font(.system(.caption2, design: .monospaced).weight(.black))
                     .tracking(1.2)
                     .foregroundColor(ErisTheme.bronzeHighlight)
                 
                 Spacer()
                 
                 Text("\(plan.steps.count) Alt Adım")
-                    .font(.system(size: 9, weight: .bold))
+                    .font(.caption2.weight(.bold))
                     .foregroundColor(ErisTheme.thinkingAmber)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
@@ -53,7 +53,7 @@ public struct DecomposedPlanCardView: View {
             }
             
             Text(plan.summary)
-                .font(.system(size: 12, weight: .medium))
+                .font(.caption.weight(.medium))
                 .foregroundColor(ErisTheme.coldWhite)
             
             Divider().background(ErisTheme.bronzeAccent.opacity(0.2))
@@ -64,7 +64,7 @@ public struct DecomposedPlanCardView: View {
                     HStack(alignment: .top, spacing: 10) {
                         // Numara balonu
                         Text("\(step.orderIndex)")
-                            .font(.system(size: 10, weight: .bold, design: .monospaced))
+                            .font(.system(.caption2, design: .monospaced).weight(.bold))
                             .foregroundColor(ErisTheme.onAccent)
                             .frame(width: 18, height: 18)
                             .background(Circle().fill(ErisTheme.bronzeHighlight))
@@ -73,18 +73,18 @@ public struct DecomposedPlanCardView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             HStack(spacing: 6) {
                                 Image(systemName: step.domain.icon)
-                                    .font(.system(size: 10))
+                                    .font(.caption2)
                                     .foregroundColor(ErisTheme.bronzeAccent)
                                 
                                 Text(step.title)
-                                    .font(.system(size: 13, weight: .semibold))
+                                    .font(.footnote.weight(.semibold))
                                     .foregroundColor(ErisTheme.coldWhite)
                                 
                                 Spacer()
                                 
                                 if let duration = step.estimatedDurationMinutes {
                                     Text("\(duration) dk")
-                                        .font(.system(size: 9, weight: .bold, design: .monospaced))
+                                        .font(.system(.caption2, design: .monospaced).weight(.bold))
                                         .foregroundColor(ErisTheme.coldGray)
                                         .padding(.horizontal, 5)
                                         .padding(.vertical, 2)
@@ -94,7 +94,7 @@ public struct DecomposedPlanCardView: View {
                             
                             if !step.details.isEmpty {
                                 Text(step.details)
-                                    .font(.system(size: 11))
+                                    .font(.caption2)
                                     .foregroundColor(ErisTheme.coldGray)
                             }
                         }
@@ -114,7 +114,7 @@ public struct DecomposedPlanCardView: View {
                         Image(systemName: isSavedToLoops ? "checkmark.circle.fill" : "checklist")
                         Text(isSavedToLoops ? "Açık İşlere Eklendi" : "Açık İşlere Aktar")
                     }
-                    .font(.system(size: 11, weight: .medium))
+                    .font(.caption2.weight(.medium))
                     .foregroundColor(isSavedToLoops ? ErisTheme.listeningGreen : ErisTheme.coldWhite)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
@@ -135,7 +135,7 @@ public struct DecomposedPlanCardView: View {
                         Image(systemName: isScheduled ? "checkmark.circle.fill" : "calendar.badge.plus")
                         Text(isScheduled ? "Takvime Planlandı" : "Planı Onayla")
                     }
-                    .font(.system(size: 11, weight: .bold))
+                    .font(.caption2.weight(.bold))
                     .foregroundColor(ErisTheme.onAccent)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)

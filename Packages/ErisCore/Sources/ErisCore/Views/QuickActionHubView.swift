@@ -128,10 +128,10 @@ public struct ErisPromptSuggestionsBar: View {
                     }) {
                         HStack(spacing: 5) {
                             Image(systemName: item.icon)
-                                .font(.system(size: 11, weight: .semibold))
+                                .font(.caption2.weight(.semibold))
                                 .foregroundColor(item.color)
                             Text(item.label)
-                                .font(.system(size: 11.5, weight: .medium))
+                                .font(.caption2.weight(.medium))
                                 .foregroundColor(ErisTheme.coldWhite)
                         }
                         .padding(.horizontal, 10)
@@ -218,24 +218,24 @@ public struct ErisQuickActionHubView: View {
                 
                 VStack(spacing: 4) {
                     Text("\(timeGreeting) • Eris Hazır")
-                        .font(.system(size: 17, weight: .bold))
+                        .font(.body.weight(.bold))
                         .foregroundColor(ErisTheme.coldWhite)
                     
                     HStack(spacing: 6) {
                         Text(formattedDate)
-                            .font(.system(size: 11.5, weight: .medium))
+                            .font(.caption2.weight(.medium))
                             .foregroundColor(ErisTheme.coldGray)
                         
                         Text("•")
-                            .font(.system(size: 10))
+                            .font(.caption2)
                             .foregroundColor(ErisTheme.coldGray.opacity(0.5))
                         
                         HStack(spacing: 3) {
                             Image(systemName: "thermometer.medium")
-                                .font(.system(size: 9.5))
+                                .font(.caption2)
                                 .foregroundColor(Color(red: 0.5, green: 0.75, blue: 0.95))
                             Text("\(weatherInfo.airTempText) • \(weatherInfo.location.components(separatedBy: ",").first ?? weatherInfo.location)")
-                                .font(.system(size: 11, weight: .medium))
+                                .font(.caption2.weight(.medium))
                                 .foregroundColor(ErisTheme.coldWhite.opacity(0.85))
                         }
                     }
@@ -268,16 +268,16 @@ public struct ErisQuickActionHubView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         HStack {
                             Text(isDaytime ? L10n.morningBriefingTitle : "Günün Özeti & Brifing")
-                                .font(.system(size: 14, weight: .bold))
+                                .font(.subheadline.weight(.bold))
                                 .foregroundColor(ErisTheme.coldWhite)
                             
                             Spacer()
                             
                             HStack(spacing: 4) {
                                 Image(systemName: "speaker.wave.2.fill")
-                                    .font(.system(size: 10))
+                                    .font(.caption2)
                                 Text("Dinle")
-                                    .font(.system(size: 10, weight: .bold))
+                                    .font(.caption2.weight(.bold))
                             }
                             .foregroundColor(isDaytime ? .black : .white)
                             .padding(.horizontal, 8)
@@ -286,7 +286,7 @@ public struct ErisQuickActionHubView: View {
                         }
                         
                         Text("\(weatherInfo.airTempText) • \(openLoopsEngine.pendingCount) açık iş • \(checklistEngine.checklists.count) liste • Dinlemek için dokunun")
-                            .font(.system(size: 11))
+                            .font(.caption2)
                             .foregroundColor(ErisTheme.coldGray)
                             .lineLimit(1)
                     }
@@ -352,10 +352,10 @@ public struct ErisQuickActionHubView: View {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
                     Image(systemName: "sparkles")
-                        .font(.system(size: 11))
+                        .font(.caption2)
                         .foregroundColor(ErisTheme.bronzeHighlight)
                     Text("ÖRNEK SORULAR & TALİMATLAR")
-                        .font(.system(size: 10, weight: .bold))
+                        .font(.caption2.weight(.bold))
                         .tracking(1)
                         .foregroundColor(ErisTheme.coldGray)
                 }
@@ -384,13 +384,13 @@ private struct QuickActionCard: View {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
                     Image(systemName: icon)
-                        .font(.system(size: 16))
+                        .font(.callout)
                         .foregroundColor(color)
                     
                     Spacer()
                     
                     Text(badge)
-                        .font(.system(size: 9, weight: .bold))
+                        .font(.caption2.weight(.bold))
                         .foregroundColor(color)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)
@@ -399,12 +399,12 @@ private struct QuickActionCard: View {
                 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
-                        .font(.system(size: 12.5, weight: .bold))
+                        .font(.caption.weight(.bold))
                         .foregroundColor(ErisTheme.coldWhite)
                         .lineLimit(1)
                     
                     Text(description)
-                        .font(.system(size: 10.5))
+                        .font(.caption2)
                         .foregroundColor(ErisTheme.coldGray)
                         .lineLimit(1)
                 }

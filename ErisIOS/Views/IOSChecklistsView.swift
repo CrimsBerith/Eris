@@ -198,7 +198,7 @@ private struct ChecklistCardDetail: View {
                 
                 // Tamamlanma Sayacı
                 Text("\(checklist.completedCount)/\(checklist.items.count)")
-                    .font(.system(size: 11, weight: .bold, design: .monospaced))
+                    .font(.system(.caption2, design: .monospaced).weight(.bold))
                     .foregroundColor(checklist.progressFraction == 1.0 ? ErisTheme.listeningGreen : ErisTheme.thinkingAmber)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 3)
@@ -218,7 +218,7 @@ private struct ChecklistCardDetail: View {
                     }
                 } label: {
                     Image(systemName: "ellipsis.circle")
-                        .font(.system(size: 16))
+                        .font(.callout)
                         .foregroundColor(ErisTheme.coldGray)
                 }
             }
@@ -255,7 +255,7 @@ private struct ChecklistCardDetail: View {
                         Button(action: { onToggleItem(item.id) }) {
                             HStack(spacing: 8) {
                                 Image(systemName: item.isCompleted ? "checkmark.circle.fill" : "circle")
-                                    .font(.system(size: 16))
+                                    .font(.callout)
                                     .foregroundColor(item.isCompleted ? ErisTheme.listeningGreen : ErisTheme.coldGray)
                                 
                                 Text(item.title)
@@ -270,7 +270,7 @@ private struct ChecklistCardDetail: View {
                         
                         if let category = item.category {
                             Text(category)
-                                .font(.system(size: 9, weight: .bold))
+                                .font(.caption2.weight(.bold))
                                 .padding(.horizontal, 5)
                                 .padding(.vertical, 2)
                                 .background(Capsule().fill(ErisTheme.ink.opacity(0.05)))
@@ -279,7 +279,7 @@ private struct ChecklistCardDetail: View {
                         
                         Button(action: { onDeleteItem(item.id) }) {
                             Image(systemName: "xmark")
-                                .font(.system(size: 10))
+                                .font(.caption2)
                                 .foregroundColor(ErisTheme.coldGray.opacity(0.6))
                         }
                         .buttonStyle(.plain)

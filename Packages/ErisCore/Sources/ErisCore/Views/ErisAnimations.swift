@@ -198,11 +198,11 @@ public struct SaveNoteToast: View {
             HStack(spacing: 10) {
                 Image(systemName: "checkmark.circle.fill")
                     .foregroundColor(ErisTheme.listeningGreen)
-                    .font(.system(size: 16))
+                    .font(.callout)
                 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(message)
-                        .font(.system(size: 12, weight: .semibold))
+                        .font(.caption.weight(.semibold))
                         .foregroundColor(ErisTheme.coldWhite)
                     
                     CategoryBadge(category: category, size: .compact)
@@ -214,7 +214,7 @@ public struct SaveNoteToast: View {
                     withAnimation(.quickFade) { isShowing = false }
                 }) {
                     Image(systemName: "xmark")
-                        .font(.system(size: 10, weight: .bold))
+                        .font(.caption2.weight(.bold))
                         .foregroundColor(ErisTheme.coldGray)
                 }
                 .buttonStyle(.plain)
