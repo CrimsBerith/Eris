@@ -258,12 +258,24 @@ struct VisualEffectBlur: NSViewRepresentable {
 
 struct MenuBarContentView: View {
     @EnvironmentObject var appState: ErisMacState
+    @Environment(\.openWindow) private var openWindow
+    @State private var question: String = ""
+    
+    /// Hata olmayan son asistan yanıtı.
+    private var lastReply: Message? {
+        appState.messages.last { $0.role == .assistant && !$0.isError }
+    }
+    
+    private var canSend: Bool {
+        !question.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Image(systemName: "shield.checkered")
                     .foregroundColor(ErisTheme.bronzeHighlight)
+                    .accessibilityHidden(true)
                 Text("ERIS")
                     .font(.headline)
                     .foregroundColor(ErisTheme.coldWhite)
@@ -276,23 +288,64 @@ struct MenuBarContentView: View {
                     isSpeaking: appState.isSpeaking
                 )
             }
-            Divider()
             
-            Button(appState.isListening ? "Dinlemeyi Durdur" : "Dinlemeyi Başlat (\(ErisHotKeyPreset.current.symbol))") {
-                appState.toggleListening()
+            // Hızlı soru
+            HStack(spacing: 6) {
+                TextField("Eris'e sor…", text: $question)
+                    .textFieldStyle(.roundedBorder)
+                    .onSubmit(send)
+                
+                Button(action: send) {
+                    Image(systemName: "arrow.up.circle.fill")
+                        .font(.title3)
+                        .foregroundColor(ErisTheme.bronzeHighlight)
+                }
+                .buttonStyle(.plain)
+                .disabled(!canSend)
+                .accessibilityLabel("Gönder")
+                
+                Button {
+                    appState.toggleListening()
+                } label: {
+                    Image(systemName: appState.isListening ? "stop.circle.fill" : "mic.circle.fill")
+                        .font(.title3)
+                        .foregroundColor(appState.isListening ? ErisTheme.listeningGreen : ErisTheme.bronzeHighlight)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(appState.isListening ? "Dinlemeyi durdur" : "Dinle")
+                .help("Dinle (\(ErisHotKeyPreset.current.symbol))")
             }
+            
+            // Son yanıt
+            if appState.isThinking || (appState.isGenerating && lastReply == nil) {
+                ProgressView()
+                    .controlSize(.small)
+            } else if let reply = lastReply {
+                ScrollView {
+                    Text(reply.content)
+                        .font(.callout)
+                        .foregroundColor(ErisTheme.coldWhite)
+                        .textSelection(.enabled)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .frame(maxHeight: 180)
+                .padding(8)
+                .background(RoundedRectangle(cornerRadius: 8).fill(ErisTheme.ink.opacity(0.05)))
+            }
+            
+            Divider()
             
             Button("Günün Brifingini Dinle") {
                 appState.playMorningBriefing()
             }
             
-            Button(appState.isCompactMode ? "Tam Görünüme Geç" : "Kompakt Floating Paneli Aç") {
-                appState.toggleCompactMode()
+            Button("Eris Penceresini Aç") {
                 NSApp.activate(ignoringOtherApps: true)
+                openWindow(id: ErisMacApp.mainWindowID)
             }
             
-            Button("Ayarlar...") {
-                NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+            SettingsLink {
+                Text("Ayarlar…")
             }
             
             Divider()
@@ -301,8 +354,14 @@ struct MenuBarContentView: View {
             }
         }
         .padding(14)
-        .frame(width: 275)
+        .frame(width: 320)
         .background(ErisTheme.graphite)
+    }
+    
+    private func send() {
+        guard canSend else { return }
+        appState.sendUserMessage(question)
+        question = ""
     }
 }
 

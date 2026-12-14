@@ -36,6 +36,7 @@ enum MacSection: String, CaseIterable, Identifiable, Hashable {
 
 struct MainWindowView: View {
     @EnvironmentObject var appState: ErisMacState
+    @Environment(\.openSettings) private var openSettings
     @ObservedObject var widgetManager = ErisWidgetManager.shared
     @ObservedObject var personaManager = ErisAgentPersonaManager.shared
     @ObservedObject var safeGate = ErisSafeExecutionGate.shared
@@ -44,8 +45,6 @@ struct MainWindowView: View {
     @State private var newMemoryText: String = ""
     @State private var filterMemoryCategory: MemoryCategory? = nil
     @State private var showAgentPickerPopover: Bool = false
-    @State private var showVaultSheet: Bool = false
-    @State private var showChecklistsSheet: Bool = false
     @State private var sidebarEditingRecord: ErisMemoryRecord? = nil
     @State private var sidebarTab: MacSidebarTab = .all
     @State private var selection: MacSection? = .chat
@@ -53,39 +52,25 @@ struct MainWindowView: View {
     @State private var columnVisibility: NavigationSplitViewVisibility = .all
     
     var body: some View {
-        Group {
-            if appState.isCompactMode {
-                chatColumn
-                    .navigationTitle("Eris")
-            } else {
-                NavigationSplitView(columnVisibility: $columnVisibility) {
-                    List(selection: $selection) {
-                        Section("Eris") {
-                            ForEach(MacSection.allCases) { section in
-                                Label(section.title, systemImage: section.icon)
-                                    .tag(section)
-                            }
-                        }
+        NavigationSplitView(columnVisibility: $columnVisibility) {
+            List(selection: $selection) {
+                Section("Eris") {
+                    ForEach(MacSection.allCases) { section in
+                        Label(section.title, systemImage: section.icon)
+                            .tag(section)
                     }
-                    .listStyle(.sidebar)
-                    .navigationSplitViewColumnWidth(min: 170, ideal: 200, max: 260)
-                } detail: {
-                    detailView
-                        .navigationTitle((selection ?? .chat).title)
                 }
             }
+            .listStyle(.sidebar)
+            .navigationSplitViewColumnWidth(min: 170, ideal: 200, max: 260)
+        } detail: {
+            detailView
+                .navigationTitle((selection ?? .chat).title)
         }
         .toolbar { mainToolbar }
         .background(
             ErisTheme.graphite
         )
-        .sheet(isPresented: $showVaultSheet) {
-            MacNotesAndFilesVaultSheet()
-                .environmentObject(appState)
-        }
-        .sheet(isPresented: $showChecklistsSheet) {
-            MacChecklistsSheetView()
-        }
         .sheet(item: $sidebarEditingRecord) { mem in
             MacEditNoteSheet(record: mem) { updatedTitle, updatedContent, updatedCat, updatedTags, updatedFileName in
                 appState.updateMemory(
@@ -122,11 +107,11 @@ struct MainWindowView: View {
     }
     
     private func openVault() {
-        if appState.isCompactMode { showVaultSheet = true } else { selection = .vault }
+        selection = .vault
     }
     
     private func openChecklists() {
-        if appState.isCompactMode { showChecklistsSheet = true } else { selection = .lists }
+        selection = .lists
     }
     
     // MARK: - Araç çubuğu
@@ -147,7 +132,7 @@ struct MainWindowView: View {
                     isListening: appState.isListening,
                     isSpeaking: appState.isSpeaking,
                     audioLevel: appState.audioLevel,
-                    barCount: appState.isCompactMode ? 8 : 12
+                    barCount: 12
                 )
                 .frame(maxWidth: 90)
                 .accessibilityLabel(appState.isListening ? "Dinliyor" : "Konuşuyor")
@@ -162,7 +147,7 @@ struct MainWindowView: View {
             .help("Aktif özel ajanı değiştir")
             .popover(isPresented: $showAgentPickerPopover) {
                 MacAgentQuickPopoverView {
-                    NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+                    openSettings()
                 }
             }
             
@@ -205,15 +190,7 @@ struct MainWindowView: View {
             }
             .help(appState.isAlwaysOnTop ? "Her zaman üstte: açık" : "Her zaman üstte: kapalı")
             
-            Button {
-                appState.toggleCompactMode()
-            } label: {
-                Label(appState.isCompactMode ? "Tam Görünüm" : "Kompakt Panel",
-                      systemImage: appState.isCompactMode ? "arrow.up.left.and.arrow.down.right" : "rectangle.compress.vertical")
-            }
-            .help(appState.isCompactMode ? "Tam görünüme geç" : "Kompakt panele geç")
-            
-            if !appState.isCompactMode && (selection ?? .chat) == .chat {
+            if (selection ?? .chat) == .chat {
                 Button {
                     showInspector.toggle()
                 } label: {
@@ -267,7 +244,7 @@ struct MainWindowView: View {
                                 GlassMessageBubble(message: msg)
                             }
                         }
-                        .padding(appState.isCompactMode ? 12 : 20)
+                        .padding(20)
                     }
                     .onChange(of: appState.messages.count) { _, _ in
                         withAnimation(.messageEntry) {
@@ -344,7 +321,7 @@ struct MainWindowView: View {
                 
                 HStack(spacing: 6) {
                     TextField(
-                        appState.isCompactMode ? "Eris'e talimat ver..." : L10n.askErisPlaceholder,
+                        L10n.askErisPlaceholder,
                         text: $appState.inputText
                     )
                     .textFieldStyle(.plain)
@@ -410,7 +387,7 @@ struct MainWindowView: View {
                     .disabled(appState.inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
-            .padding(appState.isCompactMode ? 10 : 14)
+            .padding(14)
             .background(
                 VisualEffectBlur(material: .underWindowBackground, blendingMode: .withinWindow)
             )
