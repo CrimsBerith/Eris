@@ -166,6 +166,15 @@ struct IOSSettingsContentView: View {
                 // Yapay Zekâ Sağlayıcısı (Gemini, OpenAI, Claude, OpenRouter, Groq, Ollama ...)
                 AIProviderSettingsView()
                 
+                // Hava durumu konumu (Open-Meteo şehir araması)
+                WeatherLocationSettingsView { location in
+                    appState.marineInfo = .placeholder(for: location)
+                    Task {
+                        let live = await ExternalDataService.shared.fetchLiveMarineWeather()
+                        appState.marineInfo = live
+                    }
+                }
+                
                 // Nöral Ses (OpenAI TTS)
                 VStack(alignment: .leading, spacing: 14) {
                     DisclosureGroup("Nöral Ses (OpenAI TTS) — İsteğe Bağlı", isExpanded: $showDeveloperOptions) {

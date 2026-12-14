@@ -60,14 +60,14 @@ struct IOSChatView: View {
                         .font(.system(size: 11))
                         .foregroundColor(Color(red: 0.5, green: 0.75, blue: 0.95))
                         .accessibilityHidden(true)
-                    Text("\(Int(appState.marineInfo.airTempCelsius))°C")
+                    Text(appState.marineInfo.airTempText)
                         .font(.system(size: 11.5, weight: .medium))
                         .foregroundColor(ErisTheme.coldWhite)
                 }
                 .padding(.horizontal, 9)
                 .padding(.vertical, 6)
                 .background(Capsule().fill(Color.white.opacity(0.06)))
-                .accessibilityLabel("Hava durumu: \(Int(appState.marineInfo.airTempCelsius)) derece")
+                .accessibilityLabel(appState.marineInfo.isLive ? "Hava durumu: \(Int(appState.marineInfo.airTempCelsius.rounded())) derece" : "Hava durumu henüz alınamadı")
                 
                 // Sabah Brifingi Kısa Erişim
                 Button(action: {

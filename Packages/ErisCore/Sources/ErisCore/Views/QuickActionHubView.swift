@@ -234,7 +234,7 @@ public struct ErisQuickActionHubView: View {
                             Image(systemName: "thermometer.medium")
                                 .font(.system(size: 9.5))
                                 .foregroundColor(Color(red: 0.5, green: 0.75, blue: 0.95))
-                            Text("\(Int(weatherInfo.airTempCelsius))°C • \(weatherInfo.location.components(separatedBy: ",").first ?? "İstanbul")")
+                            Text("\(weatherInfo.airTempText) • \(weatherInfo.location.components(separatedBy: ",").first ?? weatherInfo.location)")
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundColor(ErisTheme.coldWhite.opacity(0.85))
                         }
@@ -285,7 +285,7 @@ public struct ErisQuickActionHubView: View {
                             .background(Capsule().fill(isDaytime ? Color(red: 0.98, green: 0.75, blue: 0.28) : Color(red: 0.45, green: 0.45, blue: 0.85)))
                         }
                         
-                        Text("\(Int(weatherInfo.airTempCelsius))°C • \(openLoopsEngine.pendingCount) açık iş • \(checklistEngine.checklists.count) liste • Dinlemek için dokunun")
+                        Text("\(weatherInfo.airTempText) • \(openLoopsEngine.pendingCount) açık iş • \(checklistEngine.checklists.count) liste • Dinlemek için dokunun")
                             .font(.system(size: 11))
                             .foregroundColor(ErisTheme.coldGray)
                             .lineLimit(1)

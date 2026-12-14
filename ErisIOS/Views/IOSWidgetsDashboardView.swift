@@ -294,7 +294,7 @@ struct IOSMarineWidgetCard: View {
                     Text(appState.marineInfo.location)
                         .font(.caption2)
                         .foregroundColor(ErisTheme.coldGray)
-                    Text("\(Int(appState.marineInfo.airTempCelsius))°C")
+                    Text(appState.marineInfo.airTempText)
                         .font(.title3).bold()
                         .foregroundColor(ErisTheme.coldWhite)
                 }
@@ -302,10 +302,10 @@ struct IOSMarineWidgetCard: View {
                 Spacer()
                 
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text("Rüzgar: \(appState.marineInfo.windDirection) \(String(format: "%.1f", appState.marineInfo.windSpeedKnots)) kts")
+                    Text("Rüzgar: \(appState.marineInfo.windText)")
                         .font(.caption2).bold()
                         .foregroundColor(ErisTheme.coldWhite)
-                    Text("Deniz: \(appState.marineInfo.seaCondition) (\(String(format: "%.1f", appState.marineInfo.waveHeightMeters))m)")
+                    Text(appState.marineInfo.seaText)
                         .font(.caption2)
                         .foregroundColor(ErisTheme.coldGray)
                 }

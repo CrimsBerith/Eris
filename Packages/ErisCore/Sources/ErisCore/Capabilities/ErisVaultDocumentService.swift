@@ -101,49 +101,57 @@ public final class ErisVaultDocumentService: ObservableObject, @unchecked Sendab
     
     @Published public private(set) var documents: [VaultDocumentRecord] = []
     private let lock = NSLock()
-    
-    private init() {
-        loadSampleVaultDocuments()
+    private let fileURL: URL
+
+    private convenience init() {
+        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+            ?? FileManager.default.temporaryDirectory
+        self.init(fileURL: base.appendingPathComponent("Eris", isDirectory: true)
+            .appendingPathComponent("vault-documents.json"))
     }
-    
-    private func loadSampleVaultDocuments() {
-        documents = [
-            VaultDocumentRecord(
-                title: "Bordo Pasaport",
-                category: .passportId,
-                documentNumber: "U12345678",
-                expirationDate: Calendar.current.date(byAdding: .month, value: 8, to: Date()),
-                issuer: "T.C. İçişleri Bakanlığı",
-                notes: "Vize başvurusu için en az 6 ay geçerlilik süresi kontrolü yapıldı."
-            ),
-            VaultDocumentRecord(
-                title: "Atölye Kira Sözleşmesi",
-                category: .contract,
-                expirationDate: Calendar.current.date(byAdding: .month, value: 4, to: Date()),
-                issuer: "Kira Kontratı",
-                notes: "Yıllık TÜFE artış oranı maddesi içeriyor."
-            ),
-            VaultDocumentRecord(
-                title: "MacBook Pro Garanti & Fatura",
-                category: .warrantyCertificate,
-                warrantyEndDate: Calendar.current.date(byAdding: .month, value: 14, to: Date()),
-                issuer: "Apple Türkiye",
-                notes: "Yetkili servis garantisi ve AppleCare durumu aktif."
+
+    /// Kasa boş başlar; kullanıcının eklediği belgeler cihazdaki dosyadan yüklenir.
+    init(fileURL: URL) {
+        self.fileURL = fileURL
+        self.documents = Self.loadDocuments(from: fileURL)
+    }
+
+    private static func loadDocuments(from url: URL) -> [VaultDocumentRecord] {
+        guard let data = try? Data(contentsOf: url) else { return [] }
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        return (try? decoder.decode([VaultDocumentRecord].self, from: data)) ?? []
+    }
+
+    /// Çağıran kilidi tutarken çalışır.
+    private func persistLocked() {
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        do {
+            let data = try encoder.encode(documents)
+            try FileManager.default.createDirectory(
+                at: fileURL.deletingLastPathComponent(),
+                withIntermediateDirectories: true
             )
-        ]
+            try data.write(to: fileURL, options: [.atomic, .completeFileProtection])
+        } catch {
+            print("Kasa belgeleri kaydedilemedi: \(error)")
+        }
     }
-    
+
     // MARK: - Belge İşlemleri
     
     public func addDocument(_ doc: VaultDocumentRecord) {
         if Thread.isMainThread {
             lock.lock()
             documents.insert(doc, at: 0)
+            persistLocked()
             lock.unlock()
         } else {
             DispatchQueue.main.async {
                 self.lock.lock()
                 self.documents.insert(doc, at: 0)
+                self.persistLocked()
                 self.lock.unlock()
             }
         }
@@ -189,6 +197,7 @@ public final class ErisVaultDocumentService: ObservableObject, @unchecked Sendab
             defer { self.lock.unlock() }
             if let idx = self.documents.firstIndex(where: { $0.id == updated.id }) {
                 self.documents[idx] = docToSave
+                self.persistLocked()
             }
         }
         if Thread.isMainThread {
@@ -202,11 +211,13 @@ public final class ErisVaultDocumentService: ObservableObject, @unchecked Sendab
         if Thread.isMainThread {
             lock.lock()
             documents.removeAll(where: { $0.id == id })
+            persistLocked()
             lock.unlock()
         } else {
             DispatchQueue.main.async {
                 self.lock.lock()
                 self.documents.removeAll(where: { $0.id == id })
+                self.persistLocked()
                 self.lock.unlock()
             }
         }
