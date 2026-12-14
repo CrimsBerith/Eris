@@ -25,6 +25,7 @@
 		F7108AC01F62AF3197C12FCC /* MacVaultSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD57A382A7204ABC0C33237A /* MacVaultSheetView.swift */; };
 		FD2767ECAE4A8E85938C5975 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4507015B7C3BCB7600D9678B /* Assets.xcassets */; };
 		FD997E6C3E65658EB03C1661 /* MainWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91876E903B42D028E24F00A2 /* MainWindowView.swift */; };
+		A1E2B3C4D5E6F7A8B9C0D1E2 /* ErisGlobalHotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F6A7B8C9D0E1F2A3 /* ErisGlobalHotKey.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -39,6 +40,7 @@
 		8E21972562BBBE9DE56F743A /* ErisCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ErisCore; path = Packages/ErisCore; sourceTree = SOURCE_ROOT; };
 		8FFA0914341DA3112A0BC8AB /* MacChecklistsSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacChecklistsSheetView.swift; sourceTree = "<group>"; };
 		91876E903B42D028E24F00A2 /* MainWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowView.swift; sourceTree = "<group>"; };
+		B2C3D4E5F6A7B8C9D0E1F2A3 /* ErisGlobalHotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErisGlobalHotKey.swift; sourceTree = "<group>"; };
 		97D63B348BB7D00B056F3080 /* MacMessageComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacMessageComponents.swift; sourceTree = "<group>"; };
 		A38ED56F9E2EBF549D9A43FE /* IOSMemoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSMemoryView.swift; sourceTree = "<group>"; };
 		A79A6E37B7056BB954720687 /* IOSChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSChatView.swift; sourceTree = "<group>"; };
@@ -115,6 +117,7 @@
 				EB6DEFF944F80B5C08D21E48 /* Views */,
 				B5E6DA83FC9FD76E0AC172AB /* ErisMacApp.swift */,
 				91876E903B42D028E24F00A2 /* MainWindowView.swift */,
+				B2C3D4E5F6A7B8C9D0E1F2A3 /* ErisGlobalHotKey.swift */,
 			);
 			path = ErisMac;
 			sourceTree = "<group>";
@@ -267,6 +270,7 @@
 				EA64D14CC80C4E1E8E2BC7A3 /* MacSettingsView.swift in Sources */,
 				F7108AC01F62AF3197C12FCC /* MacVaultSheetView.swift in Sources */,
 				FD997E6C3E65658EB03C1661 /* MainWindowView.swift in Sources */,
+				A1E2B3C4D5E6F7A8B9C0D1E2 /* ErisGlobalHotKey.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
