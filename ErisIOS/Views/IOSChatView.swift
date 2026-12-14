@@ -28,16 +28,16 @@ struct IOSChatView: View {
                     HStack(spacing: 5) {
                         Image(systemName: personaManager.activeModule?.icon ?? "sparkles")
                             .foregroundColor(ErisTheme.bronzeHighlight)
-                            .font(.system(size: 12))
+                            .font(.caption)
                             .accessibilityHidden(true)
                         Text(personaManager.activeModule?.shortTitle ?? "Özel Ajan")
-                            .font(.system(size: 11.5, weight: .semibold))
+                            .font(.caption2.weight(.semibold))
                             .foregroundColor(ErisTheme.coldWhite)
                             .lineLimit(1)
                             .frame(maxWidth: 110)
                             .truncationMode(.tail)
                         Image(systemName: "chevron.down")
-                            .font(.system(size: 8, weight: .bold))
+                            .font(.caption2.weight(.bold))
                             .foregroundColor(ErisTheme.coldGray)
                             .accessibilityHidden(true)
                     }
@@ -57,11 +57,11 @@ struct IOSChatView: View {
                 // Kompakt Hava Durumu Chip'i
                 HStack(spacing: 5) {
                     Image(systemName: "thermometer.medium")
-                        .font(.system(size: 11))
+                        .font(.caption2)
                         .foregroundColor(Color(red: 0.5, green: 0.75, blue: 0.95))
                         .accessibilityHidden(true)
                     Text(appState.marineInfo.airTempText)
-                        .font(.system(size: 11.5, weight: .medium))
+                        .font(.caption2.weight(.medium))
                         .foregroundColor(ErisTheme.coldWhite)
                 }
                 .padding(.horizontal, 9)
@@ -76,10 +76,10 @@ struct IOSChatView: View {
                 }) {
                     HStack(spacing: 4) {
                         Image(systemName: "sun.max.fill")
-                            .font(.system(size: 12))
+                            .font(.caption)
                             .foregroundColor(Color(red: 0.98, green: 0.75, blue: 0.28))
                         Text("Brifing")
-                            .font(.system(size: 11.5, weight: .semibold))
+                            .font(.caption2.weight(.semibold))
                             .foregroundColor(ErisTheme.coldWhite)
                     }
                     .padding(.horizontal, 9)
@@ -101,10 +101,10 @@ struct IOSChatView: View {
                     }) {
                         HStack(spacing: 4) {
                             Image(systemName: "plus.bubble")
-                                .font(.system(size: 11, weight: .bold))
+                                .font(.caption2.weight(.bold))
                                 .foregroundColor(ErisTheme.bronzeHighlight)
                             Text("Yeni")
-                                .font(.system(size: 11.5, weight: .semibold))
+                                .font(.caption2.weight(.semibold))
                                 .foregroundColor(ErisTheme.coldWhite)
                         }
                         .padding(.horizontal, 9)
@@ -170,7 +170,7 @@ struct IOSChatView: View {
                     
                     VStack(alignment: .leading, spacing: 2) {
                         Text("ONAY GEREKLİ")
-                            .font(.system(size: 9, weight: .bold))
+                            .font(.caption2.weight(.bold))
                             .foregroundColor(.orange)
                         Text(action.summary)
                             .font(.caption2)
@@ -276,15 +276,16 @@ struct IOSChatView: View {
                     }
                 } label: {
                     Image(systemName: "plus.circle.fill")
-                        .font(.system(size: 26))
+                        .font(.title)
                         .foregroundColor(ErisTheme.bronzeHighlight)
                         .padding(4)
                 }
+                .accessibilityLabel("Hızlı işlemler")
                 
                 // Metin Giriş Alanı
                 HStack(spacing: 6) {
                     TextField(L10n.askErisPlaceholder, text: $appState.inputText)
-                        .font(.system(size: 14))
+                        .font(.subheadline)
                         .foregroundColor(ErisTheme.coldWhite)
                         .focused($isInputFocused)
                         .onSubmit {
@@ -294,7 +295,7 @@ struct IOSChatView: View {
                     if !appState.inputText.isEmpty {
                         Button(action: { appState.inputText = "" }) {
                             Image(systemName: "xmark.circle.fill")
-                                .font(.system(size: 15))
+                                .font(.callout)
                                 .foregroundColor(ErisTheme.coldGray)
                         }
                         .buttonStyle(.plain)
@@ -331,7 +332,7 @@ struct IOSChatView: View {
                             )
                         
                         Image(systemName: appState.isListening ? "stop.fill" : "mic.fill")
-                            .font(.system(size: 16, weight: .semibold))
+                            .font(.callout.weight(.semibold))
                             .foregroundColor(appState.isListening ? ErisTheme.onAccent : ErisTheme.bronzeHighlight)
                     }
                 }
@@ -345,7 +346,7 @@ struct IOSChatView: View {
                         appState.stopGenerating()
                     }) {
                         Image(systemName: "stop.circle.fill")
-                            .font(.system(size: 32))
+                            .font(.largeTitle)
                             .foregroundColor(ErisTheme.bronzeHighlight)
                     }
                     .buttonStyle(.plain)
@@ -358,7 +359,7 @@ struct IOSChatView: View {
                         appState.sendUserMessage(appState.inputText)
                     }) {
                         Image(systemName: "arrow.up.circle.fill")
-                            .font(.system(size: 32))
+                            .font(.largeTitle)
                             .foregroundColor(ErisTheme.bronzeHighlight)
                     }
                     .buttonStyle(.plain)
@@ -432,7 +433,7 @@ struct IOSAgentQuickSwitcherView: View {
                                         .foregroundColor(module.isEnabled ? ErisTheme.coldWhite : ErisTheme.coldGray)
                                     if module.isEnabled {
                                         Text("Aktif")
-                                            .font(.system(size: 9, weight: .bold))
+                                            .font(.caption2.weight(.bold))
                                             .padding(.horizontal, 6)
                                             .padding(.vertical, 2)
                                             .background(Capsule().fill(ErisTheme.listeningGreen.opacity(0.2)))
@@ -511,7 +512,7 @@ struct IOSChatBubble: View {
                 
                 VStack(alignment: .trailing, spacing: 4) {
                     Text(message.content)
-                        .font(.system(size: 14.5))
+                        .font(.subheadline)
                         .padding(13)
                         .background(
                             RoundedRectangle(cornerRadius: 18)
@@ -528,15 +529,15 @@ struct IOSChatBubble: View {
                         if message.isAudioTranscript {
                             HStack(spacing: 3) {
                                 Image(systemName: "waveform")
-                                    .font(.system(size: 8))
+                                    .font(.caption2)
                                 Text("Sesli")
-                                    .font(.system(size: 8))
+                                    .font(.caption2)
                             }
                             .foregroundColor(ErisTheme.sourceVoice.opacity(0.7))
                         }
                         
                         Text(formattedTime)
-                            .font(.system(size: 9))
+                            .font(.caption2)
                             .foregroundColor(ErisTheme.coldGray.opacity(0.6))
                     }
                     .padding(.trailing, 6)
@@ -554,22 +555,22 @@ struct IOSChatBubble: View {
                     // ERIS Başlık Rozeti + Saat
                     HStack(spacing: 5) {
                         Image(systemName: "shield.fill")
-                            .font(.system(size: 9))
+                            .font(.caption2)
                             .foregroundColor(ErisTheme.bronzeHighlight)
                         Text("ERIS")
-                            .font(.system(size: 9, weight: .bold))
+                            .font(.caption2.weight(.bold))
                             .foregroundColor(ErisTheme.bronzeHighlight)
                         
                         Spacer()
                         
                         Text(formattedTime)
-                            .font(.system(size: 9))
+                            .font(.caption2)
                             .foregroundColor(ErisTheme.coldGray.opacity(0.6))
                     }
                     .padding(.horizontal, 6)
                     
                     Text(message.content)
-                        .font(.system(size: 14.5))
+                        .font(.subheadline)
                         .lineSpacing(3)
                         .padding(13)
                         .background(
@@ -608,9 +609,9 @@ struct IOSChatBubble: View {
                         }) {
                             HStack(spacing: 3) {
                                 Image(systemName: isCopied ? "checkmark" : "doc.on.doc")
-                                    .font(.system(size: 9))
+                                    .font(.caption2)
                                 Text(isCopied ? "Kopyalandı" : "Kopyala")
-                                    .font(.system(size: 10, weight: .medium))
+                                    .font(.caption2.weight(.medium))
                             }
                             .foregroundColor(isCopied ? ErisTheme.listeningGreen : ErisTheme.coldGray)
                             .padding(.horizontal, 8)
@@ -628,9 +629,9 @@ struct IOSChatBubble: View {
                         }) {
                             HStack(spacing: 3) {
                                 Image(systemName: "speaker.wave.2")
-                                    .font(.system(size: 9))
+                                    .font(.caption2)
                                 Text("Dinle")
-                                    .font(.system(size: 10, weight: .medium))
+                                    .font(.caption2.weight(.medium))
                             }
                             .foregroundColor(ErisTheme.coldGray)
                             .padding(.horizontal, 8)

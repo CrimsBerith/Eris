@@ -28,18 +28,18 @@ public struct SafeActionBannerView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
                 Image(systemName: ticket.kind.icon)
-                    .font(.system(size: 14, weight: .bold))
+                    .font(.subheadline.weight(.bold))
                     .foregroundColor(ErisTheme.thinkingAmber)
                 
                 Text("GÜVENLİK KAPISI: \(ticket.kind.displayName.uppercased())")
-                    .font(.system(size: 11, weight: .black, design: .monospaced))
+                    .font(.system(.caption2, design: .monospaced).weight(.black))
                     .foregroundColor(ErisTheme.thinkingAmber)
                 
                 Spacer()
                 
                 // Risk rozeti
                 Text(ticket.riskLevel.displayName)
-                    .font(.system(size: 9, weight: .bold))
+                    .font(.caption2.weight(.bold))
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
                     .background(Capsule().fill(riskColor.opacity(0.2)))
@@ -48,12 +48,12 @@ public struct SafeActionBannerView: View {
             }
             
             Text(ticket.title)
-                .font(.system(size: 14, weight: .semibold))
+                .font(.subheadline.weight(.semibold))
                 .foregroundColor(ErisTheme.coldWhite)
             
             if !ticket.explanation.isEmpty {
                 Text(ticket.explanation)
-                    .font(.system(size: 12))
+                    .font(.caption)
                     .foregroundColor(ErisTheme.coldGray)
                     .lineLimit(2)
             }
@@ -63,7 +63,7 @@ public struct SafeActionBannerView: View {
                 
                 Button(action: onReject) {
                     Text("Reddet")
-                        .font(.system(size: 12, weight: .medium))
+                        .font(.caption.weight(.medium))
                         .foregroundColor(ErisTheme.coldGray)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 6)
@@ -79,7 +79,7 @@ public struct SafeActionBannerView: View {
                         Image(systemName: "checkmark.shield.fill")
                         Text("Onayla & İcra Et")
                     }
-                    .font(.system(size: 12, weight: .bold))
+                    .font(.caption.weight(.bold))
                     .foregroundColor(ErisTheme.onAccent)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 6)

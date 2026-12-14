@@ -87,7 +87,7 @@ public struct AIProviderSettingsView: View {
                     .foregroundColor(ErisTheme.coldGray)
                 if let usage = service.lastUsage, let total = usage.totalTokens, let provider = service.lastProviderName {
                     Text("Son yanıt: \(provider) · \(total) token")
-                        .font(.system(size: 10))
+                        .font(.caption2)
                         .foregroundColor(ErisTheme.coldGray.opacity(0.8))
                 }
             }
@@ -206,7 +206,7 @@ public struct AIProviderSettingsView: View {
                         .foregroundColor(ErisTheme.coldWhite)
                 }
                 Text("Bazı yeni modeller (ör. akıl yürüten modeller) sıcaklığı kabul etmez; hata alırsanız kapatın.")
-                    .font(.system(size: 10))
+                    .font(.caption2)
                     .foregroundColor(ErisTheme.coldGray)
             }
 
@@ -332,12 +332,12 @@ public struct AIProviderSettingsView: View {
                     Text("· günlük kota uygulanır")
                 }
             }
-            .font(.system(size: 10))
+            .font(.caption2)
             .foregroundColor(resolved.isUsable ? ErisTheme.coldGray : ErisTheme.thinkingAmber)
 
             if let portal = draft.kind.apiKeyPortal, let url = URL(string: portal) {
                 Link("Anahtar nereden alınır?", destination: url)
-                    .font(.system(size: 10))
+                    .font(.caption2)
                     .foregroundColor(ErisTheme.bronzeHighlight)
             }
         }

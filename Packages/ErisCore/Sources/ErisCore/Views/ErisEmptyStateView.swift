@@ -63,12 +63,12 @@ public struct ErisEmptyStateView: View {
 
             VStack(spacing: 6) {
                 Text(title)
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(.callout.weight(.semibold))
                     .foregroundColor(ErisTheme.coldWhite)
                     .multilineTextAlignment(.center)
 
                 Text(message)
-                    .font(.system(size: 13))
+                    .font(.footnote)
                     .foregroundColor(ErisTheme.coldGray)
                     .multilineTextAlignment(.center)
                     .lineLimit(3)
@@ -80,7 +80,7 @@ public struct ErisEmptyStateView: View {
                         Image(systemName: action.icon)
                         Text(action.label)
                     }
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(.footnote.weight(.semibold))
                     .foregroundColor(tintColor)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)

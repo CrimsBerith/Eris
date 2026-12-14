@@ -565,7 +565,7 @@ struct IOSMemoryVaultWidgetCard: View {
                     Image(systemName: "folder.fill")
                         .foregroundColor(ErisTheme.bronzeHighlight)
                     Text("NOTLAR & DOSYALAR KASASI")
-                        .font(.system(size: 11, weight: .bold))
+                        .font(.caption2.weight(.bold))
                         .tracking(1.2)
                         .foregroundColor(ErisTheme.bronzeHighlight)
                 }
@@ -609,7 +609,7 @@ struct IOSMemoryVaultWidgetCard: View {
                                     
                                     if record.source == "voice" {
                                         Text("Ses")
-                                            .font(.system(size: 8, weight: .semibold))
+                                            .font(.caption2.weight(.semibold))
                                             .padding(.horizontal, 4).padding(.vertical, 1)
                                             .background(Capsule().fill(Color.purple.opacity(0.2)))
                                             .foregroundColor(Color(red: 0.75, green: 0.60, blue: 0.95))
@@ -666,7 +666,7 @@ struct IOSCommuteCountdownWidgetCard: View {
                         .fill(ErisTheme.listeningGreen)
                         .frame(width: 6, height: 6)
                     Text("ROTA OPTİMAL")
-                        .font(.system(size: 8, weight: .bold))
+                        .font(.caption2.weight(.bold))
                         .foregroundColor(ErisTheme.listeningGreen)
                 }
                 .padding(.horizontal, 6)
@@ -688,11 +688,11 @@ struct IOSCommuteCountdownWidgetCard: View {
                 
                 VStack(alignment: .trailing, spacing: 1) {
                     Text("ÇIKIŞA KALAN")
-                        .font(.system(size: 8, weight: .bold, design: .monospaced))
+                        .font(.system(.caption2, design: .monospaced).weight(.bold))
                         .foregroundColor(ErisTheme.thinkingAmber)
                     
                     Text(formattedCountdown)
-                        .font(.system(size: 24, weight: .black, design: .monospaced))
+                        .font(.system(.title2, design: .monospaced).weight(.black))
                         .foregroundColor(ErisTheme.thinkingAmber)
                 }
             }
@@ -710,7 +710,7 @@ struct IOSCommuteCountdownWidgetCard: View {
                     Image(systemName: "fuelpump.fill")
                     Text("Yakıt ikmali rotaya eklendi")
                 }
-                .font(.system(size: 9, weight: .medium))
+                .font(.caption2.weight(.medium))
                 .foregroundColor(ErisTheme.bronzeHighlight)
                 .padding(.horizontal, 6)
                 .padding(.vertical, 2)
@@ -756,7 +756,7 @@ struct IOSOpenLoopsHubWidgetCard: View {
                 Spacer()
                 
                 Text("\(openLoopsEngine.pendingCount) Askıda İş")
-                    .font(.system(size: 9, weight: .bold))
+                    .font(.caption2.weight(.bold))
                     .foregroundColor(ErisTheme.thinkingAmber)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
@@ -819,7 +819,7 @@ struct IOSLivingChecklistsWidgetCard: View {
                         Text(L10n.seeAll)
                         Image(systemName: "chevron.right")
                     }
-                    .font(.system(size: 10, weight: .bold))
+                    .font(.caption2.weight(.bold))
                     .foregroundColor(ErisTheme.bronzeHighlight)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
@@ -846,7 +846,7 @@ struct IOSLivingChecklistsWidgetCard: View {
                         Spacer()
                         
                         Text("\(activeList.completedCount)/\(activeList.items.count)")
-                            .font(.system(size: 11, weight: .bold, design: .monospaced))
+                            .font(.system(.caption2, design: .monospaced).weight(.bold))
                             .foregroundColor(ErisTheme.coldWhite)
                     }
                     
@@ -871,7 +871,7 @@ struct IOSLivingChecklistsWidgetCard: View {
                             }) {
                                 HStack(spacing: 8) {
                                     Image(systemName: item.isCompleted ? "checkmark.square.fill" : "square")
-                                        .font(.system(size: 13))
+                                        .font(.footnote)
                                         .foregroundColor(item.isCompleted ? ErisTheme.listeningGreen : ErisTheme.coldGray)
                                     
                                     Text(item.title)
@@ -883,7 +883,7 @@ struct IOSLivingChecklistsWidgetCard: View {
                                     
                                     if let cat = item.category {
                                         Text(cat)
-                                            .font(.system(size: 8, weight: .medium))
+                                            .font(.caption2.weight(.medium))
                                             .foregroundColor(ErisTheme.coldGray)
                                     }
                                 }

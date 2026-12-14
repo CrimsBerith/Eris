@@ -114,7 +114,7 @@ struct IOSMemoryView: View {
                                 Image(systemName: "square.and.arrow.up")
                                 Text("Dışa Aktar")
                             }
-                            .font(.system(size: 11, weight: .semibold))
+                            .font(.caption2.weight(.semibold))
                             .padding(.horizontal, 8).padding(.vertical, 4)
                             .background(Capsule().fill(ErisTheme.ink.opacity(0.08)))
                             .foregroundColor(ErisTheme.coldWhite)
@@ -159,11 +159,11 @@ struct IOSMemoryView: View {
                                 .foregroundColor(ErisTheme.thinkingAmber)
                                 .font(.caption)
                             Text("SÜRE TAKİBİ • YAKLAŞAN BİTİŞLER")
-                                .font(.system(size: 10, weight: .bold, design: .monospaced))
+                                .font(.system(.caption2, design: .monospaced).weight(.bold))
                                 .foregroundColor(ErisTheme.thinkingAmber)
                             Spacer()
                             Text("\(expiringDocs.count) Belge")
-                                .font(.system(size: 9, weight: .bold))
+                                .font(.caption2.weight(.bold))
                                 .foregroundColor(ErisTheme.thinkingAmber)
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
@@ -185,14 +185,14 @@ struct IOSMemoryView: View {
                                                     .foregroundColor(ErisTheme.coldWhite)
                                                 if let exp = doc.expirationDate ?? doc.warrantyEndDate {
                                                     Text("Son: \(exp.formatted(date: .numeric, time: .omitted))")
-                                                        .font(.system(size: 10))
+                                                        .font(.caption2)
                                                         .foregroundColor(ErisTheme.coldGray)
                                                 }
                                             }
                                         
                                             Button(action: { editingVaultDoc = doc }) {
                                                 Image(systemName: "pencil")
-                                                    .font(.system(size: 11))
+                                                    .font(.caption2)
                                                     .foregroundColor(ErisTheme.bronzeHighlight)
                                                     .padding(4)
                                             }
@@ -475,7 +475,7 @@ struct NoteVaultCard: View {
                     Image(systemName: record.category.icon)
                     Text(record.category.displayName)
                 }
-                .font(.system(size: 10, weight: .bold))
+                .font(.caption2.weight(.bold))
                 .padding(.horizontal, 8).padding(.vertical, 4)
                 .background(Capsule().fill(categoryColor.opacity(0.18)))
                 .foregroundColor(categoryColor)
@@ -528,7 +528,7 @@ struct NoteVaultCard: View {
             // Alt Bilgi & Aksiyon Butonları
             HStack {
                 Text(formattedDate(record.createdAt))
-                    .font(.system(size: 10))
+                    .font(.caption2)
                     .foregroundColor(ErisTheme.coldGray)
                 
                 Spacer()
@@ -601,7 +601,7 @@ struct SourceBadge: View {
             Image(systemName: iconName)
             Text(displayName)
         }
-        .font(.system(size: 9, weight: .semibold))
+        .font(.caption2.weight(.semibold))
         .padding(.horizontal, 6).padding(.vertical, 3)
         .background(Capsule().fill(badgeColor.opacity(0.15)))
         .foregroundColor(badgeColor)
@@ -664,7 +664,7 @@ struct SourceFilterPill: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 10, weight: isSelected ? .bold : .medium))
+                .font(.caption2.weight(isSelected ? .bold : .medium))
                 .lineLimit(1)
                 .fixedSize(horizontal: true, vertical: false)
                 .padding(.horizontal, 8).padding(.vertical, 4)
@@ -683,10 +683,10 @@ struct StatBadge: View {
     var body: some View {
         HStack(spacing: 4) {
             Image(systemName: icon)
-                .font(.system(size: 9))
+                .font(.caption2)
                 .foregroundColor(color)
             Text("\(label): \(count)")
-                .font(.system(size: 10, weight: .semibold))
+                .font(.caption2.weight(.semibold))
                 .lineLimit(1)
                 .fixedSize(horizontal: true, vertical: false)
                 .foregroundColor(ErisTheme.coldWhite)
@@ -828,7 +828,7 @@ struct VaultDocCard: View {
                             .foregroundColor(ErisTheme.coldWhite)
                         
                         Text(doc.category.displayName)
-                            .font(.system(size: 9, weight: .bold))
+                            .font(.caption2.weight(.bold))
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
                             .background(Capsule().fill(ErisTheme.ink.opacity(0.06)))
@@ -866,9 +866,9 @@ struct VaultDocCard: View {
                 if let num = doc.documentNumber {
                     HStack(spacing: 4) {
                         Image(systemName: "number")
-                            .font(.system(size: 9))
+                            .font(.caption2)
                         Text(num)
-                            .font(.system(size: 10, design: .monospaced))
+                            .font(.system(.caption2, design: .monospaced))
                     }
                     .foregroundColor(ErisTheme.coldGray)
                     .padding(.horizontal, 6).padding(.vertical, 3)
@@ -878,10 +878,10 @@ struct VaultDocCard: View {
                 if let exp = doc.expirationDate ?? doc.warrantyEndDate {
                     HStack(spacing: 4) {
                         Image(systemName: doc.isExpiringSoon ? "exclamationmark.triangle.fill" : "calendar")
-                            .font(.system(size: 9))
+                            .font(.caption2)
                             .foregroundColor(doc.isExpiringSoon ? ErisTheme.thinkingAmber : ErisTheme.coldGray)
                         Text("Son: \(exp.formatted(date: .numeric, time: .omitted))")
-                            .font(.system(size: 10, weight: doc.isExpiringSoon ? .bold : .regular))
+                            .font(.caption2.weight(doc.isExpiringSoon ? .bold : .regular))
                             .foregroundColor(doc.isExpiringSoon ? ErisTheme.thinkingAmber : ErisTheme.coldGray)
                     }
                     .padding(.horizontal, 6).padding(.vertical, 3)

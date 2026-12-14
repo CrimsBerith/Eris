@@ -98,9 +98,9 @@ public struct OnboardingView: View {
                 }) {
                     HStack(spacing: 6) {
                         Text(currentStep == 3 ? L10n.getStartedText : L10n.continueText)
-                            .font(.system(size: 13, weight: .bold))
+                            .font(.footnote.weight(.bold))
                         Image(systemName: currentStep == 3 ? "checkmark" : "chevron.right")
-                            .font(.system(size: 11, weight: .bold))
+                            .font(.caption2.weight(.bold))
                     }
                     .foregroundColor(ErisTheme.onAccent)
                     .padding(.horizontal, 20)
@@ -148,11 +148,11 @@ public struct OnboardingView: View {
                             
                             VStack(alignment: .leading, spacing: 1) {
                                 Text(lang.nativeName)
-                                    .font(.system(size: 12, weight: .bold))
-                                    .foregroundColor(langManager.currentLanguage == lang ? .black : ErisTheme.coldWhite)
+                                    .font(.caption.weight(.bold))
+                                    .foregroundColor(langManager.currentLanguage == lang ? ErisTheme.onAccent : ErisTheme.coldWhite)
                                 
                                 Text(lang.englishName)
-                                    .font(.system(size: 10))
+                                    .font(.caption2)
                                     .foregroundColor(langManager.currentLanguage == lang ? ErisTheme.onAccent.opacity(0.7) : ErisTheme.coldGray)
                             }
                             
@@ -250,10 +250,10 @@ public struct OnboardingView: View {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(tone.title)
-                                .font(.system(size: 13, weight: .semibold))
+                                .font(.footnote.weight(.semibold))
                                 .foregroundColor(selectedVoiceTone == tone ? ErisTheme.bronzeHighlight : ErisTheme.coldWhite)
                             Text(tone.subtitle)
-                                .font(.system(size: 11))
+                                .font(.caption2)
                                 .foregroundColor(ErisTheme.coldGray)
                         }
                         
@@ -319,7 +319,7 @@ public struct OnboardingView: View {
                     Text("Mikrofon & Konuşma Tanıma").font(.subheadline).bold().foregroundColor(ErisTheme.coldWhite)
                     Text("Sesli diyalog, Barge-in ve 'Hey Eris' komutu.").font(.caption2).foregroundColor(ErisTheme.coldGray)
                     Text("Gizlilik Beyanı: Apple Speech Recognition (Cloud STT), yüksek doğruluk için ses kesitlerini Apple sunucularında güvenle işleyebilir. Eris hiçbir ham ses kaydınızı saklamaz veya üçüncü taraflarla paylaşmaz.")
-                        .font(.system(size: 10))
+                        .font(.caption2)
                         .foregroundColor(ErisTheme.bronzeAccent.opacity(0.85))
                         .padding(.top, 2)
                 }
@@ -378,10 +378,10 @@ private struct LifeOSFeatureRow: View {
             
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .font(.system(size: 13, weight: .bold))
+                    .font(.footnote.weight(.bold))
                     .foregroundColor(ErisTheme.coldWhite)
                 Text(desc)
-                    .font(.system(size: 11))
+                    .font(.caption2)
                     .foregroundColor(ErisTheme.coldGray)
                     .lineLimit(2)
             }

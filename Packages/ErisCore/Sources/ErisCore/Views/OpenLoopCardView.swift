@@ -30,7 +30,7 @@ public struct OpenLoopCardView: View {
             // Tamamlama butonu
             Button(action: onComplete) {
                 Image(systemName: loop.status == .completed ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 16))
+                    .font(.callout)
                     .foregroundColor(loop.status == .completed ? ErisTheme.listeningGreen : ErisTheme.coldGray)
             }
             .buttonStyle(.plain)
@@ -47,7 +47,7 @@ public struct OpenLoopCardView: View {
                             .lineLimit(1)
                             .fixedSize(horizontal: true, vertical: false)
                     }
-                    .font(.system(size: 9, weight: .bold))
+                    .font(.caption2.weight(.bold))
                     .foregroundColor(ErisTheme.bronzeHighlight)
                     .padding(.horizontal, 5)
                     .padding(.vertical, 2)
@@ -57,7 +57,7 @@ public struct OpenLoopCardView: View {
                     
                     if let due = loop.dueDate {
                         Text(relativeDateString(for: due))
-                            .font(.system(size: 9, weight: .semibold))
+                            .font(.caption2.weight(.semibold))
                             .foregroundColor(urgencyColor)
                             .lineLimit(1)
                             .fixedSize(horizontal: true, vertical: false)
@@ -65,13 +65,13 @@ public struct OpenLoopCardView: View {
                 }
                 
                 Text(loop.title)
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(.footnote.weight(.semibold))
                     .foregroundColor(loop.status == .completed ? ErisTheme.coldGray : ErisTheme.coldWhite)
                     .strikethrough(loop.status == .completed)
                 
                 if !loop.details.isEmpty {
                     Text(loop.details)
-                        .font(.system(size: 11.5))
+                        .font(.caption2)
                         .foregroundColor(ErisTheme.coldGray)
                         .lineLimit(2)
                 }
@@ -79,10 +79,10 @@ public struct OpenLoopCardView: View {
                 if !loop.suggestedAction.isEmpty && loop.status != .completed {
                     HStack(spacing: 4) {
                         Image(systemName: "sparkles")
-                            .font(.system(size: 9))
+                            .font(.caption2)
                             .foregroundColor(ErisTheme.thinkingAmber)
                         Text(loop.suggestedAction)
-                            .font(.system(size: 10.5, weight: .medium))
+                            .font(.caption2.weight(.medium))
                             .foregroundColor(ErisTheme.coldGray)
                     }
                     .padding(.top, 2)
@@ -92,7 +92,7 @@ public struct OpenLoopCardView: View {
             // Kapatma / Kaldırma butonu
             Button(action: onDismiss) {
                 Image(systemName: "xmark")
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.caption2.weight(.semibold))
                     .foregroundColor(ErisTheme.coldGray.opacity(0.6))
                     .padding(4)
             }
