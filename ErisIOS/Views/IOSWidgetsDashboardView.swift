@@ -113,7 +113,7 @@ struct IOSWidgetsDashboardView: View {
                     .animation(.cardEntry, value: widgetManager.activeWidgets.count)
                 }
             }
-            .padding(.bottom, 95)
+            .padding(.bottom, 16)
         }
         .sheet(isPresented: $showWidgetSelector) {
             IOSWidgetSelectorSheet()

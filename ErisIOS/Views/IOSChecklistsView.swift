@@ -14,7 +14,7 @@ struct IOSChecklistsView: View {
     @State private var showNewChecklistSheet: Bool = false
     
     var body: some View {
-        NavigationStack {
+        Group {
             VStack(spacing: 0) {
                 // Üst Başlık & Filtreler
                 VStack(alignment: .leading, spacing: 12) {
@@ -115,7 +115,7 @@ struct IOSChecklistsView: View {
                         }
                         .padding(.horizontal, 16)
                         .padding(.vertical, 12)
-                        .padding(.bottom, 95)
+                        .padding(.bottom, 16)
                     }
                 }
             }
