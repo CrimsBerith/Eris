@@ -278,7 +278,7 @@ struct MenuBarContentView: View {
             }
             Divider()
             
-            Button(appState.isListening ? "Dinlemeyi Durdur" : "Dinlemeyi Başlat (⌘⇧E)") {
+            Button(appState.isListening ? "Dinlemeyi Durdur" : "Dinlemeyi Başlat (\(ErisHotKeyPreset.current.symbol))") {
                 appState.toggleListening()
             }
             
