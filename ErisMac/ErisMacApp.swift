@@ -5,19 +5,16 @@ import AppKit
 
 @main
 struct ErisMacApp: App {
+    static let mainWindowID = "main"
+    
     @StateObject private var appState = ErisMacState()
     
     var body: some Scene {
-        WindowGroup {
+        Window("Eris", id: ErisMacApp.mainWindowID) {
             MainWindowView()
                 .environmentObject(appState)
                 .erisAIConsentPrompt(session: appState)
-                .frame(
-                    minWidth: appState.isCompactMode ? 380 : 960,
-                    maxWidth: appState.isCompactMode ? 420 : .infinity,
-                    minHeight: appState.isCompactMode ? 520 : 640,
-                    maxHeight: appState.isCompactMode ? 560 : .infinity
-                )
+                .frame(minWidth: 820, minHeight: 560)
                 .background(.ultraThinMaterial)
                 .sheet(isPresented: $appState.showOnboarding) {
                     OnboardingView(isPresented: $appState.showOnboarding)
@@ -57,8 +54,6 @@ struct ErisMacApp: App {
 final class ErisMacState: ErisChatSession {
     @Published var showOnboarding: Bool = false
     
-    // Faz 2 Tasarım & Panel Modu
-    @Published var isCompactMode: Bool = false
     @Published var isAlwaysOnTop: Bool = false
     
     // Brifing verileri
@@ -103,12 +98,6 @@ final class ErisMacState: ErisChatSession {
         super.handleWakeWord()
     }
     
-    func toggleCompactMode() {
-        withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
-            isCompactMode.toggle()
-        }
-    }
-    
     func toggleAlwaysOnTop() {
         isAlwaysOnTop.toggle()
         if let window = NSApp.keyWindow ?? NSApp.mainWindow ?? NSApp.windows.first(where: { $0.canBecomeMain }) ?? NSApp.windows.first {
@@ -151,11 +140,6 @@ struct ErisMacCommands: Commands {
             .keyboardShortcut("b", modifiers: [.command, .shift])
             
             Divider()
-            
-            Button(appState.isCompactMode ? "Tam Görünüm" : "Kompakt Panel") {
-                appState.toggleCompactMode()
-            }
-            .keyboardShortcut("k", modifiers: [.command, .shift])
             
             Toggle("Her Zaman Üstte", isOn: Binding(
                 get: { appState.isAlwaysOnTop },
