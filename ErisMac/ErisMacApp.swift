@@ -26,6 +26,9 @@ struct ErisMacApp: App {
                     appState.setupGlobalShortcuts()
                 }
         }
+        .commands {
+            ErisMacCommands(appState: appState)
+        }
         .windowToolbarStyle(.unified)
         
         MenuBarExtra {
@@ -62,9 +65,6 @@ final class ErisMacState: ErisChatSession {
     @Published var marketItems: [MarketItem] = ExternalDataService.shared.getMarketSummary()
     @Published var marineInfo: MarineWeatherInfo = ExternalDataService.shared.getMarineWeather()
     
-    private var localKeyMonitor: Any?
-    private var globalKeyMonitor: Any?
-    
     init() {
         super.init()
         
@@ -85,27 +85,14 @@ final class ErisMacState: ErisChatSession {
         }
     }
     
+    /// Global kısayolu (varsayılan ⌘⇧E) kaydeder. Uygulama içi kısayollar menü komutlarında.
     func setupGlobalShortcuts() {
-        // macOS: Cmd+Shift+E kısayolu (Key code 14 = 'E') & Cmd+N kısayolu (Key code 45 = 'N')
-        localKeyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
-            if event.modifierFlags.contains([.command, .shift]) && event.keyCode == 14 {
-                self?.toggleListening()
-                return nil
-            } else if event.modifierFlags.contains(.command) && !event.modifierFlags.contains(.shift) && event.keyCode == 45 {
-                self?.clearChat()
-                return nil
-            }
-            return event
+        let hotKey = ErisGlobalHotKey.shared
+        hotKey.onPress = { [weak self] in
+            NSApp.activate(ignoringOtherApps: true)
+            self?.toggleListening()
         }
-        
-        globalKeyMonitor = NSEvent.addGlobalMonitorForEvents(matching: .keyDown) { [weak self] event in
-            if event.modifierFlags.contains([.command, .shift]) && event.keyCode == 14 {
-                Task { @MainActor [weak self] in
-                    NSApp.activate(ignoringOtherApps: true)
-                    self?.toggleListening()
-                }
-            }
-        }
+        hotKey.apply(ErisHotKeyPreset.current)
     }
     
     /// Mac'te "Hey Eris" algılanınca kısa bir ses çalar ve uygulamayı öne getirir.
@@ -127,5 +114,56 @@ final class ErisMacState: ErisChatSession {
         if let window = NSApp.keyWindow ?? NSApp.mainWindow ?? NSApp.windows.first(where: { $0.canBecomeMain }) ?? NSApp.windows.first {
             window.level = isAlwaysOnTop ? .floating : .normal
         }
+    }
+}
+
+// MARK: - Menü komutları
+
+/// Menü çubuğundaki Dosya, Eris ve Görünüm komutları.
+struct ErisMacCommands: Commands {
+    @ObservedObject var appState: ErisMacState
+    
+    var body: some Commands {
+        CommandGroup(replacing: .newItem) {
+            Button("Yeni Sohbet") {
+                appState.clearChat()
+            }
+            .keyboardShortcut("n", modifiers: .command)
+        }
+        
+        CommandMenu("Eris") {
+            Button(appState.isListening ? "Dinlemeyi Durdur" : "Dinle") {
+                appState.toggleListening()
+            }
+            .keyboardShortcut("e", modifiers: [.command, .shift])
+            
+            Button("Yanıtı Durdur") {
+                appState.stopGenerating()
+            }
+            .keyboardShortcut(".", modifiers: .command)
+            .disabled(!appState.isGenerating)
+            
+            Divider()
+            
+            Button(L10n.morningBriefingTitle) {
+                appState.playMorningBriefing()
+            }
+            .keyboardShortcut("b", modifiers: [.command, .shift])
+            
+            Divider()
+            
+            Button(appState.isCompactMode ? "Tam Görünüm" : "Kompakt Panel") {
+                appState.toggleCompactMode()
+            }
+            .keyboardShortcut("k", modifiers: [.command, .shift])
+            
+            Toggle("Her Zaman Üstte", isOn: Binding(
+                get: { appState.isAlwaysOnTop },
+                set: { _ in appState.toggleAlwaysOnTop() }
+            ))
+        }
+        
+        SidebarCommands()
+        InspectorCommands()
     }
 }
