@@ -10,10 +10,11 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Liquid Glass (GlassCard.swift) iOS 26 / macOS 26 SDK'sı gerektirir, bu yüzden Xcode 26'lı imaj.
 jobs:
   core-tests:
     name: ErisCore birim testleri
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -25,10 +26,12 @@ jobs:
 
   app-builds:
     name: Uygulama derlemeleri (macOS + iOS)
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Xcode sürümü
+        run: xcodebuild -version
       - name: ErisMac derle
         run: |
           xcodebuild -project Eris.xcodeproj -scheme ErisMac \
