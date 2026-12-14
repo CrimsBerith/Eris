@@ -8,15 +8,13 @@ struct ErisIOSApp: App {
     
     var body: some Scene {
         WindowGroup {
-            NavigationStack {
-                IOSMainView()
-                    .environmentObject(appState)
-                    .erisAIConsentPrompt(session: appState)
-                    .sheet(isPresented: $appState.showOnboarding) {
-                        OnboardingView(isPresented: $appState.showOnboarding)
-                    }
-            }
-            .preferredColorScheme(.dark)
+            IOSMainView()
+                .environmentObject(appState)
+                .erisAIConsentPrompt(session: appState)
+                .sheet(isPresented: $appState.showOnboarding) {
+                    OnboardingView(isPresented: $appState.showOnboarding)
+                }
+                .preferredColorScheme(.dark)
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { ErisVaultLock.shared.lock() }
@@ -111,97 +109,70 @@ final class ErisIOSState: ErisChatSession {
     }
 }
 
-// Ana Görünüm: Bottom Sheet / Tab Navigasyonu ile Chat, Hafıza ve Ayarlar
+// Ana Görünüm: sistem sekme çubuğu; her sekme kendi gezinme yığınıyla açılır.
 struct IOSMainView: View {
     @EnvironmentObject var appState: ErisIOSState
     
     var body: some View {
-        ZStack(alignment: .bottom) {
-            Group {
-                switch appState.selectedTab {
-                case .chat:
-                    IOSChatView()
-                case .widgets:
-                    IOSWidgetsDashboardView()
-                case .checklists:
-                    IOSChecklistsView()
-                case .memory:
-                    IOSMemoryView()
-                case .settings:
-                    IOSSettingsContentView()
-                }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            
-            // Bottom Sheet Glassmorphism Tab Bar
-            IOSBottomTabBar(selectedTab: $appState.selectedTab)
-        }
-        .background(ErisTheme.graphite.ignoresSafeArea())
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                HStack(spacing: 8) {
-                    Image(systemName: "shield.checkered")
-                        .foregroundColor(ErisTheme.bronzeHighlight)
-                        .font(.subheadline)
-                    Text("ERIS")
-                        .font(.system(size: 15, weight: .bold, design: .monospaced))
-                        .tracking(2)
-                        .foregroundColor(ErisTheme.coldWhite)
-                    
-                    ErisStatusBadgeView(
-                        isListening: appState.isListening,
-                        isThinking: appState.isThinking,
-                        isSpeaking: appState.isSpeaking
-                    )
-                }
+        TabView(selection: $appState.selectedTab) {
+            ForEach(IOSTab.allCases) { tab in
+                IOSTabRoot(tab: tab)
+                    .tabItem { Label(tab.title, systemImage: tab.icon) }
+                    .tag(tab)
             }
         }
+        .tint(ErisTheme.bronzeHighlight)
     }
 }
 
-// Glassmorphism Alt Sekme Barı
-struct IOSBottomTabBar: View {
-    @Binding var selectedTab: IOSTab
+/// Bir sekmenin kökü: gezinme yığını, ortak başlık ve durum rozeti.
+struct IOSTabRoot: View {
+    @EnvironmentObject var appState: ErisIOSState
+    let tab: IOSTab
     
     var body: some View {
-        HStack(spacing: 0) {
-            ForEach(IOSTab.allCases) { tab in
-                Button(action: {
-                    withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
-                        selectedTab = tab
+        NavigationStack {
+            content
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(ErisTheme.graphite.ignoresSafeArea())
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .principal) {
+                        HStack(spacing: 8) {
+                            Image(systemName: "shield.checkered")
+                                .foregroundColor(ErisTheme.bronzeHighlight)
+                                .font(.subheadline)
+                                .accessibilityHidden(true)
+                            Text("ERIS")
+                                .font(.system(.subheadline, design: .monospaced).weight(.bold))
+                                .tracking(2)
+                                .foregroundColor(ErisTheme.coldWhite)
+                            
+                            ErisStatusBadgeView(
+                                isListening: appState.isListening,
+                                isThinking: appState.isThinking,
+                                isSpeaking: appState.isSpeaking
+                            )
+                        }
+                        .accessibilityElement(children: .combine)
                     }
-                }) {
-                    VStack(spacing: 4) {
-                        Image(systemName: tab.icon)
-                            .font(.system(size: 18, weight: selectedTab == tab ? .semibold : .regular))
-                            .foregroundColor(selectedTab == tab ? ErisTheme.bronzeHighlight : ErisTheme.coldGray)
-                        
-                        Text(tab.title)
-                            .font(.system(size: 10, weight: selectedTab == tab ? .bold : .medium))
-                            .foregroundColor(selectedTab == tab ? ErisTheme.coldWhite : ErisTheme.coldGray)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 8)
                 }
-            }
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 8)
-        .padding(.bottom, 22)
-        .background(
-            RoundedRectangle(cornerRadius: 24)
-                .fill(.ultraThinMaterial)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 24)
-                        .stroke(ErisTheme.bronzeAccent.opacity(0.2), lineWidth: 0.8)
-                )
-                .shadow(color: Color.black.opacity(0.4), radius: 12, y: -4)
-        )
-        .padding(.horizontal, 16)
-        .padding(.bottom, 4)
-        .ignoresSafeArea(.keyboard, edges: .bottom)
+    }
+    
+    @ViewBuilder
+    private var content: some View {
+        switch tab {
+        case .chat:
+            IOSChatView()
+        case .widgets:
+            IOSWidgetsDashboardView()
+        case .checklists:
+            IOSChecklistsView()
+        case .memory:
+            IOSMemoryView()
+        case .settings:
+            IOSSettingsContentView()
+        }
     }
 }
-
-

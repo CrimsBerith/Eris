@@ -473,7 +473,7 @@ struct IOSSettingsContentView: View {
                 )
             }
             .padding(.horizontal, 16)
-            .padding(.bottom, 90)
+            .padding(.bottom, 16)
         }
         .sheet(item: $editingModule) { mod in
             IOSModuleEditSheet(module: mod) { title, subtitle, icon, instructions in

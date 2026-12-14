@@ -367,7 +367,7 @@ struct IOSChatView: View {
                 }
             }
             .padding(.horizontal, 14)
-            .padding(.bottom, isInputFocused ? 12 : 78)
+            .padding(.bottom, 12)
             .animation(.easeOut(duration: 0.22), value: isInputFocused)
         }
         .sheet(isPresented: $showAgentPicker) {

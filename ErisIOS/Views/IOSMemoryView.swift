@@ -393,7 +393,7 @@ struct IOSMemoryView: View {
                 }
             }
             .padding(.horizontal, 16)
-            .padding(.bottom, 100)
+            .padding(.bottom, 16)
         }
         .onDisappear { vaultLock.lock() }
         .sheet(isPresented: $showingNewNoteSheet) {
