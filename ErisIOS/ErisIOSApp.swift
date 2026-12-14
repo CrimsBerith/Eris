@@ -4,17 +4,22 @@ import ErisCore
 @main
 struct ErisIOSApp: App {
     @StateObject private var appState = ErisIOSState()
+    @Environment(\.scenePhase) private var scenePhase
     
     var body: some Scene {
         WindowGroup {
             NavigationStack {
                 IOSMainView()
                     .environmentObject(appState)
+                    .erisAIConsentPrompt(session: appState)
                     .sheet(isPresented: $appState.showOnboarding) {
                         OnboardingView(isPresented: $appState.showOnboarding)
                     }
             }
             .preferredColorScheme(.dark)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { ErisVaultLock.shared.lock() }
         }
     }
 }

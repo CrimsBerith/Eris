@@ -12,6 +12,7 @@ import ErisCore
 struct IOSMemoryView: View {
     @EnvironmentObject var appState: ErisIOSState
     @ObservedObject var vaultDocService = ErisVaultDocumentService.shared
+    @ObservedObject var vaultLock = ErisVaultLock.shared
     
     @State private var searchText: String = ""
     @State private var filterCategory: MemoryCategory? = nil
@@ -169,41 +170,50 @@ struct IOSMemoryView: View {
                                 .background(Capsule().fill(ErisTheme.thinkingAmber.opacity(0.15)))
                         }
                         
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 10) {
-                                ForEach(expiringDocs) { doc in
-                                    HStack(spacing: 8) {
-                                        Image(systemName: doc.category.icon)
-                                            .foregroundColor(ErisTheme.bronzeHighlight)
-                                            .font(.title3)
-                                        
-                                        VStack(alignment: .leading, spacing: 2) {
-                                            Text(doc.title)
-                                                .font(.caption).bold()
-                                                .foregroundColor(ErisTheme.coldWhite)
-                                            if let exp = doc.expirationDate ?? doc.warrantyEndDate {
-                                                Text("Son: \(exp.formatted(date: .numeric, time: .omitted))")
-                                                    .font(.system(size: 10))
-                                                    .foregroundColor(ErisTheme.coldGray)
-                                            }
-                                        }
-                                        
-                                        Button(action: { editingVaultDoc = doc }) {
-                                            Image(systemName: "pencil")
-                                                .font(.system(size: 11))
+                        if vaultLock.isUnlocked {
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 10) {
+                                    ForEach(expiringDocs) { doc in
+                                        HStack(spacing: 8) {
+                                            Image(systemName: doc.category.icon)
                                                 .foregroundColor(ErisTheme.bronzeHighlight)
-                                                .padding(4)
+                                                .font(.title3)
+                                        
+                                            VStack(alignment: .leading, spacing: 2) {
+                                                Text(doc.title)
+                                                    .font(.caption).bold()
+                                                    .foregroundColor(ErisTheme.coldWhite)
+                                                if let exp = doc.expirationDate ?? doc.warrantyEndDate {
+                                                    Text("Son: \(exp.formatted(date: .numeric, time: .omitted))")
+                                                        .font(.system(size: 10))
+                                                        .foregroundColor(ErisTheme.coldGray)
+                                                }
+                                            }
+                                        
+                                            Button(action: { editingVaultDoc = doc }) {
+                                                Image(systemName: "pencil")
+                                                    .font(.system(size: 11))
+                                                    .foregroundColor(ErisTheme.bronzeHighlight)
+                                                    .padding(4)
+                                            }
+                                            .buttonStyle(.plain)
                                         }
-                                        .buttonStyle(.plain)
+                                        .padding(10)
+                                        .background(
+                                            RoundedRectangle(cornerRadius: 12)
+                                                .fill(.ultraThinMaterial)
+                                                .overlay(RoundedRectangle(cornerRadius: 12).stroke(ErisTheme.thinkingAmber.opacity(0.3), lineWidth: 0.8))
+                                        )
                                     }
-                                    .padding(10)
-                                    .background(
-                                        RoundedRectangle(cornerRadius: 12)
-                                            .fill(.ultraThinMaterial)
-                                            .overlay(RoundedRectangle(cornerRadius: 12).stroke(ErisTheme.thinkingAmber.opacity(0.3), lineWidth: 0.8))
-                                    )
                                 }
                             }
+                        } else {
+                            Button(action: { Task { await vaultLock.unlock() } }) {
+                                Label("Belge adlarını görmek için kilidi aç", systemImage: "lock.fill")
+                                    .font(.caption)
+                                    .foregroundColor(ErisTheme.bronzeHighlight)
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
                     .padding(12)
@@ -331,19 +341,21 @@ struct IOSMemoryView: View {
                 // 5. Notlar & Dosyalar Kart Listesi
                 LazyVStack(spacing: 12) {
                     if showVaultDocsOnly {
-                        if vaultDocService.documents.isEmpty {
-                            EmptyVaultView(searchText: searchText)
-                        } else {
-                            ForEach(vaultDocService.documents) { doc in
-                                VaultDocCard(
-                                    doc: doc,
-                                    onEdit: {
-                                        editingVaultDoc = doc
-                                    },
-                                    onDelete: {
-                                        vaultDocService.deleteDocument(id: doc.id)
-                                    }
-                                )
+                        ErisVaultLockGate {
+                            if vaultDocService.documents.isEmpty {
+                                EmptyVaultView(searchText: searchText)
+                            } else {
+                                ForEach(vaultDocService.documents) { doc in
+                                    VaultDocCard(
+                                        doc: doc,
+                                        onEdit: {
+                                            editingVaultDoc = doc
+                                        },
+                                        onDelete: {
+                                            vaultDocService.deleteDocument(id: doc.id)
+                                        }
+                                    )
+                                }
                             }
                         }
                     } else if filteredMemories.isEmpty {
@@ -383,6 +395,7 @@ struct IOSMemoryView: View {
             .padding(.horizontal, 16)
             .padding(.bottom, 100)
         }
+        .onDisappear { vaultLock.lock() }
         .sheet(isPresented: $showingNewNoteSheet) {
             IOSNewNoteSheet { newRecord in
                 appState.addMemory(

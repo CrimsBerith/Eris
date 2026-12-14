@@ -11,6 +11,7 @@ struct ErisMacApp: App {
         WindowGroup {
             MainWindowView()
                 .environmentObject(appState)
+                .erisAIConsentPrompt(session: appState)
                 .frame(
                     minWidth: appState.isCompactMode ? 380 : 960,
                     maxWidth: appState.isCompactMode ? 420 : .infinity,

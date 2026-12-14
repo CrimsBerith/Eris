@@ -78,7 +78,8 @@ Eris; sadece bir yapay zekâ asistanı değil, yoğun tempolu moda tasarımcıla
 
 🔒 GİZLİLİK VE SIFIR-GÜVEN (ZERO-TRUST)
 • Eris, onayınız olmadan takviminize hiçbir etkinlik eklemez veya silemez.
-• Kişisel verileriniz Apple Keychain ve yerel şifreli veritabanında saklanır.
+• API anahtarlarınız Apple Keychain'de, kasa belgeleriniz cihazda AES-GCM ile şifreli saklanır; kasa Face ID ile açılır.
+• Bulut yapay zekâ sağlayıcısına veri gitmeden önce onayınız istenir.
 • Hiçbir reklam izleyicisi içermez, verileriniz üçüncü şahıslara satılmaz.
 ```
 
