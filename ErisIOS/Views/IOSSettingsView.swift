@@ -9,7 +9,6 @@ import ErisCore
 // 3. Ayarlar Görünümü
 struct IOSSettingsContentView: View {
     @EnvironmentObject var appState: ErisIOSState
-    @State private var customApiKey: String = KeychainManager.shared.getCustomOverrideApiKey() ?? ""
     @State private var customOpenAIApiKey: String = KeychainManager.shared.getOpenAIApiKey() ?? ""
     @State private var showDeveloperOptions: Bool = false
     @State private var savedNotice: String = ""
@@ -164,104 +163,13 @@ struct IOSSettingsContentView: View {
                         .overlay(RoundedRectangle(cornerRadius: 16).stroke(ErisTheme.bronzeAccent.opacity(0.2), lineWidth: 0.8))
                 )
                 
-                // Yapay Zekâ & Model Bölümü
+                // Yapay Zekâ Sağlayıcısı (Gemini, OpenAI, Claude, OpenRouter, Groq, Ollama ...)
+                AIProviderSettingsView()
+                
+                // Nöral Ses (OpenAI TTS)
                 VStack(alignment: .leading, spacing: 14) {
-                    HStack {
-                        Image(systemName: "checkmark.shield.fill")
-                            .foregroundColor(ErisTheme.listeningGreen)
-                            .font(.title3)
-                        
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("YAPAY ZEKÂ MOTORU")
-                                .font(.caption).bold()
-                                .foregroundColor(ErisTheme.bronzeHighlight)
-                                .tracking(1.2)
-                            Text("Eris Bulut Motoruna Doğrudan Bağlı")
-                                .font(.caption2)
-                                .foregroundColor(ErisTheme.coldGray)
-                        }
-                        
-                        Spacer()
-                        
-                        Text("Aktif")
-                            .font(.system(size: 11, weight: .bold))
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 3)
-                            .background(ErisTheme.listeningGreen.opacity(0.18))
-                            .foregroundColor(ErisTheme.listeningGreen)
-                            .clipShape(Capsule())
-                    }
-                    
-                    Text("Kullanıcının herhangi bir API anahtarı girmesine gerek yoktur. Tüm zekâ motoru ve oluşturduğunuz özel ajanlar yerleşik olarak çalışır.")
-                        .font(.caption2)
-                        .foregroundColor(ErisTheme.coldGray)
-                        .lineSpacing(2)
-                    
-                    Divider().background(Color.white.opacity(0.08))
-                    
-                    HStack {
-                        Text("Model:")
-                            .font(.subheadline).bold()
-                            .foregroundColor(ErisTheme.coldWhite)
-                        
-                        Spacer()
-                        
-                        Picker("Model Seçimi", selection: $appState.selectedModel) {
-                            ForEach(GeminiModelChoice.allCases, id: \.self) { model in
-                                Text(model.displayName).tag(model)
-                            }
-                        }
-                        .pickerStyle(.menu)
-                        .tint(ErisTheme.bronzeHighlight)
-                    }
-                    
-                    // Geliştirici Özel Anahtar (Opsiyonel)
-                    DisclosureGroup("Geliştirici Seçenekleri (İsteğe Bağlı)", isExpanded: $showDeveloperOptions) {
+                    DisclosureGroup("Nöral Ses (OpenAI TTS) — İsteğe Bağlı", isExpanded: $showDeveloperOptions) {
                         VStack(alignment: .leading, spacing: 10) {
-                            Text("Geliştirici testi için özel API anahtarı girilebilir:")
-                                .font(.caption2)
-                                .foregroundColor(ErisTheme.coldGray)
-                            
-                            SecureField("Özel API Anahtarı (Opsiyonel)", text: $customApiKey)
-                                .padding(10)
-                                .background(RoundedRectangle(cornerRadius: 8).fill(Color.white.opacity(0.06)))
-                                .foregroundColor(ErisTheme.coldWhite)
-                            
-                            HStack {
-                                Button(action: {
-                                    if KeychainManager.shared.saveApiKey(customApiKey) {
-                                        savedNotice = "Özel anahtar Keychain'e kaydedildi."
-                                    }
-                                }) {
-                                    Text("Kaydet")
-                                        .font(.caption).bold()
-                                        .foregroundColor(.black)
-                                        .padding(.horizontal, 14)
-                                        .padding(.vertical, 6)
-                                        .background(Capsule().fill(ErisTheme.bronzeHighlight))
-                                }
-                                
-                                if !customApiKey.isEmpty {
-                                    Button(action: {
-                                        KeychainManager.shared.deleteApiKey()
-                                        customApiKey = ""
-                                        savedNotice = "Yerleşik geliştirici anahtarına dönüldü."
-                                    }) {
-                                        Text("Sıfırla")
-                                            .font(.caption)
-                                            .foregroundColor(ErisTheme.coldGray)
-                                    }
-                                }
-                            }
-                            
-                            if !savedNotice.isEmpty {
-                                Text(savedNotice)
-                                    .font(.caption2)
-                                    .foregroundColor(ErisTheme.listeningGreen)
-                            }
-                            
-                            Divider().background(Color.white.opacity(0.06)).padding(.vertical, 4)
-                            
                             Text("Stüdyo Kalitesinde İnsan Sesi (OpenAI TTS):")
                                 .font(.caption2)
                                 .foregroundColor(ErisTheme.coldGray)
@@ -296,6 +204,12 @@ struct IOSSettingsContentView: View {
                                             .foregroundColor(ErisTheme.coldGray)
                                     }
                                 }
+                            }
+                            
+                            if !savedNotice.isEmpty {
+                                Text(savedNotice)
+                                    .font(.caption2)
+                                    .foregroundColor(ErisTheme.listeningGreen)
                             }
                         }
                         .padding(.top, 6)

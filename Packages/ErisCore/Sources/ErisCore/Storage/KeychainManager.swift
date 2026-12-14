@@ -70,6 +70,20 @@ public final class KeychainManager: @unchecked Sendable {
         deleteGeneric(account: vapiAssistantIdAccount)
     }
     
+    // MARK: - Genel Gizli Değerler (AI sağlayıcı profilleri vb.)
+    @discardableResult
+    public func saveSecret(_ value: String, account: String) -> Bool {
+        saveGeneric(account: account, value: value)
+    }
+
+    public func getSecret(account: String) -> String? {
+        getGeneric(account: account)
+    }
+
+    public func deleteSecret(account: String) {
+        deleteGeneric(account: account)
+    }
+
     // MARK: - Generic Keychain Helpers
     private func saveGeneric(account: String, value: String) -> Bool {
         guard let data = value.data(using: .utf8) else { return false }

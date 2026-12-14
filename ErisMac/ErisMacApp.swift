@@ -68,7 +68,11 @@ final class ErisMacState: ObservableObject {
     @Published var memories: [ErisMemoryRecord] = []
     @Published var marketItems: [MarketItem] = []
     @Published var marineInfo: MarineWeatherInfo = ExternalDataService.shared.getMarineWeather()
-    @Published var selectedModel: GeminiModelChoice = .flash2
+    /// Yapay zekâ yanıtı üretiliyor mu (akış sürerken true). Durdur düğmesini gösterir.
+    @Published var isGenerating: Bool = false
+    /// Son yanıtı veren sağlayıcı (yedeğe geçildiyse kullanıcıya gösterilir).
+    @Published var activeAIProviderLabel: String = ""
+    private var generationTask: Task<Void, Never>?
     @Published var selectedVoiceTone: ErisVoiceTone = ErisSpeaker.shared.selectedTone {
         didSet {
             ErisSpeaker.shared.selectedTone = selectedVoiceTone
@@ -216,6 +220,7 @@ final class ErisMacState: ObservableObject {
     }
     
     func clearChat() {
+        stopGenerating()
         withAnimation(.easeInOut(duration: 0.25)) {
             messages = [Message(role: .assistant, content: "Eris hazır. Dinliyorum.")]
             pendingApproval = nil
@@ -422,27 +427,81 @@ final class ErisMacState: ObservableObject {
             return
         }
         
-        let userMsg = Message(role: .user, content: trimmed)
-        messages.append(userMsg)
+        // Geçmiş, kullanıcının bu mesajı eklenmeden ÖNCE alınır (aksi hâlde istek iki kez gönderilirdi).
+        let history = messages
+        messages.append(Message(role: .user, content: trimmed))
         inputText = ""
-        isThinking = true
         
         ErisSpeaker.shared.stopSpeaking()
         isSpeaking = false
+        startAIReply(prompt: trimmed, history: history)
+    }
+    
+    /// Sağlayıcıdan bağımsız akışlı yanıt: metin geldikçe tek bir asistan baloncuğu güncellenir.
+    func startAIReply(prompt: String, history: [Message]) {
+        generationTask?.cancel()
+        isThinking = true
+        isGenerating = true
+        let placeholderID = UUID()
+        let startedAt = Date()
         
-        Task {
+        generationTask = Task { [weak self] in
+            var accumulated = ""
+            var placeholderInserted = false
             do {
-                GeminiClient.shared.selectedModel = self.selectedModel
-                let reply = try await GeminiClient.shared.generateContent(prompt: trimmed, conversationHistory: self.messages)
-                self.messages.append(Message(role: .assistant, content: reply))
-                self.isThinking = false
-                
-                ErisSpeaker.shared.speak(reply, tone: self.selectedVoiceTone)
+                for try await event in ErisAIService.shared.streamReply(prompt: prompt, history: history) {
+                    guard let self else { return }
+                    switch event {
+                    case .textDelta(let delta):
+                        accumulated += delta
+                        let bubble = Message(id: placeholderID, role: .assistant, content: accumulated, timestamp: startedAt)
+                        if placeholderInserted, let index = self.messages.firstIndex(where: { $0.id == placeholderID }) {
+                            self.messages[index] = bubble
+                        } else {
+                            self.messages.append(bubble)
+                            placeholderInserted = true
+                            self.isThinking = false
+                        }
+                    case .providerSelected(let name, _):
+                        self.activeAIProviderLabel = name
+                    case .usage, .finished:
+                        break
+                    }
+                }
+                guard let self else { return }
+                let finalText = accumulated.trimmingCharacters(in: .whitespacesAndNewlines)
+                if let index = self.messages.firstIndex(where: { $0.id == placeholderID }) {
+                    self.messages[index] = Message(id: placeholderID, role: .assistant, content: finalText, timestamp: startedAt)
+                }
+                self.finishGeneration()
+                if !finalText.isEmpty {
+                    ErisSpeaker.shared.speak(finalText, tone: self.selectedVoiceTone)
+                }
             } catch {
-                self.messages.append(Message(role: .assistant, content: "Hata: \(error.localizedDescription)"))
-                self.isThinking = false
+                guard let self else { return }
+                self.finishGeneration()
+                if case .cancelled = AIError.wrap(error) { return }
+                let text = "Hata: \(error.localizedDescription)"
+                if placeholderInserted, let index = self.messages.firstIndex(where: { $0.id == placeholderID }) {
+                    // Yarım kalan yanıtı koru, altına hatayı ekle.
+                    self.messages.insert(Message(role: .assistant, content: text, isError: true), at: index + 1)
+                } else {
+                    self.messages.append(Message(role: .assistant, content: text, isError: true))
+                }
             }
         }
+    }
+    
+    /// Kullanıcı "Durdur"a bastığında: akışı keser, o ana kadar gelen metin kalır.
+    func stopGenerating() {
+        generationTask?.cancel()
+        finishGeneration()
+    }
+    
+    private func finishGeneration() {
+        generationTask = nil
+        isThinking = false
+        isGenerating = false
     }
     
     func approvePendingAction() {

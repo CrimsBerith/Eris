@@ -359,15 +359,28 @@ struct MainWindowView: View {
                     .buttonStyle(.plain)
                     .help(appState.isListening ? L10n.tapToStop : L10n.tapToSpeak)
                     
-                    Button(action: {
-                        appState.sendUserMessage(appState.inputText)
-                    }) {
-                        Image(systemName: "arrow.up.circle.fill")
-                            .font(.system(size: 26))
-                            .foregroundColor(ErisTheme.bronzeHighlight)
+                    if appState.isGenerating {
+                        Button(action: {
+                            appState.stopGenerating()
+                        }) {
+                            Image(systemName: "stop.circle.fill")
+                                .font(.system(size: 26))
+                                .foregroundColor(ErisTheme.bronzeHighlight)
+                        }
+                        .buttonStyle(.plain)
+                        .help("Yanıtı durdur")
+                        .keyboardShortcut(".", modifiers: .command)
+                    } else {
+                        Button(action: {
+                            appState.sendUserMessage(appState.inputText)
+                        }) {
+                            Image(systemName: "arrow.up.circle.fill")
+                                .font(.system(size: 26))
+                                .foregroundColor(ErisTheme.bronzeHighlight)
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(appState.inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     }
-                    .buttonStyle(.plain)
-                    .disabled(appState.inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
                 .padding(appState.isCompactMode ? 10 : 14)
                 .background(

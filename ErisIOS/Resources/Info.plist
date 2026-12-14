@@ -43,6 +43,13 @@
     <string>Eris takviminizi okumak ve onayınızla etkinlik oluşturmak için takvim erişimi ister.</string>
     <key>NSLocationWhenInUseUsageDescription</key>
     <string>Eris konuma dayalı proaktif hatırlatmalar oluşturmak ve çevresel bildirimleri tetiklemek için konum izni ister.</string>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Eris, bilgisayarınızda çalışan yerel yapay zekâ sunucusuna (Ollama, LM Studio) bağlanmak için yerel ağ erişimi ister.</string>
     <key>ITSAppUsesNonExemptEncryption</key>
     <false/>
 </dict>

@@ -45,9 +45,25 @@ public struct ErisAppConfig: Sendable {
         return ""
     }
     
-    /// Sistemin kullanıma hazır olup olmadığını belirtir.
+    /// Diğer sağlayıcılar için koda gömülü geliştirici anahtarları (ör. [.anthropic: "..."]).
+    /// Güvenlik için tercih edilen yol: anahtarı Info.plist / ortam değişkeni ya da uygulama içi Keychain ile vermek.
+    public static var developerApiKeys: [AIProviderKind: String] = [:]
+
+    /// Sağlayıcı türüne göre koddaki geliştirici anahtarı.
+    public static func developerKey(for kind: AIProviderKind) -> String? {
+        let raw: String?
+        switch kind {
+        case .gemini: raw = developerApiKeys[kind] ?? developerApiKey
+        case .openAI: raw = developerApiKeys[kind] ?? developerOpenAIApiKey
+        default: raw = developerApiKeys[kind]
+        }
+        let trimmed = raw?.trimmingCharacters(in: .whitespacesAndNewlines)
+        return (trimmed?.isEmpty ?? true) ? nil : trimmed
+    }
+
+    /// Sistemin kullanıma hazır olup olmadığını belirtir (aktif AI sağlayıcısı gönderime hazır mı).
     public static var isConfigured: Bool {
-        return !activeApiKey.isEmpty
+        return AIProviderStore.shared.isActiveProfileReady
     }
     
     // MARK: - Neural AI Voice (OpenAI TTS & Stüdyo Kalitesinde İnsan Sesi)
@@ -72,6 +88,10 @@ public struct ErisAppConfig: Sendable {
         if let envKey = ProcessInfo.processInfo.environment["OPENAI_API_KEY"],
            !envKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             return envKey.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        // 5. Sohbet için eklenmiş bir OpenAI sağlayıcı profilinin anahtarı (aynı anahtarı iki kez girmemek için)
+        if let profileKey = AIProviderStore.shared.userKey(forFirstProfileOf: .openAI) {
+            return profileKey
         }
         return ""
     }

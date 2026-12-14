@@ -226,9 +226,14 @@ public final class ErisMemoryDatabase: @unchecked Sendable {
         sqlite3_exec(db, "ALTER TABLE memories ADD COLUMN file_name TEXT;", nil, nil, nil)
     }
     
+    /// İlk açılışta örnek hafızaları ekler.
+    /// Not: `init` içinden çağrılır; burada `saveMemory` (iCloud push) kullanılamaz, çünkü
+    /// `ErisSyncService.pushToCloud()` tekrar `ErisMemoryDatabase.shared`a erişir ve henüz
+    /// başlatılmakta olan singleton yeniden girilir (swift_once çökmesi). Ayrıca örnek
+    /// kayıtların iCloud verisini ezmesi de istenmez.
     private func seedDefaultMemoriesIfNeeded() {
         if getAllMemories().isEmpty {
-            saveMemory(ErisMemoryRecord(
+            saveMemoryInternal(ErisMemoryRecord(
                 category: .project,
                 title: "Eris Çok Dilli & Çok Ajanlı Mimari",
                 content: "12 dünya dili desteği, kullanıcı tanımlı özel ajanlar ve sesli not kasası hazır.",
@@ -237,7 +242,7 @@ public final class ErisMemoryDatabase: @unchecked Sendable {
                 fileName: "Eris_Mimari.md",
                 pinned: true
             ))
-            saveMemory(ErisMemoryRecord(
+            saveMemoryInternal(ErisMemoryRecord(
                 category: .technical,
                 title: "Swift 6 Concurrency & Actor Mimarisi",
                 content: "Data-race güvenliği için Sendable protokolü ve background task asenkron yönetimi.",
@@ -246,7 +251,7 @@ public final class ErisMemoryDatabase: @unchecked Sendable {
                 fileName: "Swift_Concurrency.swift",
                 pinned: true
             ))
-            saveMemory(ErisMemoryRecord(
+            saveMemoryInternal(ErisMemoryRecord(
                 category: .finance,
                 title: "İlk Çeyrek Bütçe & Fiyat Notları",
                 content: "Bulut yapay zekâ entegrasyonu ve sunucu maliyetleri ayrıldı. Kurlar takipte.",
@@ -255,7 +260,7 @@ public final class ErisMemoryDatabase: @unchecked Sendable {
                 fileName: "Butce_Q1.txt",
                 pinned: false
             ))
-            saveMemory(ErisMemoryRecord(
+            saveMemoryInternal(ErisMemoryRecord(
                 category: .designIdea,
                 title: "Koleksiyon Form & Silüet Notu",
                 content: "Akıcı formlar, biyomimetik drapeler ve doğal kumaş tuşesi vizyonu.",

@@ -30,6 +30,11 @@
     <string>Eris takviminizi okumak ve onayınızla etkinlik oluşturmak için takvim erişimi ister.</string>
     <key>NSLocationUsageDescription</key>
     <string>Eris konuma dayalı proaktif hatırlatmalar oluşturmak ve çevresel bildirimleri tetiklemek için konum izni ister.</string>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
     <key>ITSAppUsesNonExemptEncryption</key>
     <false/>
 </dict>

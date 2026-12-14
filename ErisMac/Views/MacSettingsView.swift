@@ -572,7 +572,6 @@ struct EditModuleSheetView: View {
 
 struct ModelApiSettingsTab: View {
     @ObservedObject var appState: ErisMacState
-    @State private var customApiKey: String = KeychainManager.shared.getCustomOverrideApiKey() ?? ""
     @State private var customOpenAIApiKey: String = KeychainManager.shared.getOpenAIApiKey() ?? ""
     @State private var savedMessage: String = ""
     @State private var showDeveloperSection: Bool = false
@@ -580,104 +579,12 @@ struct ModelApiSettingsTab: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                // Bağlantı ve Servis Durumu Kartı
-                VStack(alignment: .leading, spacing: 12) {
-                    HStack {
-                        Image(systemName: "checkmark.shield.fill")
-                            .font(.title2)
-                            .foregroundColor(ErisTheme.listeningGreen)
-                        
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Yapay Zekâ Motoru Aktif")
-                                .font(.headline)
-                                .foregroundColor(ErisTheme.coldWhite)
-                            Text("Eris, yüksek performanslı bulut motoruna doğrudan bağlıdır.")
-                                .font(.caption2)
-                                .foregroundColor(ErisTheme.coldGray)
-                        }
-                        
-                        Spacer()
-                        
-                        Text("Kullanıma Hazır")
-                            .font(.caption2).bold()
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 4)
-                            .background(ErisTheme.listeningGreen.opacity(0.18))
-                            .foregroundColor(ErisTheme.listeningGreen)
-                            .clipShape(Capsule())
-                    }
-                    
-                    Text("Son kullanıcıların herhangi bir teknik kurulum veya API anahtarı girişi yapmasına gerek yoktur. Tüm zekâ motoru ve oluşturulan özel ajanlar yerleşik olarak çalışır.")
-                        .font(.caption)
-                        .foregroundColor(ErisTheme.coldGray)
-                        .lineSpacing(2)
-                }
-                .padding(16)
-                .background(
-                    RoundedRectangle(cornerRadius: 12)
-                        .fill(Color.white.opacity(0.04))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 12)
-                                .stroke(Color.white.opacity(0.08), lineWidth: 0.8)
-                        )
-                )
-                
-                // Model Seçimi
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("Dil & Analiz Modeli")
-                        .font(.headline)
-                        .foregroundColor(ErisTheme.coldWhite)
-                    
-                    Picker("Model", selection: $appState.selectedModel) {
-                        ForEach(GeminiModelChoice.allCases, id: \.self) { model in
-                            Text(model.displayName).tag(model)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                    
-                    Text(appState.selectedModel == .flash ? "Flash: Ultra-hızlı yanıt süresi, anlık sesli sohbet ve yürüyüş brifingleri için optimize edilmiştir." : "Pro: İleri düzey karmaşık analizler, kod mimarisi ve çok adımlı görevler için derinlikli model.")
-                        .font(.caption2)
-                        .foregroundColor(ErisTheme.coldGray)
-                }
-                .padding(16)
-                .background(
-                    RoundedRectangle(cornerRadius: 12)
-                        .fill(Color.white.opacity(0.03))
-                )
+                // Yapay Zekâ Sağlayıcısı (Gemini, OpenAI, Claude, OpenRouter, Groq, Ollama ...)
+                AIProviderSettingsView()
                 
                 // Geliştirici / Gelişmiş Override Bölümü
-                DisclosureGroup("Gelişmiş Geliştirici Seçenekleri (İsteğe Bağlı)", isExpanded: $showDeveloperSection) {
+                DisclosureGroup("Nöral Ses (OpenAI TTS) — İsteğe Bağlı", isExpanded: $showDeveloperSection) {
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("Geliştirici veya özel test anahtarı girmek isterseniz burayı kullanabilirsiniz. Boş bırakıldığında yerleşik geliştirici anahtarı geçerlidir.")
-                            .font(.caption2)
-                            .foregroundColor(ErisTheme.coldGray)
-                        
-                        SecureField("Özel Geliştirici API Anahtarı (Opsiyonel)", text: $customApiKey)
-                            .textFieldStyle(.roundedBorder)
-                        
-                        HStack {
-                            Button("Özel Anahtarı Kaydet") {
-                                if KeychainManager.shared.saveApiKey(customApiKey) {
-                                    savedMessage = "Özel anahtar Keychain'e kaydedildi."
-                                }
-                            }
-                            .buttonStyle(.borderedProminent)
-                            .tint(ErisTheme.bronzeHighlight)
-                            .font(.caption)
-                            
-                            if !customApiKey.isEmpty {
-                                Button("Sıfırla (Yerleşiğe Dön)") {
-                                    KeychainManager.shared.deleteApiKey()
-                                    customApiKey = ""
-                                    savedMessage = "Yerleşik geliştirici anahtarına dönüldü."
-                                }
-                                .buttonStyle(.bordered)
-                                .font(.caption)
-                            }
-                        }
-                        
-                        Divider().padding(.vertical, 4)
-                        
                         Text("Stüdyo Kalitesinde İnsan Sesi (OpenAI TTS):")
                             .font(.caption2)
                             .foregroundColor(ErisTheme.coldGray)
