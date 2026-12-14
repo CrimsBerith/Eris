@@ -81,7 +81,7 @@ struct MacNotesAndFilesVaultSheet: View {
                     .font(.system(size: 11, weight: .bold))
                     .padding(.horizontal, 10).padding(.vertical, 5)
                     .background(RoundedRectangle(cornerRadius: 6).fill(ErisTheme.bronzeHighlight))
-                    .foregroundColor(.black)
+                    .foregroundColor(ErisTheme.onAccent)
                 }
                 .buttonStyle(.plain)
                 
@@ -93,7 +93,7 @@ struct MacNotesAndFilesVaultSheet: View {
                     }
                     .font(.system(size: 11, weight: .medium))
                     .padding(.horizontal, 10).padding(.vertical, 5)
-                    .background(RoundedRectangle(cornerRadius: 6).fill(Color.white.opacity(0.08)))
+                    .background(RoundedRectangle(cornerRadius: 6).fill(ErisTheme.ink.opacity(0.08)))
                     .foregroundColor(ErisTheme.coldWhite)
                 }
                 .buttonStyle(.plain)
@@ -109,7 +109,7 @@ struct MacNotesAndFilesVaultSheet: View {
             .padding(.horizontal, 20).padding(.vertical, 16)
             .background(ErisTheme.graphiteSurface)
             
-            Divider().background(Color.white.opacity(0.1))
+            Divider().background(ErisTheme.ink.opacity(0.1))
             
             // Yeni Not Ekleme Açılır Formu
             if showNewNoteForm {
@@ -118,7 +118,7 @@ struct MacNotesAndFilesVaultSheet: View {
                         TextField("Başlık (Örn: Q1 Sunucu Bütçesi)", text: $newTitle)
                             .textFieldStyle(.plain)
                             .padding(7)
-                            .background(Color.white.opacity(0.06))
+                            .background(ErisTheme.ink.opacity(0.06))
                             .cornerRadius(6)
                             .foregroundColor(ErisTheme.coldWhite)
                         
@@ -134,7 +134,7 @@ struct MacNotesAndFilesVaultSheet: View {
                         .textFieldStyle(.plain)
                         .lineLimit(3...5)
                         .padding(7)
-                        .background(Color.white.opacity(0.06))
+                        .background(ErisTheme.ink.opacity(0.06))
                         .cornerRadius(6)
                         .foregroundColor(ErisTheme.coldWhite)
                     
@@ -142,14 +142,14 @@ struct MacNotesAndFilesVaultSheet: View {
                         TextField("Etiketler (#finans, #sunucu)", text: $newTags)
                             .textFieldStyle(.plain)
                             .padding(6)
-                            .background(Color.white.opacity(0.06))
+                            .background(ErisTheme.ink.opacity(0.06))
                             .cornerRadius(6)
                             .foregroundColor(ErisTheme.coldWhite)
                         
                         TextField("Dosya Adı (Örn: Butce.md)", text: $newFileName)
                             .textFieldStyle(.plain)
                             .padding(6)
-                            .background(Color.white.opacity(0.06))
+                            .background(ErisTheme.ink.opacity(0.06))
                             .cornerRadius(6)
                             .foregroundColor(ErisTheme.coldWhite)
                         
@@ -161,15 +161,15 @@ struct MacNotesAndFilesVaultSheet: View {
                                 .font(.system(size: 11, weight: .bold))
                                 .padding(.horizontal, 12).padding(.vertical, 6)
                                 .background(RoundedRectangle(cornerRadius: 6).fill(ErisTheme.bronzeHighlight))
-                                .foregroundColor(.black)
+                                .foregroundColor(ErisTheme.onAccent)
                         }
                         .buttonStyle(.plain)
                         .disabled(newContent.trimmingCharacters(in: .whitespaces).isEmpty)
                     }
                 }
                 .padding(16)
-                .background(Color.white.opacity(0.02))
-                Divider().background(Color.white.opacity(0.08))
+                .background(ErisTheme.ink.opacity(0.02))
+                Divider().background(ErisTheme.ink.opacity(0.08))
             }
             
             // Filtre ve Arama Alanı (2 Kademeli Temiz Düzen)
@@ -192,7 +192,7 @@ struct MacNotesAndFilesVaultSheet: View {
                         }
                     }
                     .padding(.horizontal, 10).padding(.vertical, 6)
-                    .background(RoundedRectangle(cornerRadius: 8).fill(Color.white.opacity(0.05)))
+                    .background(RoundedRectangle(cornerRadius: 8).fill(ErisTheme.ink.opacity(0.05)))
                     
                     Spacer()
                     
@@ -223,7 +223,7 @@ struct MacNotesAndFilesVaultSheet: View {
             .padding(.horizontal, 20).padding(.vertical, 10)
             .background(ErisTheme.graphite)
             
-            Divider().background(Color.white.opacity(0.08))
+            Divider().background(ErisTheme.ink.opacity(0.08))
             
             // Proaktif Kasa & Süre Takibi (Bölüm 27, 28, 29)
             let expiringDocs = ErisVaultDocumentService.shared.getExpiringDocuments(withinDays: 180)
@@ -259,7 +259,7 @@ struct MacNotesAndFilesVaultSheet: View {
                                     .padding(.horizontal, 10).padding(.vertical, 6)
                                     .background(
                                         RoundedRectangle(cornerRadius: 8)
-                                            .fill(Color.white.opacity(0.04))
+                                            .fill(ErisTheme.ink.opacity(0.04))
                                             .overlay(RoundedRectangle(cornerRadius: 8).stroke(ErisTheme.thinkingAmber.opacity(0.3), lineWidth: 0.8))
                                     )
                                 }
@@ -276,7 +276,7 @@ struct MacNotesAndFilesVaultSheet: View {
                 }
                 .padding(.horizontal, 20).padding(.vertical, 8)
                 .background(ErisTheme.thinkingAmber.opacity(0.05))
-                Divider().background(Color.white.opacity(0.08))
+                Divider().background(ErisTheme.ink.opacity(0.08))
             }
             
             // Kayıtlar Grid/Listesi
@@ -504,10 +504,10 @@ struct MacVaultRecordDetailCard: View {
         .padding(12)
         .background(
             RoundedRectangle(cornerRadius: 10)
-                .fill(Color.white.opacity(0.03))
+                .fill(ErisTheme.ink.opacity(0.03))
                 .overlay(
                     RoundedRectangle(cornerRadius: 10)
-                        .stroke(record.pinned ? ErisTheme.bronzeAccent.opacity(0.35) : Color.white.opacity(0.06), lineWidth: 0.8)
+                        .stroke(record.pinned ? ErisTheme.bronzeAccent.opacity(0.35) : ErisTheme.ink.opacity(0.06), lineWidth: 0.8)
                 )
         )
     }
@@ -565,9 +565,9 @@ struct MacEditNoteSheet: View {
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 14)
-            .background(Color.white.opacity(0.04))
+            .background(ErisTheme.ink.opacity(0.04))
             
-            Divider().background(Color.white.opacity(0.08))
+            Divider().background(ErisTheme.ink.opacity(0.08))
             
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
@@ -580,8 +580,8 @@ struct MacEditNoteSheet: View {
                             .textFieldStyle(.plain)
                             .font(.system(size: 13, weight: .semibold))
                             .padding(9)
-                            .background(RoundedRectangle(cornerRadius: 8).fill(Color.white.opacity(0.05)))
-                            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.white.opacity(0.1), lineWidth: 0.8))
+                            .background(RoundedRectangle(cornerRadius: 8).fill(ErisTheme.ink.opacity(0.05)))
+                            .overlay(RoundedRectangle(cornerRadius: 8).stroke(ErisTheme.ink.opacity(0.1), lineWidth: 0.8))
                             .foregroundColor(ErisTheme.coldWhite)
                     }
                     
@@ -607,8 +607,8 @@ struct MacEditNoteSheet: View {
                                 .textFieldStyle(.plain)
                                 .font(.system(size: 12))
                                 .padding(8)
-                                .background(RoundedRectangle(cornerRadius: 8).fill(Color.white.opacity(0.05)))
-                                .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.white.opacity(0.1), lineWidth: 0.8))
+                                .background(RoundedRectangle(cornerRadius: 8).fill(ErisTheme.ink.opacity(0.05)))
+                                .overlay(RoundedRectangle(cornerRadius: 8).stroke(ErisTheme.ink.opacity(0.1), lineWidth: 0.8))
                                 .foregroundColor(ErisTheme.coldWhite)
                         }
                     }
@@ -632,7 +632,7 @@ struct MacEditNoteSheet: View {
                             .frame(minHeight: 180)
                             .scrollContentBackground(.hidden)
                             .background(RoundedRectangle(cornerRadius: 8).fill(ErisTheme.graphiteSurface))
-                            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.white.opacity(0.12), lineWidth: 0.8))
+                            .overlay(RoundedRectangle(cornerRadius: 8).stroke(ErisTheme.ink.opacity(0.12), lineWidth: 0.8))
                             .foregroundColor(ErisTheme.coldWhite)
                     }
                     
@@ -645,15 +645,15 @@ struct MacEditNoteSheet: View {
                             .textFieldStyle(.plain)
                             .font(.system(size: 12))
                             .padding(8)
-                            .background(RoundedRectangle(cornerRadius: 8).fill(Color.white.opacity(0.05)))
-                            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.white.opacity(0.1), lineWidth: 0.8))
+                            .background(RoundedRectangle(cornerRadius: 8).fill(ErisTheme.ink.opacity(0.05)))
+                            .overlay(RoundedRectangle(cornerRadius: 8).stroke(ErisTheme.ink.opacity(0.1), lineWidth: 0.8))
                             .foregroundColor(ErisTheme.coldWhite)
                     }
                 }
                 .padding(20)
             }
             
-            Divider().background(Color.white.opacity(0.08))
+            Divider().background(ErisTheme.ink.opacity(0.08))
             
             // Alt Butonlar
             HStack(spacing: 12) {
@@ -675,14 +675,14 @@ struct MacEditNoteSheet: View {
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
                     .background(RoundedRectangle(cornerRadius: 8).fill(ErisTheme.bronzeHighlight))
-                    .foregroundColor(.black)
+                    .foregroundColor(ErisTheme.onAccent)
                 }
                 .buttonStyle(.plain)
                 .disabled(editContent.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 12)
-            .background(Color.white.opacity(0.03))
+            .background(ErisTheme.ink.opacity(0.03))
         }
         .frame(width: 580, height: 500)
         .background(ErisTheme.graphite)
@@ -753,9 +753,9 @@ struct MacEditVaultDocSheet: View {
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 14)
-            .background(Color.white.opacity(0.04))
+            .background(ErisTheme.ink.opacity(0.04))
             
-            Divider().background(Color.white.opacity(0.08))
+            Divider().background(ErisTheme.ink.opacity(0.08))
             
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
@@ -766,7 +766,7 @@ struct MacEditVaultDocSheet: View {
                         TextField("Belge başlığı...", text: $title)
                             .textFieldStyle(.plain)
                             .padding(8)
-                            .background(RoundedRectangle(cornerRadius: 8).fill(Color.white.opacity(0.05)))
+                            .background(RoundedRectangle(cornerRadius: 8).fill(ErisTheme.ink.opacity(0.05)))
                             .foregroundColor(ErisTheme.coldWhite)
                     }
                     
@@ -790,7 +790,7 @@ struct MacEditVaultDocSheet: View {
                             TextField("Örn: U12345678", text: $documentNumber)
                                 .textFieldStyle(.plain)
                                 .padding(8)
-                                .background(RoundedRectangle(cornerRadius: 8).fill(Color.white.opacity(0.05)))
+                                .background(RoundedRectangle(cornerRadius: 8).fill(ErisTheme.ink.opacity(0.05)))
                                 .foregroundColor(ErisTheme.coldWhite)
                         }
                     }
@@ -802,7 +802,7 @@ struct MacEditVaultDocSheet: View {
                         TextField("Örn: T.C. İçişleri Bakanlığı / Apple", text: $issuer)
                             .textFieldStyle(.plain)
                             .padding(8)
-                            .background(RoundedRectangle(cornerRadius: 8).fill(Color.white.opacity(0.05)))
+                            .background(RoundedRectangle(cornerRadius: 8).fill(ErisTheme.ink.opacity(0.05)))
                             .foregroundColor(ErisTheme.coldWhite)
                     }
                     
@@ -830,7 +830,7 @@ struct MacEditVaultDocSheet: View {
                 .padding(20)
             }
             
-            Divider().background(Color.white.opacity(0.08))
+            Divider().background(ErisTheme.ink.opacity(0.08))
             
             HStack(spacing: 12) {
                 Button("Vazgeç") { dismiss() }
@@ -845,13 +845,13 @@ struct MacEditVaultDocSheet: View {
                     .font(.system(size: 12, weight: .bold))
                     .padding(.horizontal, 16).padding(.vertical, 8)
                     .background(RoundedRectangle(cornerRadius: 8).fill(ErisTheme.bronzeHighlight))
-                    .foregroundColor(.black)
+                    .foregroundColor(ErisTheme.onAccent)
                 }
                 .buttonStyle(.plain)
                 .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
             .padding(.horizontal, 20).padding(.vertical, 12)
-            .background(Color.white.opacity(0.03))
+            .background(ErisTheme.ink.opacity(0.03))
         }
         .frame(width: 520, height: 460)
         .background(ErisTheme.graphite)

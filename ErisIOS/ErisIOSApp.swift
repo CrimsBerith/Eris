@@ -14,7 +14,6 @@ struct ErisIOSApp: App {
                 .sheet(isPresented: $appState.showOnboarding) {
                     OnboardingView(isPresented: $appState.showOnboarding)
                 }
-                .preferredColorScheme(.dark)
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { ErisVaultLock.shared.lock() }

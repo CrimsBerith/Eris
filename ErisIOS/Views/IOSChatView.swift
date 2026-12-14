@@ -66,7 +66,7 @@ struct IOSChatView: View {
                 }
                 .padding(.horizontal, 9)
                 .padding(.vertical, 6)
-                .background(Capsule().fill(Color.white.opacity(0.06)))
+                .background(Capsule().fill(ErisTheme.ink.opacity(0.06)))
                 .accessibilityLabel(appState.marineInfo.isLive ? "Hava durumu: \(Int(appState.marineInfo.airTempCelsius.rounded())) derece" : "Hava durumu henüz alınamadı")
                 
                 // Sabah Brifingi Kısa Erişim
@@ -109,14 +109,14 @@ struct IOSChatView: View {
                         }
                         .padding(.horizontal, 9)
                         .padding(.vertical, 6)
-                        .background(Capsule().fill(Color.white.opacity(0.06)))
+                        .background(Capsule().fill(ErisTheme.ink.opacity(0.06)))
                     }
                     .buttonStyle(.plain)
                 }
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
-            .background(Color.white.opacity(0.02))
+            .background(ErisTheme.ink.opacity(0.02))
             
             // Mesaj Akışı veya Karşılama Başlangıç Paneli
             if appState.messages.count <= 1 {
@@ -184,7 +184,7 @@ struct IOSChatView: View {
                         .foregroundColor(.gray)
                     Button("Onayla") { appState.approvePendingAction() }
                         .font(.caption2).bold()
-                        .foregroundColor(.black)
+                        .foregroundColor(ErisTheme.onAccent)
                         .padding(.horizontal, 10).padding(.vertical, 5)
                         .background(Capsule().fill(ErisTheme.bronzeHighlight))
                 }
@@ -231,7 +231,7 @@ struct IOSChatView: View {
                 .background(
                     Capsule()
                         .fill(Color.black.opacity(0.4))
-                        .overlay(Capsule().stroke(Color.white.opacity(0.1), lineWidth: 0.8))
+                        .overlay(Capsule().stroke(ErisTheme.ink.opacity(0.1), lineWidth: 0.8))
                 )
                 .padding(.bottom, 6)
                 .transition(.opacity)
@@ -304,7 +304,7 @@ struct IOSChatView: View {
                 .padding(10)
                 .background(
                     RoundedRectangle(cornerRadius: 18)
-                        .fill(Color.white.opacity(0.08))
+                        .fill(ErisTheme.ink.opacity(0.08))
                         .overlay(
                             RoundedRectangle(cornerRadius: 18)
                                 .stroke(ErisTheme.bronzeAccent.opacity(0.22), lineWidth: 0.8)
@@ -324,7 +324,7 @@ struct IOSChatView: View {
                         }
                         
                         Circle()
-                            .fill(appState.isListening ? ErisTheme.listeningGreen : Color.white.opacity(0.08))
+                            .fill(appState.isListening ? ErisTheme.listeningGreen : ErisTheme.ink.opacity(0.08))
                             .frame(width: 38, height: 38)
                             .overlay(
                                 Circle().stroke(appState.isListening ? ErisTheme.listeningGreen : ErisTheme.bronzeAccent.opacity(0.3), lineWidth: 1)
@@ -423,7 +423,7 @@ struct IOSAgentQuickSwitcherView: View {
                                 .font(.title3)
                                 .foregroundColor(module.isEnabled ? ErisTheme.bronzeHighlight : ErisTheme.coldGray)
                                 .frame(width: 36, height: 36)
-                                .background(Circle().fill(Color.white.opacity(module.isEnabled ? 0.12 : 0.04)))
+                                .background(Circle().fill(ErisTheme.ink.opacity(module.isEnabled ? 0.12 : 0.04)))
                             
                             VStack(alignment: .leading, spacing: 2) {
                                 HStack(spacing: 6) {
@@ -455,7 +455,7 @@ struct IOSAgentQuickSwitcherView: View {
                                     .foregroundColor(module.isEnabled ? .black : ErisTheme.coldWhite)
                                     .padding(.horizontal, 10)
                                     .padding(.vertical, 5)
-                                    .background(Capsule().fill(module.isEnabled ? ErisTheme.bronzeHighlight : Color.white.opacity(0.1)))
+                                    .background(Capsule().fill(module.isEnabled ? ErisTheme.bronzeHighlight : ErisTheme.ink.opacity(0.1)))
                             }
                             .buttonStyle(.plain)
                         }
@@ -615,7 +615,7 @@ struct IOSChatBubble: View {
                             .foregroundColor(isCopied ? ErisTheme.listeningGreen : ErisTheme.coldGray)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 3.5)
-                            .background(Capsule().fill(Color.white.opacity(0.06)))
+                            .background(Capsule().fill(ErisTheme.ink.opacity(0.06)))
                         }
                         .buttonStyle(.plain)
                         
@@ -635,7 +635,7 @@ struct IOSChatBubble: View {
                             .foregroundColor(ErisTheme.coldGray)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 3.5)
-                            .background(Capsule().fill(Color.white.opacity(0.06)))
+                            .background(Capsule().fill(ErisTheme.ink.opacity(0.06)))
                         }
                         .buttonStyle(.plain)
                         

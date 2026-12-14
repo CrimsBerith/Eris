@@ -100,7 +100,7 @@ public struct SourceBadge: View {
             Capsule().fill(
                 source.lowercased() == "voice"
                     ? Color.purple.opacity(0.2)
-                    : Color.white.opacity(0.06)
+                    : ErisTheme.ink.opacity(0.06)
             )
         )
         .foregroundColor(color)
@@ -122,7 +122,7 @@ public struct TagBadge: View {
             .font(.system(size: size.fontSize))
             .padding(.horizontal, size.horizontalPadding)
             .padding(.vertical, size == .compact ? 1.5 : 2)
-            .background(Capsule().fill(Color.white.opacity(0.04)))
+            .background(Capsule().fill(ErisTheme.ink.opacity(0.04)))
             .foregroundColor(ErisTheme.coldGray)
     }
 }
@@ -157,7 +157,7 @@ public struct FileNameBadge: View {
         .font(.system(size: 8.5, weight: .medium))
         .padding(.horizontal, 5)
         .padding(.vertical, 2)
-        .background(RoundedRectangle(cornerRadius: 4).fill(Color.white.opacity(0.05)))
+        .background(RoundedRectangle(cornerRadius: 4).fill(ErisTheme.ink.opacity(0.05)))
         .foregroundColor(ErisTheme.coldWhite)
     }
 }

@@ -66,7 +66,7 @@ struct IOSSettingsContentView: View {
                                     .padding(.vertical, 7)
                                     .background(
                                         RoundedRectangle(cornerRadius: 10)
-                                            .fill(ErisLanguageManager.shared.currentLanguage == lang ? ErisTheme.bronzeHighlight : Color.white.opacity(0.06))
+                                            .fill(ErisLanguageManager.shared.currentLanguage == lang ? ErisTheme.bronzeHighlight : ErisTheme.ink.opacity(0.06))
                                     )
                                     .foregroundColor(ErisLanguageManager.shared.currentLanguage == lang ? .black : ErisTheme.coldWhite)
                                 }
@@ -115,7 +115,7 @@ struct IOSSettingsContentView: View {
                                     .font(.caption)
                                     .foregroundColor(ErisTheme.coldWhite)
                                     .padding(8)
-                                    .background(Circle().fill(Color.white.opacity(0.08)))
+                                    .background(Circle().fill(ErisTheme.ink.opacity(0.08)))
                             }
                             
                             Button(action: {
@@ -125,16 +125,16 @@ struct IOSSettingsContentView: View {
                                     .font(.caption2).bold()
                                     .foregroundColor(appState.selectedVoiceTone == tone ? .black : ErisTheme.coldWhite)
                                     .padding(.horizontal, 10).padding(.vertical, 5)
-                                    .background(Capsule().fill(appState.selectedVoiceTone == tone ? ErisTheme.bronzeHighlight : Color.white.opacity(0.1)))
+                                    .background(Capsule().fill(appState.selectedVoiceTone == tone ? ErisTheme.bronzeHighlight : ErisTheme.ink.opacity(0.1)))
                             }
                         }
                         .padding(.vertical, 4)
                         if tone != ErisVoiceTone.allCases.last {
-                            Divider().background(Color.white.opacity(0.06))
+                            Divider().background(ErisTheme.ink.opacity(0.06))
                         }
                     }
                     
-                    Divider().background(Color.white.opacity(0.06))
+                    Divider().background(ErisTheme.ink.opacity(0.06))
                     
                     // Doğallık & Ses Motoru Bilgisi
                     VStack(alignment: .leading, spacing: 6) {
@@ -185,7 +185,7 @@ struct IOSSettingsContentView: View {
                             
                             SecureField("OpenAI API Anahtarı (Opsiyonel)", text: $customOpenAIApiKey)
                                 .padding(10)
-                                .background(RoundedRectangle(cornerRadius: 8).fill(Color.white.opacity(0.06)))
+                                .background(RoundedRectangle(cornerRadius: 8).fill(ErisTheme.ink.opacity(0.06)))
                                 .foregroundColor(ErisTheme.coldWhite)
                             
                             HStack {
@@ -196,7 +196,7 @@ struct IOSSettingsContentView: View {
                                 }) {
                                     Text("Nöral Sesi Kaydet")
                                         .font(.caption).bold()
-                                        .foregroundColor(.black)
+                                        .foregroundColor(ErisTheme.onAccent)
                                         .padding(.horizontal, 14)
                                         .padding(.vertical, 6)
                                         .background(Capsule().fill(ErisTheme.bronzeHighlight))
@@ -257,7 +257,7 @@ struct IOSSettingsContentView: View {
                                 Text("Yeni Ajan Yarat")
                             }
                             .font(.caption2).bold()
-                            .foregroundColor(.black)
+                            .foregroundColor(ErisTheme.onAccent)
                             .padding(.horizontal, 10)
                             .padding(.vertical, 5)
                             .background(Capsule().fill(ErisTheme.bronzeHighlight))
@@ -349,12 +349,12 @@ struct IOSSettingsContentView: View {
                             .padding(.vertical, 4)
                             
                             if module.id != ErisAgentPersonaManager.shared.modules.last?.id {
-                                Divider().background(Color.white.opacity(0.08))
+                                Divider().background(ErisTheme.ink.opacity(0.08))
                             }
                         }
                     }
                     
-                    Divider().background(Color.white.opacity(0.1))
+                    Divider().background(ErisTheme.ink.opacity(0.1))
                     
                     Text("GENEL ÖZEL DİREKTİFLER")
                         .font(.caption2).bold()
@@ -367,7 +367,7 @@ struct IOSSettingsContentView: View {
                     
                     IOSCustomDirectivesEditorView()
                     
-                    Divider().background(Color.white.opacity(0.1))
+                    Divider().background(ErisTheme.ink.opacity(0.1))
                     
                     Button(action: { showResetAlert = true }) {
                         Text("Ajanları Varsayılana Sıfırla")
@@ -408,7 +408,7 @@ struct IOSSettingsContentView: View {
                         }) {
                             Text("Panele Git")
                                 .font(.caption2).bold()
-                                .foregroundColor(.black)
+                                .foregroundColor(ErisTheme.onAccent)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 4)
                                 .background(Capsule().fill(ErisTheme.bronzeHighlight))
@@ -443,7 +443,7 @@ struct IOSSettingsContentView: View {
                             .padding(.vertical, 3)
                             
                             if type != ErisWidgetType.allCases.last {
-                                Divider().background(Color.white.opacity(0.06))
+                                Divider().background(ErisTheme.ink.opacity(0.06))
                             }
                         }
                     }
@@ -511,7 +511,7 @@ struct IOSCustomDirectivesEditorView: View {
                 }) {
                     Text("Kaydet")
                         .font(.caption2).bold()
-                        .foregroundColor(.black)
+                        .foregroundColor(ErisTheme.onAccent)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 6)
                         .background(Capsule().fill(ErisTheme.bronzeHighlight))
@@ -527,7 +527,7 @@ struct IOSCustomDirectivesEditorView: View {
                         .foregroundColor(ErisTheme.coldWhite)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
-                        .background(Capsule().fill(Color.white.opacity(0.1)))
+                        .background(Capsule().fill(ErisTheme.ink.opacity(0.1)))
                 }
                 
                 Spacer()
@@ -590,7 +590,7 @@ struct IOSModuleEditSheet: View {
                                     .padding(.vertical, 7)
                                     .background(
                                         RoundedRectangle(cornerRadius: 10)
-                                            .fill(selectedTemplateId == tmpl.id ? ErisTheme.bronzeHighlight : Color.white.opacity(0.08))
+                                            .fill(selectedTemplateId == tmpl.id ? ErisTheme.bronzeHighlight : ErisTheme.ink.opacity(0.08))
                                     )
                                     .foregroundColor(selectedTemplateId == tmpl.id ? .black : ErisTheme.coldWhite)
                                 }
@@ -639,7 +639,7 @@ struct IOSModuleEditSheet: View {
                                             .font(.caption)
                                             .foregroundColor(icon == sym ? .black : ErisTheme.coldWhite)
                                             .padding(8)
-                                            .background(Circle().fill(icon == sym ? ErisTheme.bronzeHighlight : Color.white.opacity(0.1)))
+                                            .background(Circle().fill(icon == sym ? ErisTheme.bronzeHighlight : ErisTheme.ink.opacity(0.1)))
                                     }
                                 }
                             }

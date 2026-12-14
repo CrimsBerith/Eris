@@ -254,9 +254,9 @@ public struct ShimmerView: View {
             .fill(
                 LinearGradient(
                     colors: [
-                        Color.white.opacity(0.03),
-                        Color.white.opacity(0.08),
-                        Color.white.opacity(0.03)
+                        ErisTheme.ink.opacity(0.03),
+                        ErisTheme.ink.opacity(0.08),
+                        ErisTheme.ink.opacity(0.03)
                     ],
                     startPoint: .leading,
                     endPoint: .trailing

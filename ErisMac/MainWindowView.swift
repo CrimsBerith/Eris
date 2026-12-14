@@ -162,7 +162,7 @@ struct MainWindowView: View {
                     
                     Divider()
                         .frame(height: 16)
-                        .background(Color.white.opacity(0.12))
+                        .background(ErisTheme.ink.opacity(0.12))
                         .padding(.horizontal, 2)
                     
                     // AlwaysOnTop Pin Butonu
@@ -173,7 +173,7 @@ struct MainWindowView: View {
                             .font(.system(size: 12))
                             .foregroundColor(appState.isAlwaysOnTop ? ErisTheme.bronzeHighlight : ErisTheme.coldGray)
                             .padding(6)
-                            .background(Circle().fill(Color.white.opacity(0.05)))
+                            .background(Circle().fill(ErisTheme.ink.opacity(0.05)))
                     }
                     .buttonStyle(.plain)
                     .help(appState.isAlwaysOnTop ? "Her Zaman Üstte: Açık" : "Her Zaman Üstte: Kapalı")
@@ -186,7 +186,7 @@ struct MainWindowView: View {
                             .font(.system(size: 12))
                             .foregroundColor(ErisTheme.bronzeHighlight)
                             .padding(6)
-                            .background(Circle().fill(Color.white.opacity(0.05)))
+                            .background(Circle().fill(ErisTheme.ink.opacity(0.05)))
                     }
                     .buttonStyle(.plain)
                     .help(appState.isCompactMode ? "Tam Görünüme Geç" : "Kompakt Floating Panele Geç")
@@ -199,7 +199,7 @@ struct MainWindowView: View {
                 )
                 
                 Divider()
-                    .background(Color.white.opacity(0.08))
+                    .background(ErisTheme.ink.opacity(0.08))
                 
                 // Mesaj Akışı veya Karşılama Başlangıç Paneli
                 if appState.messages.count <= 1 {
@@ -352,7 +352,7 @@ struct MainWindowView: View {
                             .padding(7)
                             .background(
                                 Circle()
-                                    .fill(appState.isListening ? ErisTheme.listeningGreen : Color.white.opacity(0.08))
+                                    .fill(appState.isListening ? ErisTheme.listeningGreen : ErisTheme.ink.opacity(0.08))
                                     .overlay(Circle().stroke(appState.isListening ? ErisTheme.listeningGreen : ErisTheme.bronzeAccent.opacity(0.3), lineWidth: 0.8))
                             )
                     }
@@ -391,7 +391,7 @@ struct MainWindowView: View {
             // Eğer kompakt moddaysa yan panel gizlenir (Floating Panel tasarımı)
             if !appState.isCompactMode {
                 Divider()
-                    .background(Color.white.opacity(0.08))
+                    .background(ErisTheme.ink.opacity(0.08))
                 
                 // Sağ Bağlam Paneli (Seçili Widget'lar)
                 ScrollView {
@@ -451,7 +451,7 @@ struct MainWindowView: View {
                             .padding(12)
                             .background(
                                 RoundedRectangle(cornerRadius: 12)
-                                    .fill(Color.white.opacity(0.04))
+                                    .fill(ErisTheme.ink.opacity(0.04))
                                     .overlay(
                                         RoundedRectangle(cornerRadius: 12)
                                             .stroke(ErisTheme.bronzeAccent.opacity(0.18), lineWidth: 0.8)
@@ -488,7 +488,7 @@ struct MainWindowView: View {
                             .padding(12)
                             .background(
                                 RoundedRectangle(cornerRadius: 12)
-                                    .fill(Color.white.opacity(0.04))
+                                    .fill(ErisTheme.ink.opacity(0.04))
                                     .overlay(
                                         RoundedRectangle(cornerRadius: 12)
                                             .stroke(ErisTheme.thinkingAmber.opacity(0.25), lineWidth: 0.8)
@@ -537,7 +537,7 @@ struct MainWindowView: View {
                                 .padding(12)
                                 .background(
                                     RoundedRectangle(cornerRadius: 12)
-                                        .fill(Color.white.opacity(0.04))
+                                        .fill(ErisTheme.ink.opacity(0.04))
                                         .overlay(
                                             RoundedRectangle(cornerRadius: 12)
                                                 .stroke(ErisTheme.bronzeAccent.opacity(0.18), lineWidth: 0.8)
@@ -574,7 +574,7 @@ struct MainWindowView: View {
                             .padding(12)
                             .background(
                                 RoundedRectangle(cornerRadius: 12)
-                                    .fill(Color.white.opacity(0.04))
+                                    .fill(ErisTheme.ink.opacity(0.04))
                                     .overlay(
                                         RoundedRectangle(cornerRadius: 12)
                                             .stroke(ErisTheme.bronzeAccent.opacity(0.18), lineWidth: 0.8)
@@ -603,7 +603,7 @@ struct MainWindowView: View {
                                         .font(.system(size: 9, weight: .semibold))
                                         .foregroundColor(ErisTheme.coldWhite)
                                         .padding(.horizontal, 6).padding(.vertical, 2)
-                                        .background(Capsule().fill(Color.white.opacity(0.08)))
+                                        .background(Capsule().fill(ErisTheme.ink.opacity(0.08)))
                                     }
                                     .buttonStyle(.plain)
                                 }
@@ -626,7 +626,7 @@ struct MainWindowView: View {
                                         .textFieldStyle(.plain)
                                         .font(.caption)
                                         .padding(6)
-                                        .background(Color.white.opacity(0.05))
+                                        .background(ErisTheme.ink.opacity(0.05))
                                         .cornerRadius(6)
                                         .foregroundColor(ErisTheme.coldWhite)
                                         .onSubmit {
@@ -653,7 +653,7 @@ struct MainWindowView: View {
                             .padding(12)
                             .background(
                                 RoundedRectangle(cornerRadius: 12)
-                                    .fill(Color.white.opacity(0.04))
+                                    .fill(ErisTheme.ink.opacity(0.04))
                                     .overlay(
                                         RoundedRectangle(cornerRadius: 12)
                                             .stroke(ErisTheme.bronzeAccent.opacity(0.18), lineWidth: 0.8)
@@ -697,7 +697,7 @@ struct MainWindowView: View {
                             .padding(12)
                             .background(
                                 RoundedRectangle(cornerRadius: 12)
-                                    .fill(Color.white.opacity(0.04))
+                                    .fill(ErisTheme.ink.opacity(0.04))
                                     .overlay(
                                         RoundedRectangle(cornerRadius: 12)
                                             .stroke(ErisTheme.bronzeAccent.opacity(0.18), lineWidth: 0.8)
@@ -735,7 +735,7 @@ struct MainWindowView: View {
                             .padding(12)
                             .background(
                                 RoundedRectangle(cornerRadius: 12)
-                                    .fill(Color.white.opacity(0.04))
+                                    .fill(ErisTheme.ink.opacity(0.04))
                                     .overlay(
                                         RoundedRectangle(cornerRadius: 12)
                                             .stroke(ErisTheme.bronzeAccent.opacity(0.18), lineWidth: 0.8)
@@ -768,7 +768,7 @@ struct MainWindowView: View {
                                         Spacer()
                                     }
                                     .padding(6)
-                                    .background(Color.white.opacity(0.03))
+                                    .background(ErisTheme.ink.opacity(0.03))
                                     .cornerRadius(6)
                                 }
                                 .buttonStyle(.plain)
@@ -787,7 +787,7 @@ struct MainWindowView: View {
                                         Spacer()
                                     }
                                     .padding(6)
-                                    .background(Color.white.opacity(0.03))
+                                    .background(ErisTheme.ink.opacity(0.03))
                                     .cornerRadius(6)
                                 }
                                 .buttonStyle(.plain)
@@ -805,7 +805,7 @@ struct MainWindowView: View {
                                         Spacer()
                                     }
                                     .padding(6)
-                                    .background(Color.white.opacity(0.03))
+                                    .background(ErisTheme.ink.opacity(0.03))
                                     .cornerRadius(6)
                                 }
                                 .buttonStyle(.plain)
@@ -813,7 +813,7 @@ struct MainWindowView: View {
                             .padding(12)
                             .background(
                                 RoundedRectangle(cornerRadius: 12)
-                                    .fill(Color.white.opacity(0.04))
+                                    .fill(ErisTheme.ink.opacity(0.04))
                                     .overlay(
                                         RoundedRectangle(cornerRadius: 12)
                                             .stroke(ErisTheme.bronzeAccent.opacity(0.18), lineWidth: 0.8)

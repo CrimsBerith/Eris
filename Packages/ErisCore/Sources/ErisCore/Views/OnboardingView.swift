@@ -33,9 +33,9 @@ public struct OnboardingView: View {
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 14)
-            .background(Color.white.opacity(0.04))
+            .background(ErisTheme.ink.opacity(0.04))
             
-            Divider().background(Color.white.opacity(0.08))
+            Divider().background(ErisTheme.ink.opacity(0.08))
             
             // Adım İçerikleri (Kaydırılabilir)
             ScrollView {
@@ -54,7 +54,7 @@ public struct OnboardingView: View {
                 .padding(24)
             }
             
-            Divider().background(Color.white.opacity(0.08))
+            Divider().background(ErisTheme.ink.opacity(0.08))
             
             // Alt Butonlar
             HStack {
@@ -72,7 +72,7 @@ public struct OnboardingView: View {
                         .foregroundColor(ErisTheme.coldGray)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 9)
-                        .background(RoundedRectangle(cornerRadius: 10).fill(Color.white.opacity(0.05)))
+                        .background(RoundedRectangle(cornerRadius: 10).fill(ErisTheme.ink.opacity(0.05)))
                     }
                     .buttonStyle(.plain)
                 }
@@ -102,7 +102,7 @@ public struct OnboardingView: View {
                         Image(systemName: currentStep == 3 ? "checkmark" : "chevron.right")
                             .font(.system(size: 11, weight: .bold))
                     }
-                    .foregroundColor(.black)
+                    .foregroundColor(ErisTheme.onAccent)
                     .padding(.horizontal, 20)
                     .padding(.vertical, 10)
                     .background(
@@ -114,7 +114,7 @@ public struct OnboardingView: View {
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 14)
-            .background(Color.white.opacity(0.03))
+            .background(ErisTheme.ink.opacity(0.03))
         }
         .background(ErisTheme.graphite.ignoresSafeArea())
     }
@@ -153,14 +153,14 @@ public struct OnboardingView: View {
                                 
                                 Text(lang.englishName)
                                     .font(.system(size: 10))
-                                    .foregroundColor(langManager.currentLanguage == lang ? Color.black.opacity(0.7) : ErisTheme.coldGray)
+                                    .foregroundColor(langManager.currentLanguage == lang ? ErisTheme.onAccent.opacity(0.7) : ErisTheme.coldGray)
                             }
                             
                             Spacer()
                             
                             if langManager.currentLanguage == lang {
                                 Image(systemName: "checkmark.circle.fill")
-                                    .foregroundColor(.black)
+                                    .foregroundColor(ErisTheme.onAccent)
                                     .font(.caption)
                             }
                         }
@@ -168,10 +168,10 @@ public struct OnboardingView: View {
                         .padding(.vertical, 10)
                         .background(
                             RoundedRectangle(cornerRadius: 12)
-                                .fill(langManager.currentLanguage == lang ? ErisTheme.bronzeHighlight : Color.white.opacity(0.05))
+                                .fill(langManager.currentLanguage == lang ? ErisTheme.bronzeHighlight : ErisTheme.ink.opacity(0.05))
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 12)
-                                        .stroke(langManager.currentLanguage == lang ? Color.clear : Color.white.opacity(0.08), lineWidth: 0.8)
+                                        .stroke(langManager.currentLanguage == lang ? Color.clear : ErisTheme.ink.opacity(0.08), lineWidth: 0.8)
                                 )
                         )
                     }
@@ -266,7 +266,7 @@ public struct OnboardingView: View {
                                 .font(.caption)
                                 .foregroundColor(ErisTheme.bronzeHighlight)
                                 .padding(7)
-                                .background(Color.white.opacity(0.08))
+                                .background(ErisTheme.ink.opacity(0.08))
                                 .clipShape(Circle())
                         }
                         .buttonStyle(.plain)
@@ -282,16 +282,16 @@ public struct OnboardingView: View {
                     .padding(10)
                     .background(
                         RoundedRectangle(cornerRadius: 12)
-                            .fill(Color.white.opacity(selectedVoiceTone == tone ? 0.08 : 0.03))
+                            .fill(ErisTheme.ink.opacity(selectedVoiceTone == tone ? 0.08 : 0.03))
                             .overlay(
                                 RoundedRectangle(cornerRadius: 12)
-                                    .stroke(selectedVoiceTone == tone ? ErisTheme.bronzeHighlight.opacity(0.4) : Color.white.opacity(0.04), lineWidth: 0.8)
+                                    .stroke(selectedVoiceTone == tone ? ErisTheme.bronzeHighlight.opacity(0.4) : ErisTheme.ink.opacity(0.04), lineWidth: 0.8)
                             )
                     )
                 }
             }
             
-            Divider().background(Color.white.opacity(0.08))
+            Divider().background(ErisTheme.ink.opacity(0.08))
             
             Toggle("'Hey Eris' Dinleme (Wake Word)", isOn: $wakeWordEnabled)
                 .font(.subheadline)
@@ -391,8 +391,8 @@ private struct LifeOSFeatureRow: View {
         .padding(10)
         .background(
             RoundedRectangle(cornerRadius: 12)
-                .fill(Color.white.opacity(0.03))
-                .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.white.opacity(0.05), lineWidth: 0.8))
+                .fill(ErisTheme.ink.opacity(0.03))
+                .overlay(RoundedRectangle(cornerRadius: 12).stroke(ErisTheme.ink.opacity(0.05), lineWidth: 0.8))
         )
     }
 }

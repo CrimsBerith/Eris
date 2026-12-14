@@ -96,7 +96,7 @@ struct IOSMemoryView: View {
                                 RoundedRectangle(cornerRadius: 10)
                                     .fill(ErisTheme.bronzeHighlight)
                             )
-                            .foregroundColor(.black)
+                            .foregroundColor(ErisTheme.onAccent)
                         }
                     }
                     
@@ -116,7 +116,7 @@ struct IOSMemoryView: View {
                             }
                             .font(.system(size: 11, weight: .semibold))
                             .padding(.horizontal, 8).padding(.vertical, 4)
-                            .background(Capsule().fill(Color.white.opacity(0.08)))
+                            .background(Capsule().fill(ErisTheme.ink.opacity(0.08)))
                             .foregroundColor(ErisTheme.coldWhite)
                         }
                     }
@@ -143,7 +143,7 @@ struct IOSMemoryView: View {
                 .padding(.horizontal, 12).padding(.vertical, 10)
                 .background(
                     RoundedRectangle(cornerRadius: 14)
-                        .fill(Color.white.opacity(0.06))
+                        .fill(ErisTheme.ink.opacity(0.06))
                         .overlay(
                             RoundedRectangle(cornerRadius: 14)
                                 .stroke(ErisTheme.bronzeAccent.opacity(0.25), lineWidth: 0.8)
@@ -511,7 +511,7 @@ struct NoteVaultCard: View {
                         .foregroundColor(ErisTheme.coldWhite)
                 }
                 .padding(.horizontal, 8).padding(.vertical, 4)
-                .background(RoundedRectangle(cornerRadius: 6).fill(Color.white.opacity(0.06)))
+                .background(RoundedRectangle(cornerRadius: 6).fill(ErisTheme.ink.opacity(0.06)))
             }
             
             // Etiketler
@@ -523,7 +523,7 @@ struct NoteVaultCard: View {
                 }
             }
             
-            Divider().background(Color.white.opacity(0.08))
+            Divider().background(ErisTheme.ink.opacity(0.08))
             
             // Alt Bilgi & Aksiyon Butonları
             HStack {
@@ -580,7 +580,7 @@ struct NoteVaultCard: View {
                 .fill(.ultraThinMaterial)
                 .overlay(
                     RoundedRectangle(cornerRadius: 16)
-                        .stroke(record.pinned ? ErisTheme.bronzeAccent.opacity(0.4) : Color.white.opacity(0.08), lineWidth: record.pinned ? 1.0 : 0.6)
+                        .stroke(record.pinned ? ErisTheme.bronzeAccent.opacity(0.4) : ErisTheme.ink.opacity(0.08), lineWidth: record.pinned ? 1.0 : 0.6)
                 )
         )
     }
@@ -650,7 +650,7 @@ struct CategoryPill: View {
             }
             .font(.caption2).bold()
             .padding(.horizontal, 10).padding(.vertical, 6)
-            .background(Capsule().fill(isSelected ? color : Color.white.opacity(0.08)))
+            .background(Capsule().fill(isSelected ? color : ErisTheme.ink.opacity(0.08)))
             .foregroundColor(isSelected ? .black : ErisTheme.coldWhite)
         }
     }
@@ -668,7 +668,7 @@ struct SourceFilterPill: View {
                 .lineLimit(1)
                 .fixedSize(horizontal: true, vertical: false)
                 .padding(.horizontal, 8).padding(.vertical, 4)
-                .background(Capsule().fill(isSelected ? ErisTheme.bronzeAccent.opacity(0.4) : Color.white.opacity(0.04)))
+                .background(Capsule().fill(isSelected ? ErisTheme.bronzeAccent.opacity(0.4) : ErisTheme.ink.opacity(0.04)))
                 .foregroundColor(isSelected ? ErisTheme.bronzeHighlight : ErisTheme.coldGray)
         }
     }
@@ -692,7 +692,7 @@ struct StatBadge: View {
                 .foregroundColor(ErisTheme.coldWhite)
         }
         .padding(.horizontal, 6).padding(.vertical, 3)
-        .background(Capsule().fill(Color.white.opacity(0.05)))
+        .background(Capsule().fill(ErisTheme.ink.opacity(0.05)))
     }
 }
 
@@ -791,7 +791,6 @@ struct IOSNewNoteSheet: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
     }
 }
 
@@ -820,7 +819,7 @@ struct VaultDocCard: View {
                     .font(.title3)
                     .foregroundColor(ErisTheme.bronzeHighlight)
                     .frame(width: 32, height: 32)
-                    .background(Circle().fill(Color.white.opacity(0.06)))
+                    .background(Circle().fill(ErisTheme.ink.opacity(0.06)))
                 
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
@@ -832,7 +831,7 @@ struct VaultDocCard: View {
                             .font(.system(size: 9, weight: .bold))
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
-                            .background(Capsule().fill(Color.white.opacity(0.06)))
+                            .background(Capsule().fill(ErisTheme.ink.opacity(0.06)))
                             .foregroundColor(ErisTheme.coldGray)
                     }
                     
@@ -873,7 +872,7 @@ struct VaultDocCard: View {
                     }
                     .foregroundColor(ErisTheme.coldGray)
                     .padding(.horizontal, 6).padding(.vertical, 3)
-                    .background(RoundedRectangle(cornerRadius: 6).fill(Color.white.opacity(0.04)))
+                    .background(RoundedRectangle(cornerRadius: 6).fill(ErisTheme.ink.opacity(0.04)))
                 }
                 
                 if let exp = doc.expirationDate ?? doc.warrantyEndDate {
@@ -886,7 +885,7 @@ struct VaultDocCard: View {
                             .foregroundColor(doc.isExpiringSoon ? ErisTheme.thinkingAmber : ErisTheme.coldGray)
                     }
                     .padding(.horizontal, 6).padding(.vertical, 3)
-                    .background(RoundedRectangle(cornerRadius: 6).fill(doc.isExpiringSoon ? ErisTheme.thinkingAmber.opacity(0.12) : Color.white.opacity(0.04)))
+                    .background(RoundedRectangle(cornerRadius: 6).fill(doc.isExpiringSoon ? ErisTheme.thinkingAmber.opacity(0.12) : ErisTheme.ink.opacity(0.04)))
                 }
             }
             
@@ -969,7 +968,6 @@ struct IOSNewVaultDocSheet: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
     }
     
     private func saveDoc() {
@@ -1059,7 +1057,6 @@ struct IOSEditNoteSheet: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
     }
 }
 
@@ -1152,7 +1149,6 @@ struct IOSEditVaultDocSheet: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
     }
 }
 

@@ -123,7 +123,7 @@ struct GlassMessageBubble: View {
                             .foregroundColor(isCopied ? ErisTheme.listeningGreen : ErisTheme.coldGray)
                             .padding(.horizontal, 7)
                             .padding(.vertical, 3)
-                            .background(Capsule().fill(Color.white.opacity(0.06)))
+                            .background(Capsule().fill(ErisTheme.ink.opacity(0.06)))
                         }
                         .buttonStyle(.plain)
                         .help("Metni Panoya Kopyala")
@@ -145,7 +145,7 @@ struct GlassMessageBubble: View {
                             .foregroundColor(ErisTheme.coldGray)
                             .padding(.horizontal, 7)
                             .padding(.vertical, 3)
-                            .background(Capsule().fill(Color.white.opacity(0.06)))
+                            .background(Capsule().fill(ErisTheme.ink.opacity(0.06)))
                         }
                         .buttonStyle(.plain)
                         .help("Cevabı Seslendir / Durdur")
@@ -159,7 +159,7 @@ struct GlassMessageBubble: View {
                 .padding(13)
                 .background(
                     RoundedRectangle(cornerRadius: 16)
-                        .fill(Color.white.opacity(0.05))
+                        .fill(ErisTheme.ink.opacity(0.05))
                         .overlay(
                             RoundedRectangle(cornerRadius: 16)
                                 .stroke(ErisTheme.bronzeHighlight.opacity(0.35), lineWidth: 0.8)
@@ -346,7 +346,7 @@ struct MacAgentQuickPopoverView: View {
                                 .font(.system(size: 15))
                                 .foregroundColor(module.isEnabled ? ErisTheme.bronzeHighlight : ErisTheme.coldGray)
                                 .frame(width: 28, height: 28)
-                                .background(Circle().fill(Color.white.opacity(module.isEnabled ? 0.12 : 0.04)))
+                                .background(Circle().fill(ErisTheme.ink.opacity(module.isEnabled ? 0.12 : 0.04)))
                             
                             VStack(alignment: .leading, spacing: 2) {
                                 HStack(spacing: 6) {
@@ -371,13 +371,13 @@ struct MacAgentQuickPopoverView: View {
                             Spacer()
                             
                             Image(systemName: module.isEnabled ? "checkmark.circle.fill" : "circle")
-                                .foregroundColor(module.isEnabled ? ErisTheme.bronzeHighlight : Color.white.opacity(0.2))
+                                .foregroundColor(module.isEnabled ? ErisTheme.bronzeHighlight : ErisTheme.ink.opacity(0.2))
                                 .font(.system(size: 14))
                         }
                         .padding(7)
                         .background(
                             RoundedRectangle(cornerRadius: 8)
-                                .fill(Color.white.opacity(module.isEnabled ? 0.08 : 0.02))
+                                .fill(ErisTheme.ink.opacity(module.isEnabled ? 0.08 : 0.02))
                         )
                     }
                     .buttonStyle(.plain)
@@ -404,7 +404,7 @@ struct MacCategoryMiniButton: View {
                 .lineLimit(1)
                 .fixedSize(horizontal: true, vertical: false)
                 .padding(.horizontal, 6).padding(.vertical, 3)
-                .background(Capsule().fill(isSelected ? ErisTheme.bronzeHighlight.opacity(0.3) : Color.white.opacity(0.04)))
+                .background(Capsule().fill(isSelected ? ErisTheme.bronzeHighlight.opacity(0.3) : ErisTheme.ink.opacity(0.04)))
                 .foregroundColor(isSelected ? ErisTheme.bronzeHighlight : ErisTheme.coldGray)
         }
         .buttonStyle(.plain)
@@ -484,10 +484,10 @@ struct MacMemoryCardRow: View {
         .padding(8)
         .background(
             RoundedRectangle(cornerRadius: 8)
-                .fill(Color.white.opacity(0.03))
+                .fill(ErisTheme.ink.opacity(0.03))
                 .overlay(
                     RoundedRectangle(cornerRadius: 8)
-                        .stroke(record.pinned ? ErisTheme.bronzeAccent.opacity(0.3) : Color.white.opacity(0.04), lineWidth: 0.6)
+                        .stroke(record.pinned ? ErisTheme.bronzeAccent.opacity(0.3) : ErisTheme.ink.opacity(0.04), lineWidth: 0.6)
                 )
         )
         // Erişilebilirlik: satır için birleşik etiket

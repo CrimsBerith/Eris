@@ -105,7 +105,7 @@ public struct OpenLoopCardView: View {
         .padding(10)
         .background(
             RoundedRectangle(cornerRadius: 10)
-                .fill(Color.white.opacity(0.04))
+                .fill(ErisTheme.ink.opacity(0.04))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 10)
