@@ -18,6 +18,8 @@ open class ErisChatSession: ObservableObject {
     @Published public var isGenerating: Bool = false
     /// Son yanıtı veren sağlayıcı (yedeğe geçildiyse kullanıcıya gösterilir).
     @Published public var activeAIProviderLabel: String = ""
+    /// Bulut sağlayıcıya ilk gönderimden önce sorulan onay.
+    @Published public var aiConsentRequest: AIConsentRequest?
     @Published public var pendingApproval: PendingAction? = nil
 
     // MARK: - Ses
@@ -220,6 +222,7 @@ open class ErisChatSession: ObservableObject {
         withAnimation(.easeInOut(duration: 0.25)) {
             messages = [Message(role: .assistant, content: Self.greeting)]
             pendingApproval = nil
+            aiConsentRequest = nil
             inputText = ""
         }
     }
@@ -351,6 +354,11 @@ open class ErisChatSession: ObservableObject {
 
     /// Sağlayıcıdan bağımsız akışlı yanıt: metin geldikçe tek bir asistan baloncuğu güncellenir.
     public func startAIReply(prompt: String, history: [Message]) {
+        let missing = AIDataConsent.shared.missingConsent(for: AIProviderStore.shared.profileChain())
+        guard missing.isEmpty else {
+            aiConsentRequest = AIConsentRequest(kinds: missing, prompt: prompt, history: history)
+            return
+        }
         generationTask?.cancel()
         isThinking = true
         isGenerating = true
@@ -405,6 +413,22 @@ open class ErisChatSession: ObservableObject {
     }
 
     /// Kullanıcı "Durdur"a bastığında: akışı keser, o ana kadar gelen metin kalır.
+    public func approveAIConsent() {
+        guard let request = aiConsentRequest else { return }
+        aiConsentRequest = nil
+        AIDataConsent.shared.grant(request.kinds)
+        startAIReply(prompt: request.prompt, history: request.history)
+    }
+
+    public func declineAIConsent() {
+        guard aiConsentRequest != nil else { return }
+        aiConsentRequest = nil
+        messages.append(Message(
+            role: .assistant,
+            content: "Tamam, mesajını hiçbir yere göndermedim. Yapay zekâ yanıtı için ayarlardan onay verebilir ya da cihazında çalışan bir sağlayıcı (Ollama, LM Studio) seçebilirsin."
+        ))
+    }
+
     public func stopGenerating() {
         generationTask?.cancel()
         finishGeneration()

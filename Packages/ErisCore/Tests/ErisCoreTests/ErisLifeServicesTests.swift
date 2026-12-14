@@ -1,4 +1,5 @@
 import XCTest
+import CryptoKit
 @testable import ErisCore
 
 final class ErisLifeServicesTests: XCTestCase {
@@ -30,6 +31,8 @@ final class ErisLifeServicesTests: XCTestCase {
     }
     
     // MARK: - 3. Vault & Document Expirations (Pillar 8)
+    private let testSealer = ErisSymmetricSealer(key: SymmetricKey(size: .bits256))
+
     private func tempVaultURL() -> URL {
         FileManager.default.temporaryDirectory
             .appendingPathComponent("eris-vault-\(UUID().uuidString)")
@@ -38,7 +41,7 @@ final class ErisLifeServicesTests: XCTestCase {
 
     func testVaultStartsEmptyAndPersistsDocuments() {
         let url = tempVaultURL()
-        let service = ErisVaultDocumentService(fileURL: url)
+        let service = ErisVaultDocumentService(fileURL: url, sealer: testSealer)
         XCTAssertTrue(service.getDocuments().isEmpty, "Kasa örnek belgeyle başlamamalı")
 
         let doc = VaultDocumentRecord(
@@ -49,16 +52,31 @@ final class ErisLifeServicesTests: XCTestCase {
         service.addDocument(doc)
         XCTAssertEqual(service.getExpiringDocuments(withinDays: 180).map(\.id), [doc.id])
 
-        let reloaded = ErisVaultDocumentService(fileURL: url)
+        let reloaded = ErisVaultDocumentService(fileURL: url, sealer: testSealer)
         XCTAssertEqual(reloaded.getDocuments().map(\.id), [doc.id], "Belge yeniden açılışta geri gelmeli")
 
         reloaded.deleteDocument(id: doc.id)
-        XCTAssertTrue(ErisVaultDocumentService(fileURL: url).getDocuments().isEmpty)
+        XCTAssertTrue(ErisVaultDocumentService(fileURL: url, sealer: testSealer).getDocuments().isEmpty)
+    }
+
+    func testVaultFileIsEncryptedOnDisk() throws {
+        let url = tempVaultURL()
+        let service = ErisVaultDocumentService(fileURL: url, sealer: testSealer)
+        service.addDocument(VaultDocumentRecord(title: "Gizli Sözleşme", category: .contract, documentNumber: "AB-998877"))
+        let raw = try Data(contentsOf: url)
+        XCTAssertNil(raw.range(of: Data("AB-998877".utf8)), "Belge numarası diskte düz metin olarak durmamalı")
+        XCTAssertNil(raw.range(of: Data("Gizli".utf8)))
+
+        let otherKey = ErisVaultDocumentService(fileURL: url, sealer: ErisSymmetricSealer(key: SymmetricKey(size: .bits256)))
+        XCTAssertTrue(otherKey.getDocuments().isEmpty, "Başka anahtarla açılamamalı")
+        XCTAssertFalse(FileManager.default.fileExists(atPath: url.path), "Açılamayan dosya silinmeden kenara alınmalı")
+        let siblings = try FileManager.default.contentsOfDirectory(atPath: url.deletingLastPathComponent().path)
+        XCTAssertTrue(siblings.contains(where: { $0.contains("unreadable") }))
     }
 
     func testVaultDocumentUpdate() {
         let url = tempVaultURL()
-        let service = ErisVaultDocumentService(fileURL: url)
+        let service = ErisVaultDocumentService(fileURL: url, sealer: testSealer)
         var doc = VaultDocumentRecord(title: "Kira Sözleşmesi", category: .contract)
         service.addDocument(doc)
 
@@ -66,7 +84,7 @@ final class ErisLifeServicesTests: XCTestCase {
         doc.notes = "Notlar kullanıcı tarafından güncellendi."
         service.updateDocument(doc)
 
-        let fetched = ErisVaultDocumentService(fileURL: url).getDocuments().first(where: { $0.id == doc.id })
+        let fetched = ErisVaultDocumentService(fileURL: url, sealer: testSealer).getDocuments().first(where: { $0.id == doc.id })
         XCTAssertEqual(fetched?.title, "Güncellenmiş Kira Sözleşmesi")
         XCTAssertEqual(fetched?.notes, "Notlar kullanıcı tarafından güncellendi.")
     }

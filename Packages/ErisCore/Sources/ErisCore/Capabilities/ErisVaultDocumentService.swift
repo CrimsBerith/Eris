@@ -95,32 +95,53 @@ public struct VaultDocumentRecord: Identifiable, Codable, Equatable, Sendable {
 
 /// Bölüm 27, 28 & 29 ("Belgeler, Kişisel Arşiv & Güvenlik") gereğince:
 /// Kimlik, pasaport, sözleşmeler, garanti belgeleri ve resmî evrakları
-/// şifreli olarak yöneten ve süre bitimlerini proaktif takip eden Kasa Servisi.
+/// cihazda AES-GCM ile şifreli olarak yöneten ve süre bitimlerini proaktif takip eden Kasa Servisi.
 public final class ErisVaultDocumentService: ObservableObject, @unchecked Sendable {
     public static let shared = ErisVaultDocumentService()
     
     @Published public private(set) var documents: [VaultDocumentRecord] = []
     private let lock = NSLock()
     private let fileURL: URL
+    private let sealer: ErisDataSealer
 
     private convenience init() {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? FileManager.default.temporaryDirectory
-        self.init(fileURL: base.appendingPathComponent("Eris", isDirectory: true)
-            .appendingPathComponent("vault-documents.json"))
+        self.init(
+            fileURL: base.appendingPathComponent("Eris", isDirectory: true)
+                .appendingPathComponent("vault-documents.json"),
+            sealer: ErisKeychainSealer.vault
+        )
     }
 
-    /// Kasa boş başlar; kullanıcının eklediği belgeler cihazdaki dosyadan yüklenir.
-    init(fileURL: URL) {
+    /// Kasa boş başlar; kullanıcının eklediği belgeler cihazdaki şifreli dosyadan yüklenir.
+    init(fileURL: URL, sealer: ErisDataSealer) {
         self.fileURL = fileURL
-        self.documents = Self.loadDocuments(from: fileURL)
+        self.sealer = sealer
+        self.documents = Self.loadDocuments(from: fileURL, sealer: sealer)
     }
 
-    private static func loadDocuments(from url: URL) -> [VaultDocumentRecord] {
-        guard let data = try? Data(contentsOf: url) else { return [] }
+    private static func decode(_ data: Data) -> [VaultDocumentRecord]? {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
-        return (try? decoder.decode([VaultDocumentRecord].self, from: data)) ?? []
+        return try? decoder.decode([VaultDocumentRecord].self, from: data)
+    }
+
+    private static func loadDocuments(from url: URL, sealer: ErisDataSealer) -> [VaultDocumentRecord] {
+        guard let data = try? Data(contentsOf: url) else { return [] }
+        if let opened = try? sealer.open(data), let docs = decode(opened) {
+            return docs
+        }
+        // Eski şifresiz sürümden kalan dosya: oku, ilk kayıtta şifreli yazılır.
+        if let docs = decode(data) {
+            return docs
+        }
+        // Açılamayan dosyanın üzerine yazmamak için kenara alınır.
+        let stamp = Int(Date().timeIntervalSince1970)
+        let aside = url.deletingPathExtension().appendingPathExtension("unreadable-\(stamp).bin")
+        try? FileManager.default.moveItem(at: url, to: aside)
+        print("Kasa dosyası açılamadı, \(aside.lastPathComponent) olarak saklandı.")
+        return []
     }
 
     /// Çağıran kilidi tutarken çalışır.
@@ -128,7 +149,7 @@ public final class ErisVaultDocumentService: ObservableObject, @unchecked Sendab
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
         do {
-            let data = try encoder.encode(documents)
+            let data = try sealer.seal(encoder.encode(documents))
             try FileManager.default.createDirectory(
                 at: fileURL.deletingLastPathComponent(),
                 withIntermediateDirectories: true

@@ -33,6 +33,8 @@
         <string>UIInterfaceOrientationLandscapeLeft</string>
         <string>UIInterfaceOrientationLandscapeRight</string>
     </array>
+    <key>NSFaceIDUsageDescription</key>
+    <string>Eris kasadaki belgelerini yalnızca sen açabil diye Face ID ister.</string>
     <key>NSMicrophoneUsageDescription</key>
     <string>Eris ile sesli konuşmak ve komut vermek için mikrofon izni gereklidir.</string>
     <key>NSSpeechRecognitionUsageDescription</key>

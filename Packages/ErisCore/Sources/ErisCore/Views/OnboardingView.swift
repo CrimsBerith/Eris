@@ -343,7 +343,7 @@ public struct OnboardingView: View {
                     .frame(width: 24)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("iCloud Eşitleme").font(.subheadline).bold().foregroundColor(ErisTheme.coldWhite)
-                    Text("Mac ve iPhone arasında uçtan uca şifreli not ve kilitli belge senkronizasyonu.").font(.caption2).foregroundColor(ErisTheme.coldGray)
+                    Text("Hafıza notların Apple iCloud üzerinden Mac ve iPhone arasında eşitlenir. Kasa belgeleri yalnızca bu cihazda, şifreli tutulur.").font(.caption2).foregroundColor(ErisTheme.coldGray)
                 }
             }
             
@@ -353,8 +353,8 @@ public struct OnboardingView: View {
                     .foregroundColor(ErisTheme.listeningGreen)
                     .frame(width: 24)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Sıfır-Güven İcra (Zero-Trust)").font(.subheadline).bold().foregroundColor(ErisTheme.coldWhite)
-                    Text("Finans, mesaj veya randevu iptali gibi tüm riskli eylemler parmak izi/Face ID onayı olmadan gerçekleştirilmez.").font(.caption2).foregroundColor(ErisTheme.coldGray)
+                    Text("Önce Senin Onayın").font(.subheadline).bold().foregroundColor(ErisTheme.coldWhite)
+                    Text("Takvime etkinlik yazmak gibi eylemler sen onaylamadan yapılmaz. Kasa Face ID ile açılır; bulut yapay zekâya veri gitmeden önce izin sorulur.").font(.caption2).foregroundColor(ErisTheme.coldGray)
                 }
             }
         }

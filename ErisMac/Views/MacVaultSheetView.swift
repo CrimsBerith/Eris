@@ -7,6 +7,7 @@ import ErisCore
 struct MacNotesAndFilesVaultSheet: View {
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var appState: ErisMacState
+    @ObservedObject var vaultLock = ErisVaultLock.shared
     
     @State private var searchText: String = ""
     @State private var filterCategory: MemoryCategory? = nil
@@ -237,31 +238,40 @@ struct MacNotesAndFilesVaultSheet: View {
                             .foregroundColor(ErisTheme.thinkingAmber)
                     }
                     
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
-                            ForEach(expiringDocs) { doc in
-                                HStack(spacing: 8) {
-                                    Image(systemName: doc.category.icon)
-                                        .foregroundColor(ErisTheme.bronzeHighlight)
-                                    VStack(alignment: .leading, spacing: 1) {
-                                        Text(doc.title)
-                                            .font(.system(size: 11, weight: .bold))
-                                            .foregroundColor(ErisTheme.coldWhite)
-                                        if let exp = doc.expirationDate ?? doc.warrantyEndDate {
-                                            Text("Bitiş: \(exp.formatted(date: .numeric, time: .omitted))")
-                                                .font(.system(size: 9.5))
-                                                .foregroundColor(ErisTheme.coldGray)
+                    if vaultLock.isUnlocked {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 8) {
+                                ForEach(expiringDocs) { doc in
+                                    HStack(spacing: 8) {
+                                        Image(systemName: doc.category.icon)
+                                            .foregroundColor(ErisTheme.bronzeHighlight)
+                                        VStack(alignment: .leading, spacing: 1) {
+                                            Text(doc.title)
+                                                .font(.system(size: 11, weight: .bold))
+                                                .foregroundColor(ErisTheme.coldWhite)
+                                            if let exp = doc.expirationDate ?? doc.warrantyEndDate {
+                                                Text("Bitiş: \(exp.formatted(date: .numeric, time: .omitted))")
+                                                    .font(.system(size: 9.5))
+                                                    .foregroundColor(ErisTheme.coldGray)
+                                            }
                                         }
                                     }
+                                    .padding(.horizontal, 10).padding(.vertical, 6)
+                                    .background(
+                                        RoundedRectangle(cornerRadius: 8)
+                                            .fill(Color.white.opacity(0.04))
+                                            .overlay(RoundedRectangle(cornerRadius: 8).stroke(ErisTheme.thinkingAmber.opacity(0.3), lineWidth: 0.8))
+                                    )
                                 }
-                                .padding(.horizontal, 10).padding(.vertical, 6)
-                                .background(
-                                    RoundedRectangle(cornerRadius: 8)
-                                        .fill(Color.white.opacity(0.04))
-                                        .overlay(RoundedRectangle(cornerRadius: 8).stroke(ErisTheme.thinkingAmber.opacity(0.3), lineWidth: 0.8))
-                                )
                             }
                         }
+                    } else {
+                        Button(action: { Task { await vaultLock.unlock() } }) {
+                            Label("Belge adlarını görmek için kilidi aç", systemImage: "lock.fill")
+                                .font(.system(size: 11))
+                                .foregroundColor(ErisTheme.bronzeHighlight)
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
                 .padding(.horizontal, 20).padding(.vertical, 8)
@@ -325,6 +335,7 @@ struct MacNotesAndFilesVaultSheet: View {
                 )
             }
         }
+        .onDisappear { vaultLock.lock() }
         .sheet(item: $editingVaultDoc) { doc in
             MacEditVaultDocSheet(doc: doc) { updatedDoc in
                 ErisVaultDocumentService.shared.updateDocument(updatedDoc)
