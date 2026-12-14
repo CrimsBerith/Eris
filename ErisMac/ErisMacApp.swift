@@ -64,15 +64,14 @@ final class ErisMacState: ErisChatSession {
     private var localKeyMonitor: Any?
     private var globalKeyMonitor: Any?
     
-    override init() {
+    init() {
         super.init()
         
         // İlk açılış kontrolü (İlk kez açılıyorsa Onboarding aç)
         if !UserDefaults.standard.bool(forKey: "hasSeenOnboarding") {
             self.showOnboarding = true
         }
-        
-        MorningBriefingService.shared.scheduleDailyBriefing()
+
         
         // Arka planda canlı hava ve piyasa verilerini çek
         Task { [weak self] in

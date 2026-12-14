@@ -89,6 +89,10 @@ public struct OnboardingView: View {
                         UserDefaults.standard.set(selectedVoiceTone.rawValue, forKey: "selectedVoiceTone")
                         UserDefaults.standard.set(wakeWordEnabled, forKey: "wakeWordEnabled")
                         UserDefaults.standard.set(true, forKey: "hasSeenOnboarding")
+                        let briefingEnabled = morningBriefingEnabled
+                        Task {
+                            await MorningBriefingService.shared.setBriefingEnabled(briefingEnabled)
+                        }
                         isPresented = false
                     }
                 }) {
