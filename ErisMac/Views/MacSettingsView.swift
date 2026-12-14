@@ -198,7 +198,7 @@ struct MacWidgetRowView: View {
                 .font(.system(size: 18))
                 .foregroundColor(isEnabled ? ErisTheme.bronzeHighlight : ErisTheme.coldGray)
                 .frame(width: 36, height: 36)
-                .background(Color.white.opacity(isEnabled ? 0.08 : 0.03))
+                .background(ErisTheme.ink.opacity(isEnabled ? 0.08 : 0.03))
                 .clipShape(RoundedRectangle(cornerRadius: 8))
             
             VStack(alignment: .leading, spacing: 2) {
@@ -222,10 +222,10 @@ struct MacWidgetRowView: View {
         .padding(12)
         .background(
             RoundedRectangle(cornerRadius: 10)
-                .fill(Color.white.opacity(0.03))
+                .fill(ErisTheme.ink.opacity(0.03))
                 .overlay(
                     RoundedRectangle(cornerRadius: 10)
-                        .stroke(Color.white.opacity(0.06), lineWidth: 0.8)
+                        .stroke(ErisTheme.ink.opacity(0.06), lineWidth: 0.8)
                 )
         )
     }
@@ -501,8 +501,8 @@ struct EditModuleSheetView: View {
                                 .font(.caption2)
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 5)
-                                .background(RoundedRectangle(cornerRadius: 6).fill(selectedTemplateId == tmpl.id ? ErisTheme.bronzeHighlight : Color.white.opacity(0.08)))
-                                .foregroundColor(selectedTemplateId == tmpl.id ? .black : ErisTheme.coldWhite)
+                                .background(RoundedRectangle(cornerRadius: 6).fill(selectedTemplateId == tmpl.id ? ErisTheme.bronzeHighlight : ErisTheme.ink.opacity(0.08)))
+                                .foregroundColor(selectedTemplateId == tmpl.id ? ErisTheme.onAccent : ErisTheme.coldWhite)
                             }
                             .buttonStyle(.plain)
                         }
@@ -528,7 +528,7 @@ struct EditModuleSheetView: View {
                                 .font(.title3)
                                 .foregroundColor(ErisTheme.bronzeHighlight)
                                 .frame(width: 32, height: 32)
-                                .background(Circle().fill(Color.white.opacity(0.1)))
+                                .background(Circle().fill(ErisTheme.ink.opacity(0.1)))
                             
                             ScrollView(.horizontal, showsIndicators: false) {
                                 HStack(spacing: 6) {
@@ -536,9 +536,9 @@ struct EditModuleSheetView: View {
                                         Button(action: { icon = sym }) {
                                             Image(systemName: sym)
                                                 .font(.caption)
-                                                .foregroundColor(icon == sym ? .black : ErisTheme.coldWhite)
+                                                .foregroundColor(icon == sym ? ErisTheme.onAccent : ErisTheme.coldWhite)
                                                 .padding(6)
-                                                .background(Circle().fill(icon == sym ? ErisTheme.bronzeHighlight : Color.white.opacity(0.1)))
+                                                .background(Circle().fill(icon == sym ? ErisTheme.bronzeHighlight : ErisTheme.ink.opacity(0.1)))
                                         }
                                         .buttonStyle(.plain)
                                     }
@@ -635,7 +635,7 @@ struct ModelApiSettingsTab: View {
                 .font(.caption)
                 .foregroundColor(ErisTheme.coldGray)
                 .padding(14)
-                .background(RoundedRectangle(cornerRadius: 10).fill(Color.white.opacity(0.02)))
+                .background(RoundedRectangle(cornerRadius: 10).fill(ErisTheme.ink.opacity(0.02)))
             }
             .padding(20)
         }

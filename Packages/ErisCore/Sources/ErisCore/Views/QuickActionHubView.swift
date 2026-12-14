@@ -138,7 +138,7 @@ public struct ErisPromptSuggestionsBar: View {
                         .padding(.vertical, 6)
                         .background(
                             Capsule()
-                                .fill(Color.white.opacity(0.06))
+                                .fill(ErisTheme.ink.opacity(0.06))
                                 .overlay(
                                     Capsule()
                                         .stroke(item.color.opacity(0.28), lineWidth: 0.7)
@@ -294,7 +294,7 @@ public struct ErisQuickActionHubView: View {
                 .padding(14)
                 .background(
                     RoundedRectangle(cornerRadius: 16)
-                        .fill(Color.white.opacity(0.05))
+                        .fill(ErisTheme.ink.opacity(0.05))
                         .overlay(
                             RoundedRectangle(cornerRadius: 16)
                                 .stroke((isDaytime ? Color(red: 0.98, green: 0.75, blue: 0.28) : Color(red: 0.45, green: 0.45, blue: 0.85)).opacity(0.35), lineWidth: 0.8)
@@ -412,7 +412,7 @@ private struct QuickActionCard: View {
             .padding(12)
             .background(
                 RoundedRectangle(cornerRadius: 14)
-                    .fill(Color.white.opacity(0.04))
+                    .fill(ErisTheme.ink.opacity(0.04))
                     .overlay(
                         RoundedRectangle(cornerRadius: 14)
                             .stroke(color.opacity(0.2), lineWidth: 0.8)

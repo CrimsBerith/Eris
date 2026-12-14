@@ -65,7 +65,7 @@ struct MacChecklistsSheetView: View {
                     .font(.system(size: 11, weight: .bold))
                     .padding(.horizontal, 10).padding(.vertical, 5)
                     .background(RoundedRectangle(cornerRadius: 6).fill(ErisTheme.bronzeHighlight))
-                    .foregroundColor(.black)
+                    .foregroundColor(ErisTheme.onAccent)
                 }
                 .buttonStyle(.plain)
                 
@@ -80,7 +80,7 @@ struct MacChecklistsSheetView: View {
             .padding(.horizontal, 20).padding(.vertical, 16)
             .background(ErisTheme.graphiteSurface)
             
-            Divider().background(Color.white.opacity(0.1))
+            Divider().background(ErisTheme.ink.opacity(0.1))
             
             // Yeni Liste Oluşturma Açılır Formu
             if showNewListForm {
@@ -89,7 +89,7 @@ struct MacChecklistsSheetView: View {
                         TextField("Liste Başlığı (Örn: Paris Moda Haftası Bavulu)", text: $newTitle)
                             .textFieldStyle(.plain)
                             .padding(7)
-                            .background(Color.white.opacity(0.06))
+                            .background(ErisTheme.ink.opacity(0.06))
                             .cornerRadius(6)
                             .foregroundColor(ErisTheme.coldWhite)
                         
@@ -105,14 +105,14 @@ struct MacChecklistsSheetView: View {
                         TextField("Hedef Şehir (Opsiyonel)", text: $newCity)
                             .textFieldStyle(.plain)
                             .padding(6)
-                            .background(Color.white.opacity(0.06))
+                            .background(ErisTheme.ink.opacity(0.06))
                             .cornerRadius(6)
                             .foregroundColor(ErisTheme.coldWhite)
                         
                         TextField("Hava Durumu Notu (Opsiyonel)", text: $newWeatherNote)
                             .textFieldStyle(.plain)
                             .padding(6)
-                            .background(Color.white.opacity(0.06))
+                            .background(ErisTheme.ink.opacity(0.06))
                             .cornerRadius(6)
                             .foregroundColor(ErisTheme.coldWhite)
                     }
@@ -120,7 +120,7 @@ struct MacChecklistsSheetView: View {
                     TextField("Başlangıç Maddeleri (Virgülle ayırın: Pasaport, Şarj adaptörü, Cüzdan...)", text: $newItemsText)
                         .textFieldStyle(.plain)
                         .padding(7)
-                        .background(Color.white.opacity(0.06))
+                        .background(ErisTheme.ink.opacity(0.06))
                         .cornerRadius(6)
                         .foregroundColor(ErisTheme.coldWhite)
                     
@@ -142,15 +142,15 @@ struct MacChecklistsSheetView: View {
                                 .font(.system(size: 11, weight: .bold))
                                 .padding(.horizontal, 14).padding(.vertical, 6)
                                 .background(RoundedRectangle(cornerRadius: 6).fill(ErisTheme.bronzeHighlight))
-                                .foregroundColor(.black)
+                                .foregroundColor(ErisTheme.onAccent)
                         }
                         .buttonStyle(.plain)
                         .disabled(newTitle.trimmingCharacters(in: .whitespaces).isEmpty)
                     }
                 }
                 .padding(16)
-                .background(Color.white.opacity(0.02))
-                Divider().background(Color.white.opacity(0.08))
+                .background(ErisTheme.ink.opacity(0.02))
+                Divider().background(ErisTheme.ink.opacity(0.08))
             }
             
             // Kategori Filtre Butonları (Yatay Kaydırılabilir)
@@ -170,7 +170,7 @@ struct MacChecklistsSheetView: View {
             .padding(.horizontal, 20).padding(.vertical, 10)
             .background(ErisTheme.graphite)
             
-            Divider().background(Color.white.opacity(0.08))
+            Divider().background(ErisTheme.ink.opacity(0.08))
             
             // Liste Kartları
             ScrollView {
@@ -272,7 +272,7 @@ struct MacChecklistDetailCard: View {
                             Text(city)
                                 .font(.system(size: 9.5, weight: .semibold))
                                 .padding(.horizontal, 6).padding(.vertical, 2)
-                                .background(Capsule().fill(Color.white.opacity(0.06)))
+                                .background(Capsule().fill(ErisTheme.ink.opacity(0.06)))
                                 .foregroundColor(ErisTheme.coldGray)
                         }
                     }
@@ -296,7 +296,7 @@ struct MacChecklistDetailCard: View {
                     .font(.system(size: 11, weight: .bold, design: .monospaced))
                     .foregroundColor(checklist.progressFraction == 1.0 ? ErisTheme.listeningGreen : ErisTheme.coldWhite)
                     .padding(.horizontal, 7).padding(.vertical, 3)
-                    .background(Capsule().fill(checklist.progressFraction == 1.0 ? ErisTheme.listeningGreen.opacity(0.2) : Color.white.opacity(0.06)))
+                    .background(Capsule().fill(checklist.progressFraction == 1.0 ? ErisTheme.listeningGreen.opacity(0.2) : ErisTheme.ink.opacity(0.06)))
                 
                 // Menü (Tümünü Tamamla, Temizle, Sil)
                 Menu {
@@ -322,7 +322,7 @@ struct MacChecklistDetailCard: View {
             // İlerleme Çubuğu
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Color.white.opacity(0.06)).frame(height: 4)
+                    Capsule().fill(ErisTheme.ink.opacity(0.06)).frame(height: 4)
                     Capsule()
                         .fill(checklist.progressFraction == 1.0 ? ErisTheme.listeningGreen : ErisTheme.bronzeHighlight)
                         .frame(width: geo.size.width * CGFloat(checklist.progressFraction), height: 4)
@@ -354,7 +354,7 @@ struct MacChecklistDetailCard: View {
                             Text(cat)
                                 .font(.system(size: 9))
                                 .padding(.horizontal, 5).padding(.vertical, 1.5)
-                                .background(Capsule().fill(Color.white.opacity(0.04)))
+                                .background(Capsule().fill(ErisTheme.ink.opacity(0.04)))
                                 .foregroundColor(ErisTheme.coldGray)
                         }
                         
@@ -379,7 +379,7 @@ struct MacChecklistDetailCard: View {
                     .textFieldStyle(.plain)
                     .font(.system(size: 11.5))
                     .padding(6)
-                    .background(Color.white.opacity(0.04))
+                    .background(ErisTheme.ink.opacity(0.04))
                     .cornerRadius(6)
                     .foregroundColor(ErisTheme.coldWhite)
                     .onSubmit {
@@ -399,7 +399,7 @@ struct MacChecklistDetailCard: View {
         .padding(14)
         .background(
             RoundedRectangle(cornerRadius: 12)
-                .fill(Color.white.opacity(0.03))
+                .fill(ErisTheme.ink.opacity(0.03))
                 .overlay(
                     RoundedRectangle(cornerRadius: 12)
                         .stroke(ErisTheme.bronzeAccent.opacity(0.2), lineWidth: 0.8)

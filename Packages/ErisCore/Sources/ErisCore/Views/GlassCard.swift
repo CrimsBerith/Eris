@@ -67,7 +67,7 @@ private struct ErisGlassModifier: ViewModifier {
                         ? AnyShapeStyle(ErisTheme.graphiteSurface)
                         : AnyShapeStyle(ErisTheme.cardSurfaceGradient)
                 )
-                .overlay(shape.stroke(Color.white.opacity(0.06), lineWidth: 0.8))
+                .overlay(shape.stroke(ErisTheme.ink.opacity(0.06), lineWidth: 0.8))
             )
             .shadow(color: Color.black.opacity(0.12), radius: 8, y: 2)
     }
@@ -225,13 +225,13 @@ public struct GlassPillButton: View {
                 Capsule()
                     .fill(isHighlighted
                           ? ErisTheme.bronzeHighlight.opacity(0.2)
-                          : Color.white.opacity(0.08))
+                          : ErisTheme.ink.opacity(0.08))
                     .overlay(
                         Capsule()
                             .stroke(
                                 isHighlighted
                                     ? ErisTheme.bronzeAccent.opacity(0.4)
-                                    : Color.white.opacity(0.15),
+                                    : ErisTheme.ink.opacity(0.15),
                                 lineWidth: 0.8
                             )
                     )

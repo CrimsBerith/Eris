@@ -80,7 +80,7 @@ public struct SafeActionBannerView: View {
                         Text("Onayla & İcra Et")
                     }
                     .font(.system(size: 12, weight: .bold))
-                    .foregroundColor(.black)
+                    .foregroundColor(ErisTheme.onAccent)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 6)
                     .background(

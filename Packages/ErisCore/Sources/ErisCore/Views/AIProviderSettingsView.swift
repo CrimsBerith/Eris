@@ -96,7 +96,7 @@ public struct AIProviderSettingsView: View {
     }
 
     private var divider: some View {
-        Divider().background(Color.white.opacity(0.08))
+        Divider().background(ErisTheme.ink.opacity(0.08))
     }
 
     // MARK: Profil Seçimi
@@ -229,7 +229,7 @@ public struct AIProviderSettingsView: View {
                 } label: {
                     Text(hasUnsavedChanges ? "Kaydet" : "Kaydedildi")
                         .font(.caption).bold()
-                        .foregroundColor(.black)
+                        .foregroundColor(ErisTheme.onAccent)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 6)
                         .background(Capsule().fill(hasUnsavedChanges ? ErisTheme.bronzeHighlight : ErisTheme.coldGray.opacity(0.5)))
@@ -453,7 +453,7 @@ struct ErisFieldStyle: ViewModifier {
             #endif
             .font(.caption)
             .padding(8)
-            .background(RoundedRectangle(cornerRadius: 8).fill(Color.white.opacity(0.06)))
+            .background(RoundedRectangle(cornerRadius: 8).fill(ErisTheme.ink.opacity(0.06)))
             .foregroundColor(ErisTheme.coldWhite)
     }
 }

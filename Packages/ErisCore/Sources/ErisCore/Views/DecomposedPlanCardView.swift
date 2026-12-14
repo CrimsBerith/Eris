@@ -65,7 +65,7 @@ public struct DecomposedPlanCardView: View {
                         // Numara balonu
                         Text("\(step.orderIndex)")
                             .font(.system(size: 10, weight: .bold, design: .monospaced))
-                            .foregroundColor(.black)
+                            .foregroundColor(ErisTheme.onAccent)
                             .frame(width: 18, height: 18)
                             .background(Circle().fill(ErisTheme.bronzeHighlight))
                             .padding(.top, 2)
@@ -88,7 +88,7 @@ public struct DecomposedPlanCardView: View {
                                         .foregroundColor(ErisTheme.coldGray)
                                         .padding(.horizontal, 5)
                                         .padding(.vertical, 2)
-                                        .background(Capsule().fill(Color.white.opacity(0.06)))
+                                        .background(Capsule().fill(ErisTheme.ink.opacity(0.06)))
                                 }
                             }
                             
@@ -120,7 +120,7 @@ public struct DecomposedPlanCardView: View {
                     .padding(.vertical, 6)
                     .background(
                         RoundedRectangle(cornerRadius: 8)
-                            .fill(Color.white.opacity(0.06))
+                            .fill(ErisTheme.ink.opacity(0.06))
                     )
                 }
                 .buttonStyle(.plain)
@@ -136,7 +136,7 @@ public struct DecomposedPlanCardView: View {
                         Text(isScheduled ? "Takvime Planlandı" : "Planı Onayla")
                     }
                     .font(.system(size: 11, weight: .bold))
-                    .foregroundColor(.black)
+                    .foregroundColor(ErisTheme.onAccent)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
                     .background(

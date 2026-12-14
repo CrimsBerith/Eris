@@ -43,7 +43,7 @@ struct IOSChecklistsView: View {
                                 RoundedRectangle(cornerRadius: 10)
                                     .fill(ErisTheme.bronzeHighlight)
                             )
-                            .foregroundColor(.black)
+                            .foregroundColor(ErisTheme.onAccent)
                         }
                     }
                     .padding(.horizontal, 16)
@@ -153,9 +153,9 @@ private struct FilterPill: View {
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
             .background(
-                Capsule().fill(isSelected ? ErisTheme.bronzeHighlight : Color.white.opacity(0.06))
+                Capsule().fill(isSelected ? ErisTheme.bronzeHighlight : ErisTheme.ink.opacity(0.06))
             )
-            .foregroundColor(isSelected ? .black : ErisTheme.coldWhite)
+            .foregroundColor(isSelected ? ErisTheme.onAccent : ErisTheme.coldWhite)
         }
         .buttonStyle(.plain)
     }
@@ -202,7 +202,7 @@ private struct ChecklistCardDetail: View {
                     .foregroundColor(checklist.progressFraction == 1.0 ? ErisTheme.listeningGreen : ErisTheme.thinkingAmber)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 3)
-                    .background(Capsule().fill(Color.white.opacity(0.06)))
+                    .background(Capsule().fill(ErisTheme.ink.opacity(0.06)))
                 
                 // Menü
                 Menu {
@@ -240,7 +240,7 @@ private struct ChecklistCardDetail: View {
             // İlerleme Çubuğu
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Color.white.opacity(0.06)).frame(height: 5)
+                    Capsule().fill(ErisTheme.ink.opacity(0.06)).frame(height: 5)
                     Capsule()
                         .fill(checklist.progressFraction == 1.0 ? ErisTheme.listeningGreen : ErisTheme.bronzeHighlight)
                         .frame(width: geo.size.width * CGFloat(checklist.progressFraction), height: 5)
@@ -273,7 +273,7 @@ private struct ChecklistCardDetail: View {
                                 .font(.system(size: 9, weight: .bold))
                                 .padding(.horizontal, 5)
                                 .padding(.vertical, 2)
-                                .background(Capsule().fill(Color.white.opacity(0.05)))
+                                .background(Capsule().fill(ErisTheme.ink.opacity(0.05)))
                                 .foregroundColor(ErisTheme.coldGray)
                         }
                         
@@ -294,7 +294,7 @@ private struct ChecklistCardDetail: View {
                     .textFieldStyle(.plain)
                     .font(.caption)
                     .padding(8)
-                    .background(Color.white.opacity(0.04))
+                    .background(ErisTheme.ink.opacity(0.04))
                     .cornerRadius(8)
                     .foregroundColor(ErisTheme.coldWhite)
                     .onSubmit {

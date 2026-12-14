@@ -38,7 +38,7 @@ struct IOSWidgetsDashboardView: View {
                             Text("Widget Seç")
                         }
                         .font(.caption).bold()
-                        .foregroundColor(.black)
+                        .foregroundColor(ErisTheme.onAccent)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 7)
                         .background(Capsule().fill(ErisTheme.bronzeHighlight))
@@ -149,7 +149,7 @@ struct IOSCalendarWidgetCard: View {
                         Text("Brifing Dinle")
                     }
                     .font(.caption2).bold()
-                    .foregroundColor(.black)
+                    .foregroundColor(ErisTheme.onAccent)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
                     .background(Capsule().fill(ErisTheme.bronzeHighlight))
@@ -221,7 +221,7 @@ struct IOSFabricCostWidgetCard: View {
                 }) {
                     Text("Maliyet Analizi")
                         .font(.caption2).bold()
-                        .foregroundColor(.black)
+                        .foregroundColor(ErisTheme.onAccent)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
                         .background(Capsule().fill(Color(red: 0.95, green: 0.75, blue: 0.45)))
@@ -282,7 +282,7 @@ struct IOSMarineWidgetCard: View {
                 }) {
                     Text("Seyir Listesi")
                         .font(.caption2).bold()
-                        .foregroundColor(.black)
+                        .foregroundColor(ErisTheme.onAccent)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
                         .background(Capsule().fill(Color(red: 0.45, green: 0.75, blue: 0.95)))
@@ -373,7 +373,7 @@ struct MarketGridItemView: View {
                 .foregroundColor(item.isPositive ? ErisTheme.listeningGreen : .red.opacity(0.85))
         }
         .padding(8)
-        .background(RoundedRectangle(cornerRadius: 8).fill(Color.white.opacity(0.04)))
+        .background(RoundedRectangle(cornerRadius: 8).fill(ErisTheme.ink.opacity(0.04)))
     }
 }
 
@@ -450,7 +450,7 @@ struct IOSQuickActionsWidgetCard: View {
                         Text("Hey Eris")
                             .font(.caption2).bold()
                     }
-                    .foregroundColor(.black)
+                    .foregroundColor(ErisTheme.onAccent)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
                     .background(RoundedRectangle(cornerRadius: 10).fill(ErisTheme.bronzeHighlight))
@@ -468,7 +468,7 @@ struct IOSQuickActionsWidgetCard: View {
                     .foregroundColor(ErisTheme.coldWhite)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
-                    .background(RoundedRectangle(cornerRadius: 10).fill(Color.white.opacity(0.08)))
+                    .background(RoundedRectangle(cornerRadius: 10).fill(ErisTheme.ink.opacity(0.08)))
                 }
                 
                 Button(action: {
@@ -483,7 +483,7 @@ struct IOSQuickActionsWidgetCard: View {
                     .foregroundColor(ErisTheme.coldWhite)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
-                    .background(RoundedRectangle(cornerRadius: 10).fill(Color.white.opacity(0.08)))
+                    .background(RoundedRectangle(cornerRadius: 10).fill(ErisTheme.ink.opacity(0.08)))
                 }
             }
         }
@@ -623,7 +623,7 @@ struct IOSMemoryVaultWidgetCard: View {
                             Spacer()
                         }
                         .padding(8)
-                        .background(RoundedRectangle(cornerRadius: 8).fill(Color.white.opacity(0.03)))
+                        .background(RoundedRectangle(cornerRadius: 8).fill(ErisTheme.ink.opacity(0.03)))
                     }
                 }
             }
