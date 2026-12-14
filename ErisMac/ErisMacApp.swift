@@ -26,7 +26,7 @@ struct ErisMacApp: App {
                     appState.setupGlobalShortcuts()
                 }
         }
-        .windowStyle(.hiddenTitleBar)
+        .windowToolbarStyle(.unified)
         
         MenuBarExtra {
             MenuBarContentView()
