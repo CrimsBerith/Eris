@@ -59,6 +59,16 @@ public struct GeminiProvider: AIChatProvider {
         if let system = request.systemPrompt?.trimmingCharacters(in: .whitespacesAndNewlines), !system.isEmpty {
             body["systemInstruction"] = ["parts": [["text": system]]]
         }
+        if !request.tools.isEmpty {
+            let declarations = request.tools.map { tool -> [String: Any] in
+                [
+                    "name": tool.name,
+                    "description": tool.description,
+                    "parameters": tool.parametersObject
+                ]
+            }
+            body["tools"] = [["functionDeclarations": declarations]]
+        }
 
         let path = "models/\(model):" + (stream ? "streamGenerateContent" : "generateContent")
         let query = stream ? [URLQueryItem(name: "alt", value: "sse")] : []
@@ -83,6 +93,7 @@ public struct GeminiProvider: AIChatProvider {
         var finishReason: String?
         var usage: AIUsage?
         var blockReason: String?
+        var toolCalls: [AIToolCall] = []
     }
 
     static func parseChunk(_ json: [String: Any]) -> Chunk {
@@ -98,6 +109,12 @@ public struct GeminiProvider: AIChatProvider {
                     .filter { ($0["thought"] as? Bool) != true }
                     .compactMap { $0["text"] as? String }
                     .joined()
+                for part in parts {
+                    guard let call = part["functionCall"] as? [String: Any],
+                          let name = call["name"] as? String, !name.isEmpty else { continue }
+                    let id = (call["id"] as? String) ?? "gemini_\(name)_\(chunk.toolCalls.count)"
+                    chunk.toolCalls.append(AIToolCall(id: id, name: name, argumentsJSON: AIToolCall.jsonString(from: call["args"])))
+                }
             }
         }
         if let usage = json["usageMetadata"] as? [String: Any] {
@@ -118,7 +135,7 @@ public struct GeminiProvider: AIChatProvider {
             throw AIError.contentBlocked(reason: block)
         }
         let text = chunk.text.trimmingCharacters(in: .whitespacesAndNewlines)
-        if text.isEmpty {
+        if text.isEmpty && chunk.toolCalls.isEmpty {
             if let reason = chunk.finishReason, blockingFinishReasons.contains(reason) {
                 throw AIError.contentBlocked(reason: reason)
             }
@@ -132,7 +149,8 @@ public struct GeminiProvider: AIChatProvider {
             model: (json["modelVersion"] as? String) ?? normalizedModelName(requestedModel),
             providerKind: .gemini,
             finishReason: chunk.finishReason,
-            usage: chunk.usage
+            usage: chunk.usage,
+            toolCalls: chunk.toolCalls
         )
     }
 
@@ -170,6 +188,10 @@ public struct GeminiProvider: AIChatProvider {
             if !chunk.text.isEmpty {
                 producedText = true
                 events.append(.textDelta(chunk.text))
+            }
+            for call in chunk.toolCalls {
+                producedText = true
+                events.append(.toolCall(call))
             }
             if let usage = chunk.usage {
                 events.append(.usage(usage))

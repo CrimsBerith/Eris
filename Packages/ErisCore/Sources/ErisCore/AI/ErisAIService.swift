@@ -159,11 +159,12 @@ public final class ErisAIService: @unchecked Sendable {
 
     /// Yanıtı parça parça yayınlar. `history`, kullanıcının bu mesajını İÇERMEMELİDİR
     /// (içerirse son kopya otomatik atılır).
-    public func streamReply(prompt: String, history: [Message] = [], forceStreaming: Bool? = nil) -> AsyncThrowingStream<AIStreamEvent, Error> {
+    /// `tools` boş değilse model bu araçlardan birini çağırabilir; çağrı `.toolCall` olayı olarak gelir.
+    public func streamReply(prompt: String, history: [Message] = [], forceStreaming: Bool? = nil, tools: [AITool] = []) -> AsyncThrowingStream<AIStreamEvent, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
                 do {
-                    try await self.run(prompt: prompt, history: history, forceStreaming: forceStreaming) { event in
+                    try await self.run(prompt: prompt, history: history, forceStreaming: forceStreaming, tools: tools) { event in
                         continuation.yield(event)
                     }
                     continuation.finish()
@@ -177,7 +178,7 @@ public final class ErisAIService: @unchecked Sendable {
 
     // MARK: Çekirdek Akış
 
-    private func run(prompt: String, history: [Message], forceStreaming: Bool?, emit: @escaping @Sendable (AIStreamEvent) -> Void) async throws {
+    private func run(prompt: String, history: [Message], forceStreaming: Bool?, tools: [AITool], emit: @escaping @Sendable (AIStreamEvent) -> Void) async throws {
         // 1. Güvenlik kapısı
         let guardResult = GuardrailFilter.validateInput(prompt)
         guard guardResult.isSafe else {
@@ -230,12 +231,13 @@ public final class ErisAIService: @unchecked Sendable {
                 systemPrompt: systemPrompt,
                 messages: messages,
                 temperature: profile.temperature,
-                maxOutputTokens: profile.maxOutputTokens
+                maxOutputTokens: profile.maxOutputTokens,
+                tools: tools
             )
             let provider = AIProviderFactory.make(endpoint: store.endpoint(for: profile), transport: transport)
 
             do {
-                let produced = try await attempt(provider: provider, profile: profile, request: request, streaming: useStreaming, isFallback: profile.id != chain.first?.id, emit: emit)
+                let produced = try await attemptWithToolFallback(provider: provider, profile: profile, request: request, streaming: useStreaming, isFallback: profile.id != chain.first?.id, emit: emit)
                 if usesSharedQuota { quota.record() }
                 await context.didCompleteExchange(prompt: prompt, reply: produced)
                 return
@@ -259,6 +261,29 @@ public final class ErisAIService: @unchecked Sendable {
     /// Metin yayınlandıktan sonra oluşan hata (yeniden deneme/yedek yapılmaz).
     private struct AttemptError: Error { let underlying: AIError }
 
+    /// Araç çağırmayı desteklemeyen model/sunucuda (ör. bazı yerel modeller) aynı isteği araçsız tekrarlar.
+    private func attemptWithToolFallback(provider: AIChatProvider, profile: AIProviderProfile, request: AIChatRequest, streaming: Bool, isFallback: Bool, emit: @escaping @Sendable (AIStreamEvent) -> Void) async throws -> String {
+        do {
+            return try await attempt(provider: provider, profile: profile, request: request, streaming: streaming, isFallback: isFallback, emit: emit)
+        } catch {
+            guard !request.tools.isEmpty, !(error is AttemptError), Self.isToolsUnsupported(AIError.wrap(error)) else { throw error }
+            var plain = request
+            plain.tools = []
+            return try await attempt(provider: provider, profile: profile, request: plain, streaming: streaming, isFallback: isFallback, emit: emit)
+        }
+    }
+
+    /// Sağlayıcı araç alanını reddetti mi? (400 + "tool"/"function" geçen mesaj)
+    static func isToolsUnsupported(_ error: AIError) -> Bool {
+        switch error {
+        case .badRequest(_, let message), .modelNotFound(_, let message):
+            let lowered = (message ?? "").lowercased()
+            return lowered.contains("tool") || lowered.contains("function")
+        default:
+            return false
+        }
+    }
+
     /// Tek profil için: yeniden denemeli istek. Dönüş değeri üretilen tam metin.
     private func attempt(provider: AIChatProvider, profile: AIProviderProfile, request: AIChatRequest, streaming: Bool, isFallback: Bool, emit: @escaping @Sendable (AIStreamEvent) -> Void) async throws -> String {
         var attemptIndex = 0
@@ -269,6 +294,7 @@ public final class ErisAIService: @unchecked Sendable {
             var usage: AIUsage?
             var finishReason: String?
             var announced = false
+            var calledTool = false
 
             func announce() {
                 guard !announced else { return }
@@ -291,6 +317,10 @@ public final class ErisAIService: @unchecked Sendable {
                             usage = usage.map { $0.merged(with: newUsage) } ?? newUsage
                         case .finished(let reason):
                             finishReason = reason ?? finishReason
+                        case .toolCall(let call):
+                            announce()
+                            calledTool = true
+                            emit(.toolCall(call))
                         case .providerSelected:
                             break
                         }
@@ -301,16 +331,20 @@ public final class ErisAIService: @unchecked Sendable {
                         producedText += tail
                         emit(.textDelta(tail))
                     }
-                    if producedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    if producedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !calledTool {
                         throw AIError.emptyResponse
                     }
                 } else {
                     let response = try await provider.complete(request)
                     let text = AIThinkTagFilter.strip(response.text).trimmingCharacters(in: .whitespacesAndNewlines)
-                    guard !text.isEmpty else { throw AIError.emptyResponse }
+                    guard !text.isEmpty || !response.toolCalls.isEmpty else { throw AIError.emptyResponse }
                     announce()
                     producedText = text
-                    emit(.textDelta(text))
+                    if !text.isEmpty { emit(.textDelta(text)) }
+                    for call in response.toolCalls {
+                        calledTool = true
+                        emit(.toolCall(call))
+                    }
                     usage = response.usage
                     finishReason = response.finishReason
                 }
@@ -321,7 +355,7 @@ public final class ErisAIService: @unchecked Sendable {
                 return producedText
             } catch {
                 let aiError = AIError.wrap(error)
-                if !producedText.isEmpty {
+                if !producedText.isEmpty || calledTool {
                     // Kısmi yanıt zaten kullanıcıya gösterildi.
                     throw AttemptError(underlying: aiError)
                 }

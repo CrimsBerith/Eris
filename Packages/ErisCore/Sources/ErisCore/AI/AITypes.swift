@@ -222,25 +222,82 @@ public struct AIChatMessage: Codable, Equatable, Sendable {
     }
 }
 
+// MARK: - Araç Çağırma (Tool Calling)
+
+/// Modelin çağırabileceği bir araç. Parametreler JSON Schema (object) olarak tutulur.
+public struct AITool: Equatable, Sendable {
+    public var name: String
+    public var description: String
+    /// JSON Schema metni, ör. `{"type":"object","properties":{...},"required":[...]}`.
+    public var parametersJSON: String
+
+    public init(name: String, description: String, parametersJSON: String) {
+        self.name = name
+        self.description = description
+        self.parametersJSON = parametersJSON
+    }
+
+    /// Şema sözlüğü; okunamazsa parametresiz nesne şeması döner.
+    public var parametersObject: [String: Any] {
+        if let object = try? JSONSerialization.jsonObject(with: Data(parametersJSON.utf8)) as? [String: Any] {
+            return object
+        }
+        return ["type": "object", "properties": [String: Any]()]
+    }
+}
+
+/// Modelin istediği araç çağrısı. Argümanlar JSON metni olarak gelir.
+public struct AIToolCall: Codable, Equatable, Sendable {
+    public var id: String
+    public var name: String
+    public var argumentsJSON: String
+
+    public init(id: String, name: String, argumentsJSON: String) {
+        self.id = id
+        self.name = name
+        let trimmed = argumentsJSON.trimmingCharacters(in: .whitespacesAndNewlines)
+        self.argumentsJSON = trimmed.isEmpty ? "{}" : trimmed
+    }
+
+    /// Argüman sözlüğü; JSON bozuksa boş sözlük.
+    public var arguments: [String: Any] {
+        (try? JSONSerialization.jsonObject(with: Data(argumentsJSON.utf8)) as? [String: Any]) ?? [:]
+    }
+
+    /// Sözlüğü JSON metnine çevirir (Anthropic ve Gemini argümanları nesne olarak verir).
+    static func jsonString(from object: Any?) -> String {
+        guard let object, JSONSerialization.isValidJSONObject(object),
+              let data = try? JSONSerialization.data(withJSONObject: object, options: [.sortedKeys]),
+              let text = String(data: data, encoding: .utf8) else {
+            return "{}"
+        }
+        return text
+    }
+}
+
 public struct AIChatRequest: Equatable, Sendable {
     public var model: String
     public var systemPrompt: String?
     public var messages: [AIChatMessage]
     public var temperature: Double?
     public var maxOutputTokens: Int
+    /// Boş değilse model bu araçlardan birini çağırabilir.
+    public var tools: [AITool]
 
     public init(
         model: String,
         systemPrompt: String? = nil,
         messages: [AIChatMessage],
         temperature: Double? = nil,
-        maxOutputTokens: Int = AIDefaults.maxOutputTokens
+        maxOutputTokens: Int = AIDefaults.maxOutputTokens,
+        tools: [AITool] = []
     ) {
         self.model = model
         self.systemPrompt = systemPrompt
         self.messages = messages
         self.temperature = temperature
         self.maxOutputTokens = maxOutputTokens
+        self.tools = tools
     }
 }
 
@@ -273,13 +330,15 @@ public struct AIChatResponse: Equatable, Sendable {
     public var providerKind: AIProviderKind
     public var finishReason: String?
     public var usage: AIUsage?
+    public var toolCalls: [AIToolCall]
 
-    public init(text: String, model: String, providerKind: AIProviderKind, finishReason: String? = nil, usage: AIUsage? = nil) {
+    public init(text: String, model: String, providerKind: AIProviderKind, finishReason: String? = nil, usage: AIUsage? = nil, toolCalls: [AIToolCall] = []) {
         self.text = text
         self.model = model
         self.providerKind = providerKind
         self.finishReason = finishReason
         self.usage = usage
+        self.toolCalls = toolCalls
     }
 }
 
@@ -287,6 +346,8 @@ public enum AIStreamEvent: Equatable, Sendable {
     case textDelta(String)
     case usage(AIUsage)
     case finished(reason: String?)
+    /// Model bir aracı çağırdı (argümanları tamamlanmış hâlde).
+    case toolCall(AIToolCall)
     /// Yedek zincirinde hangi profilin yanıt verdiğini bildirir (yalnızca ErisAIService üretir).
     case providerSelected(name: String, model: String)
 }

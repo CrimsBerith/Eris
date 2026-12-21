@@ -41,6 +41,8 @@ open class ErisChatSession: ObservableObject {
     private let chatStore: ErisChatStore
     /// Sohbetin diske yazılıp yazılmayacağı (ekran görüntüsü örnek verisinde kapatılır).
     public var persistsChat: Bool = true
+    /// Yapay zekâya araç (not kaydet, takvime ekle, listeleri göster…) verilsin mi.
+    public var chatToolsEnabled: Bool = true
 
     /// Yeni ya da temizlenmiş sohbetin ilk mesajı.
     public static let greeting = "Eris hazır. Dinliyorum."
@@ -239,42 +241,55 @@ open class ErisChatSession: ObservableObject {
             return
         }
 
-        let isVoice = isListening
+        // Geçmiş, kullanıcının bu mesajı eklenmeden ÖNCE alınır (aksi hâlde istek iki kez gönderilirdi).
+        let history = messages
+        messages.append(Message(role: .user, content: trimmed))
+        ErisSpeaker.shared.stopSpeaking()
+        isSpeaking = false
+
+        // Hazır bir yapay zekâ sağlayıcısı varsa yönlendirmeyi model araç çağırarak yapar.
+        // Anahtar kelime yönlendirmesi yalnızca sağlayıcı yokken (çevrimdışı) devreye girer.
+        if Self.isAIReady() {
+            startAIReply(prompt: trimmed, history: history)
+            return
+        }
+        if routeLocally(trimmed, isVoice: isListening) { return }
+        startAIReply(prompt: trimmed, history: history)
+    }
+
+    /// Anahtar kelimeyle cihazda yanıtlanabilen istekler (yapay zekâ yokken ya da veri gönderimi reddedildiğinde).
+    /// Kullanıcı mesajı sohbete zaten eklenmiş olmalı. İstek karşılandıysa `true` döner.
+    @discardableResult
+    func routeLocally(_ trimmed: String, isVoice: Bool) -> Bool {
         let lifeOSAction = ErisLifeOSEngine.shared.processIncomingMessage(trimmed, isVoice: isVoice)
         switch lifeOSAction {
         case .morningBriefing:
-            messages.append(Message(role: .user, content: trimmed))
             playMorningBriefing()
-            return
+            return true
 
         case .habitsGoalsSummary(let reply, let spokenReply),
              .marineWeatherSummary(let reply, let spokenReply),
              .openLoopsSummary(let reply, let spokenReply),
              .livingChecklistsSummary(let reply, let spokenReply),
              .pantryAndMeals(let reply, let spokenReply):
-            messages.append(Message(role: .user, content: trimmed))
             messages.append(Message(role: .assistant, content: reply))
             speak(spokenReply)
-            return
+            return true
 
         case .decisionMatrix(_, let reply, let spokenReply):
-            messages.append(Message(role: .user, content: trimmed))
             messages.append(Message(role: .assistant, content: reply))
             speak(spokenReply)
-            return
+            return true
 
         case .multiStepPlan(let plan, let reply, let spokenReply):
-            messages.append(Message(role: .user, content: trimmed))
             for loopTitle in plan.openLoopsToCreate {
                 ErisOpenLoopsEngine.shared.addLoop(OpenLoopItem(domain: .tasksOpenLoops, title: loopTitle, detectedSource: "chat"))
             }
             messages.append(Message(role: .assistant, content: reply, plan: plan))
             speak(spokenReply)
-            return
+            return true
 
         case .extractedNote(let extracted):
-            messages.append(Message(role: .user, content: trimmed))
-
             let payload: [String: String] = [
                 "title": extracted.title,
                 "content": extracted.content,
@@ -296,32 +311,28 @@ open class ErisChatSession: ObservableObject {
             let confirmMsg = "\(channelDesc) önemli bir bilgi tespit edildi: '\(extracted.title)'. [\(extracted.category.displayName)] olarak Notlar & Dosyalar kasasına kaydedilsin mi?"
             messages.append(Message(role: .assistant, content: confirmMsg))
             speak("Önemli bilgi tespit ettim: \(extracted.title). Notlar kasanıza kaydedilsin mi?")
-            return
+            return true
 
         case .calendarEvent(let title, let start, let end, let dateStr):
-            messages.append(Message(role: .user, content: trimmed))
             pendingApproval = ErisCalendarDraft(title: title, start: start, end: end, dateLabel: dateStr).makePendingAction()
             messages.append(Message(role: .assistant, content: "Takvim kaydı hazır (\(title), \(dateStr)). Onaylıyor musun?"))
             speak("Takvim kaydını hazırladım. Onaylıyor musun?")
-            return
+            return true
 
         case .memoriesList, .none:
             break
         }
 
         if Self.isMemoryListRequest(trimmed) {
-            messages.append(Message(role: .user, content: trimmed))
             listMemoriesInChat()
-            return
+            return true
         }
+        return false
+    }
 
-        // Geçmiş, kullanıcının bu mesajı eklenmeden ÖNCE alınır (aksi hâlde istek iki kez gönderilirdi).
-        let history = messages
-        messages.append(Message(role: .user, content: trimmed))
-
-        ErisSpeaker.shared.stopSpeaking()
-        isSpeaking = false
-        startAIReply(prompt: trimmed, history: history)
+    /// Zincirde çağrılabilir en az bir sağlayıcı var mı (anahtar ve model tanımlı)?
+    nonisolated public static func isAIReady(store: AIProviderStore = .shared) -> Bool {
+        store.profileChain().contains { store.readiness(of: $0).ready }
     }
 
     /// Kullanıcı notlarını/hafızasını listelemek mi istiyor? (ör. "notlarımı listele")
@@ -364,12 +375,15 @@ open class ErisChatSession: ObservableObject {
         isGenerating = true
         let placeholderID = UUID()
         let startedAt = Date()
+        let tools = chatToolsEnabled ? ErisChatTool.all() : []
+        let source = isListening ? "voice" : "chat"
 
         generationTask = Task { [weak self] in
             var accumulated = ""
             var placeholderInserted = false
+            var toolCalls: [AIToolCall] = []
             do {
-                for try await event in ErisAIService.shared.streamReply(prompt: prompt, history: history) {
+                for try await event in ErisAIService.shared.streamReply(prompt: prompt, history: history, tools: tools) {
                     guard let self else { return }
                     switch event {
                     case .textDelta(let delta):
@@ -384,6 +398,8 @@ open class ErisChatSession: ObservableObject {
                         }
                     case .providerSelected(let name, _):
                         self.activeAIProviderLabel = name
+                    case .toolCall(let call):
+                        toolCalls.append(call)
                     case .usage, .finished:
                         break
                     }
@@ -391,10 +407,16 @@ open class ErisChatSession: ObservableObject {
                 guard let self else { return }
                 let finalText = accumulated.trimmingCharacters(in: .whitespacesAndNewlines)
                 if let index = self.messages.firstIndex(where: { $0.id == placeholderID }) {
-                    self.messages[index] = Message(id: placeholderID, role: .assistant, content: finalText, timestamp: startedAt)
+                    if finalText.isEmpty {
+                        self.messages.remove(at: index)
+                    } else {
+                        self.messages[index] = Message(id: placeholderID, role: .assistant, content: finalText, timestamp: startedAt)
+                    }
                 }
                 self.finishGeneration()
-                if !finalText.isEmpty {
+                if !toolCalls.isEmpty {
+                    self.handleToolCalls(toolCalls, source: source)
+                } else if !finalText.isEmpty {
                     self.speak(finalText)
                 }
             } catch {
@@ -421,12 +443,14 @@ open class ErisChatSession: ObservableObject {
     }
 
     public func declineAIConsent() {
-        guard aiConsentRequest != nil else { return }
+        guard let request = aiConsentRequest else { return }
         aiConsentRequest = nil
         messages.append(Message(
             role: .assistant,
             content: "Tamam, mesajını hiçbir yere göndermedim. Yapay zekâ yanıtı için ayarlardan onay verebilir ya da cihazında çalışan bir sağlayıcı (Ollama, LM Studio) seçebilirsin."
         ))
+        // Cihazda karşılanabilen istekler (brifing, açık işler, listeler…) yine de yanıtlanır.
+        routeLocally(request.prompt, isVoice: false)
     }
 
     public func stopGenerating() {
@@ -438,6 +462,74 @@ open class ErisChatSession: ObservableObject {
         generationTask = nil
         isThinking = false
         isGenerating = false
+    }
+
+    // MARK: - Araç çağrıları
+
+    /// Modelin çağırdığı araçları yerine getirir. Yazma işleri onay kartına düşer, okumalar hemen gösterilir.
+    func handleToolCalls(_ calls: [AIToolCall], source: String) {
+        for call in calls {
+            guard let tool = ErisChatTool(rawValue: call.name) else {
+                messages.append(Message(role: .assistant, content: "Bu işlemi henüz yapamıyorum (\(call.name)).", isError: true))
+                continue
+            }
+            switch tool {
+            case .saveNote:
+                guard pendingApproval == nil else {
+                    messages.append(Message(role: .assistant, content: "Önce bekleyen onayı tamamla, sonra bu notu kaydedeyim."))
+                    continue
+                }
+                guard let note = ErisChatTool.notePayload(from: call, source: source),
+                      let data = try? JSONSerialization.data(withJSONObject: note.payload),
+                      let payloadJSON = String(data: data, encoding: .utf8) else {
+                    messages.append(Message(role: .assistant, content: "Kaydedilecek notun içeriği anlaşılamadı.", isError: true))
+                    continue
+                }
+                pendingApproval = PendingAction(
+                    actionType: .pinMemory,
+                    summary: "[\(note.category.displayName)] \(note.title)",
+                    payloadJson: payloadJSON
+                )
+                messages.append(Message(role: .assistant, content: "'\(note.title)' notunu [\(note.category.displayName)] olarak Notlar & Dosyalar kasasına kaydedeyim mi?"))
+                speak("Bunu notlarına kaydedeyim mi?")
+
+            case .addCalendarEvent:
+                guard pendingApproval == nil else {
+                    messages.append(Message(role: .assistant, content: "Önce bekleyen onayı tamamla, sonra takvim kaydını hazırlayayım."))
+                    continue
+                }
+                guard let draft = ErisChatTool.calendarDraft(from: call) else {
+                    messages.append(Message(role: .assistant, content: "Etkinliğin tarihini anlayamadım. Gün ve saati yeniden söyler misin?", isError: true))
+                    continue
+                }
+                pendingApproval = draft.makePendingAction()
+                messages.append(Message(role: .assistant, content: "Takvim kaydı hazır (\(draft.title), \(draft.dateLabel)). Onaylıyor musun?"))
+                speak("Takvim kaydını hazırladım. Onaylıyor musun?")
+
+            case .listNotes:
+                listMemoriesInChat()
+
+            case .showOpenLoops:
+                showSummary(ErisLifeOSEngine.shared.openLoopsSummary())
+
+            case .showLivingLists:
+                showSummary(ErisLifeOSEngine.shared.livingChecklistsSummary())
+
+            case .showHabitsAndGoals:
+                showSummary(ErisLifeOSEngine.shared.habitsGoalsSummary())
+
+            case .showWeather:
+                showSummary(ErisLifeOSEngine.shared.weatherSummary())
+
+            case .morningBriefing:
+                playMorningBriefing()
+            }
+        }
+    }
+
+    private func showSummary(_ summary: (reply: String, spokenReply: String)) {
+        messages.append(Message(role: .assistant, content: summary.reply))
+        speak(summary.spokenReply)
     }
 
     // MARK: - Onay bekleyen eylemler
