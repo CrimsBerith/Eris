@@ -250,6 +250,8 @@ open class ErisChatSession: ObservableObject {
         // Hazır bir yapay zekâ sağlayıcısı varsa yönlendirmeyi model araç çağırarak yapar.
         // Anahtar kelime yönlendirmesi yalnızca sağlayıcı yokken (çevrimdışı) devreye girer.
         if Self.isAIReady() {
+            // Araç çağıramayan model (Apple cihaz üstü) seçiliyse cihazda karşılanabilen istekler önce yerelde yanıtlanır.
+            if !Self.firstReadyProviderSupportsTools(), routeLocally(trimmed, isVoice: isListening) { return }
             startAIReply(prompt: trimmed, history: history)
             return
         }
@@ -335,7 +337,12 @@ open class ErisChatSession: ObservableObject {
         store.profileChain().contains { store.readiness(of: $0).ready }
     }
 
-    /// Kullanıcı notlarını/hafızasını listelemek mi istiyor? (ör. "notlarımı listele")
+    /// Zincirdeki ilk hazır sağlayıcı araç çağırabiliyor mu?
+    nonisolated public static func firstReadyProviderSupportsTools(store: AIProviderStore = .shared) -> Bool {
+        store.profileChain().first { store.readiness(of: $0).ready }?.kind.supportsToolCalling ?? true
+    }
+
+        /// Kullanıcı notlarını/hafızasını listelemek mi istiyor? (ör. "notlarımı listele")
     nonisolated public static func isMemoryListRequest(_ text: String) -> Bool {
         let lower = text.lowercased()
         let subjects = ["notlar", "dosyalar", "hafıza", "notum", "notlarım", "notes", "files", "kumaş fiyat", "tedarikçi"]
@@ -365,7 +372,9 @@ open class ErisChatSession: ObservableObject {
 
     /// Sağlayıcıdan bağımsız akışlı yanıt: metin geldikçe tek bir asistan baloncuğu güncellenir.
     public func startAIReply(prompt: String, history: [Message]) {
-        let missing = AIDataConsent.shared.missingConsent(for: AIProviderStore.shared.profileChain())
+        // Yalnız gerçekten çağrılabilecek (hazır) sağlayıcılar için onay istenir; anahtarı olmayan yedek sorulmaz.
+        let store = AIProviderStore.shared
+        let missing = AIDataConsent.shared.missingConsent(for: store.profileChain().filter { store.readiness(of: $0).ready })
         guard missing.isEmpty else {
             aiConsentRequest = AIConsentRequest(kinds: missing, prompt: prompt, history: history)
             return
