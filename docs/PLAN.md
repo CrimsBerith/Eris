@@ -2,7 +2,7 @@
 **Versiyon:** 1.0 Yol Haritası  
 **Platform:** macOS 14+ & iOS 17+  
 **Mimari:** Swift 5, SwiftUI, ErisCore (paylaşılan Swift Package)  
-**Bundle ID:** `com.alfagolab.eris` (Mac) / `com.alfagolab.eris.ios` (iPhone)  
+**Bundle ID:** `com.alfagolab.eris` (Mac ve iPhone, tek ID: Universal Purchase)  
 **Son Güncelleme:** 2026-09-28  
 **Toplam Kaynak:** 22 Swift dosyası, ~5.900 satır kod
 
@@ -189,9 +189,9 @@
 - [x] Her iki arşiv derleme testi başarıyla geçti (`** ARCHIVE SUCCEEDED **`) ✅
 
 ### 8.2 Apple Developer Hesap & İmzalama Adımları (Kullanıcı Tarafı)
-- [ ] Apple Developer Portal'da App ID'leri kaydet: `com.alfagolab.eris` ve `com.alfagolab.eris.ios`
+- [ ] Apple Developer Portal'da App ID'yi kaydet: `com.alfagolab.eris` (iOS ve macOS için tek kayıt)
 - [ ] Geliştirici Gemini API anahtarını yerleştir (`ErisAppConfig.developerApiKey`)
-- [ ] `scripts/archive_ios.sh <TEAM_ID>` veya Xcode Organizer ile TestFlight'a yükle
+- [ ] Depo gizli değerlerini ekle (`APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`), sonra Actions > TestFlight > Run workflow
 
 ---
 
