@@ -139,9 +139,9 @@ Thank you for reviewing Eris.
 
 No account or login is needed.
 
-AI CHAT: Eris answers with an AI provider the user chooses. To test without setting one up, open Settings > AI and paste this test key for Google Gemini:
+AI CHAT: Eris answers with an AI provider the user chooses. To test without setting one up, open the Settings tab > AI Provider, choose Google Gemini and paste this test key:
 <SINAMA ANAHTARI BURAYA — günlük kotalı, yalnız inceleme için>
-Before the first message is sent to a cloud provider, the app shows a consent screen; tap Allow.
+Before the first message is sent to a cloud provider, the app shows a consent screen; tap "Approve and send".
 
 TRY: "What does my day look like?", "Save a note: dentist on Friday", "Add a meeting tomorrow at 10".
 Saving notes and calendar events always shows an approval card first.
