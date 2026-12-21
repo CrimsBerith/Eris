@@ -5,6 +5,8 @@ import ErisCore
 
 struct MacChecklistsSheetView: View {
     @Environment(\.dismiss) var dismiss
+    /// Ana pencerenin kenar çubuğunda bölüm olarak gösterilirken true; kapat düğmesi gizlenir, pencereyi doldurur.
+    var isEmbedded: Bool = false
     @ObservedObject var checklistEngine = ErisLivingChecklistEngine.shared
     
     @State private var selectedFilter: ChecklistType? = nil
@@ -69,13 +71,15 @@ struct MacChecklistsSheetView: View {
                 }
                 .buttonStyle(.plain)
                 
-                // Kapat Butonu
+                // Kapat Butonu (yalnızca sayfa olarak açıldığında)
+                if !isEmbedded {
                 Button(action: { dismiss() }) {
                     Image(systemName: "xmark.circle.fill")
                     .font(.title3)
                     .foregroundColor(ErisTheme.coldGray)
                 }
                 .buttonStyle(.plain)
+                }
             }
             .padding(.horizontal, 20).padding(.vertical, 16)
             .background(ErisTheme.graphiteSurface)
@@ -199,7 +203,10 @@ struct MacChecklistsSheetView: View {
                 }
             }
         }
-        .frame(width: 660, height: 620)
+        .frame(
+            minWidth: isEmbedded ? 520 : 660, idealWidth: 660, maxWidth: isEmbedded ? CGFloat.infinity : 660,
+            minHeight: isEmbedded ? 420 : 620, idealHeight: 620, maxHeight: isEmbedded ? CGFloat.infinity : 620
+        )
         .background(ErisTheme.graphite)
     }
     

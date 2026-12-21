@@ -6,6 +6,8 @@ import ErisCore
 
 struct MacNotesAndFilesVaultSheet: View {
     @Environment(\.dismiss) var dismiss
+    /// Ana pencerenin kenar çubuğunda bölüm olarak gösterilirken true; kapat düğmesi gizlenir, pencereyi doldurur.
+    var isEmbedded: Bool = false
     @EnvironmentObject var appState: ErisMacState
     @ObservedObject var vaultLock = ErisVaultLock.shared
     
@@ -98,13 +100,15 @@ struct MacNotesAndFilesVaultSheet: View {
                 }
                 .buttonStyle(.plain)
                 
-                // Kapat Butonu
+                // Kapat Butonu (yalnızca sayfa olarak açıldığında)
+                if !isEmbedded {
                 Button(action: { dismiss() }) {
                     Image(systemName: "xmark.circle.fill")
                         .font(.title3)
                         .foregroundColor(ErisTheme.coldGray)
                 }
                 .buttonStyle(.plain)
+                }
             }
             .padding(.horizontal, 20).padding(.vertical, 16)
             .background(ErisTheme.graphiteSurface)
@@ -321,7 +325,10 @@ struct MacNotesAndFilesVaultSheet: View {
                 }
             }
         }
-        .frame(width: 760, height: 560)
+        .frame(
+            minWidth: isEmbedded ? 520 : 760, idealWidth: 760, maxWidth: isEmbedded ? CGFloat.infinity : 760,
+            minHeight: isEmbedded ? 420 : 560, idealHeight: 560, maxHeight: isEmbedded ? CGFloat.infinity : 560
+        )
         .background(ErisTheme.graphite)
         .sheet(item: $editingRecord) { record in
             MacEditNoteSheet(record: record) { updatedTitle, updatedContent, updatedCat, updatedTags, updatedFileName in
