@@ -27,7 +27,7 @@ struct IOSSettingsContentView: View {
                 // Dil Seçimi / World Languages (12 Dilde Tam Destek)
                 VStack(alignment: .leading, spacing: 12) {
                     HStack {
-                        Text("DÜNYA DİLLERİ & SES / LANGUAGES")
+                        Text("DİL & SES")
                             .font(.caption).bold()
                             .foregroundColor(ErisTheme.bronzeHighlight)
                             .tracking(1.2)

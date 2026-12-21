@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E5F6A7B8C9D0E1F2A3B4C5D6 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C3D4E5F6A7B8C9D0E1F2A3B4 /* Localizable.xcstrings */; };
+		F6A7B8C9D0E1F2A3B4C5D6E7 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C3D4E5F6A7B8C9D0E1F2A3B4 /* Localizable.xcstrings */; };
 		13A8D96966BD08AA36498344 /* ErisCore in Frameworks */ = {isa = PBXBuildFile; productRef = EB1ED390E6697F24E39E763B /* ErisCore */; };
 		170ECECC75CEF04BABE23105 /* IOSChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A79A6E37B7056BB954720687 /* IOSChatView.swift */; };
 		18E5EA643FCED503074BCC74 /* ErisIOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B08AF4AB380BEF8C2487F03 /* ErisIOSApp.swift */; };
@@ -29,6 +31,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		C3D4E5F6A7B8C9D0E1F2A3B4 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		11877A38A49777AE129FE60C /* ErisMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ErisMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13BE330CA8BBB2B43FC6846E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1BC93793130DA8E15E853B61 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -71,6 +74,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		D4E5F6A7B8C9D0E1F2A3B4C5 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				C3D4E5F6A7B8C9D0E1F2A3B4 /* Localizable.xcstrings */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
 		218D9CFBDF0B9324514C37CE /* Packages */ = {
 			isa = PBXGroup;
 			children = (
@@ -85,6 +96,7 @@
 				BCCCCCBE64C22D00C0AED472 /* ErisIOS */,
 				87857CA8D9E8ED713A5BF712 /* ErisMac */,
 				218D9CFBDF0B9324514C37CE /* Packages */,
+				D4E5F6A7B8C9D0E1F2A3B4C5 /* Shared */,
 				5E7DCB3944B204B61A0B0A04 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -221,6 +233,7 @@
 			knownRegions = (
 				Base,
 				en,
+				tr,
 			);
 			mainGroup = 32E4853ECF8620959A42FD25;
 			minimizedProjectReferenceProxies = 1;
@@ -245,6 +258,7 @@
 			files = (
 				820DACD3163FE3DB201B3EE7 /* Assets.xcassets in Resources */,
 				46B6A4C7B4052409EC5B6993 /* PrivacyInfo.xcprivacy in Resources */,
+				E5F6A7B8C9D0E1F2A3B4C5D6 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -254,6 +268,7 @@
 			files = (
 				FD2767ECAE4A8E85938C5975 /* Assets.xcassets in Resources */,
 				CE7616B6D46DDF83D92D4065 /* PrivacyInfo.xcprivacy in Resources */,
+				F6A7B8C9D0E1F2A3B4C5D6E7 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -22,6 +22,7 @@ struct ErisMacApp: App {
                 .onAppear {
                     appState.setupGlobalShortcuts()
                 }
+                .erisLocale()
         }
         .commands {
             ErisMacCommands(appState: appState)
@@ -31,6 +32,7 @@ struct ErisMacApp: App {
         MenuBarExtra {
             MenuBarContentView()
                 .environmentObject(appState)
+                .erisLocale()
         } label: {
             HStack(spacing: 4) {
                 Image(systemName: "shield.lefthalf.filled")
@@ -46,6 +48,7 @@ struct ErisMacApp: App {
         Settings {
             SettingsView()
                 .environmentObject(appState)
+                .erisLocale()
         }
     }
 }

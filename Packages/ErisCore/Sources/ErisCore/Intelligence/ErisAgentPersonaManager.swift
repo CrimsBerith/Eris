@@ -336,8 +336,6 @@ public final class ErisAgentPersonaManager: ObservableObject, @unchecked Sendabl
             return "- Primary Communication Language: ENGLISH (Global Core). Communicate with native fluency, authoritative domain precision, and conversational warmth in English. You effortlessly adapt your terminology and tone to the user's active agents and specialty domains. You are fluent across 12 major languages and seamlessly switch if addressed in another language."
         case .turkish:
             return "- Birincil İletişim Dili: TÜRKÇE (Doğal & Akıcı). Kullanıcının belirlediği aktif uzmanlık alanlarına, sektörel terminolojiye ve özel kurallara kusursuz Türkçe ile hakim olursun. 12 dünya diline (İngilizce, Türkçe, İspanyolca, Fransızca, Almanca, İtalyanca, Portekizce, Japonca, Çince, Korece, Rusça, Hollandaca) hakimsin ve kullanıcı farklı bir dilde hitap ettiğinde derhal o dile geçersin."
-        default:
-            return "- Primary Communication Language: \(currentLang.englishName) (\(currentLang.nativeName)). Communicate with native fluency, domain precision, and conversational warmth in \(currentLang.nativeName). You are fluent across 12 major world languages and seamlessly respond in whatever language the user speaks."
         }
     }
     

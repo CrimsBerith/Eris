@@ -1,0 +1,5735 @@
+{
+  "sourceLanguage": "tr",
+  "strings": {
+    "%@ • Eris Hazır": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ • Eris Ready"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ • Eris Hazır"
+          }
+        }
+      }
+    },
+    "%lld Alt Adım": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Substeps"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Alt Adım"
+          }
+        }
+      }
+    },
+    "%lld Askıda": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pending"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Askıda"
+          }
+        }
+      }
+    },
+    "%lld Askıda İş": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Pending"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Askıda İş"
+          }
+        }
+      }
+    },
+    "%lld Belge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Documents"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Belge"
+          }
+        }
+      }
+    },
+    "%lld dk": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dk"
+          }
+        }
+      }
+    },
+    "%lld karakter": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld characters"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld karakter"
+          }
+        }
+      }
+    },
+    "%lld widget aktif • Dilediğini seç": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld widgets on • Choose any"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld widget aktif • Dilediğini seç"
+          }
+        }
+      }
+    },
+    "'Hey Eris' Dinleme (Wake Word)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'Hey Eris' Listening (Wake Word)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'Hey Eris' Dinleme (Wake Word)"
+          }
+        }
+      }
+    },
+    "(%lld Kayıt)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(%lld Records)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(%lld Kayıt)"
+          }
+        }
+      }
+    },
+    "(%lld Liste • %lld/%lld Tamamlandı)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(%lld Lists • %lld/%lld Done)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(%lld Liste • %lld/%lld Tamamlandı)"
+          }
+        }
+      }
+    },
+    "(Devre Dışı)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(Disabled)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(Devre Dışı)"
+          }
+        }
+      }
+    },
+    "AJAN KİMLİĞİ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AGENT IDENTITY"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AJAN KİMLİĞİ"
+          }
+        }
+      }
+    },
+    "AJAN TALİMATLARI & DAVRANIŞ KURALLARI": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AGENT INSTRUCTIONS & BEHAVIOR RULES"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AJAN TALİMATLARI & DAVRANIŞ KURALLARI"
+          }
+        }
+      }
+    },
+    "AKTİF ÖZEL AJANLAR": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ACTIVE CUSTOM AGENTS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AKTİF ÖZEL AJANLAR"
+          }
+        }
+      }
+    },
+    "Ajan Adı (Örn: Kıdemli Yazılım Mimarı)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent Name (e.g. Senior Software Architect)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajan Adı (Örn: Kıdemli Yazılım Mimarı)"
+          }
+        }
+      }
+    },
+    "Ajan Başlığı (Örn: Kıdemli Yazılım Mimarı)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent Title (e.g. Senior Software Architect)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajan Başlığı (Örn: Kıdemli Yazılım Mimarı)"
+          }
+        }
+      }
+    },
+    "Ajan Direktifleri & Davranış Kuralları": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent Directives & Behavior Rules"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajan Direktifleri & Davranış Kuralları"
+          }
+        }
+      }
+    },
+    "Ajan Kimliği": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent Identity"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajan Kimliği"
+          }
+        }
+      }
+    },
+    "Ajan listesini açar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the agent list"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajan listesini açar"
+          }
+        }
+      }
+    },
+    "Ajan seç: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose agent: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajan seç: %@"
+          }
+        }
+      }
+    },
+    "Ajandanızı okur, randevu çakışmalarını uyarır, onaysız asla etkinlik yaratmaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reads your agenda, warns about conflicts, never creates an event without your approval."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajandanızı okur, randevu çakışmalarını uyarır, onaysız asla etkinlik yaratmaz."
+          }
+        }
+      }
+    },
+    "Ajanları Varsayılana Sıfırla": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset Agents to Default"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajanları Varsayılana Sıfırla"
+          }
+        }
+      }
+    },
+    "Aktif": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktif"
+          }
+        }
+      }
+    },
+    "Aktif Dil:": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language:"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktif Dil:"
+          }
+        }
+      }
+    },
+    "Aktif Widget: %lld/%lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active Widgets: %lld/%lld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktif Widget: %lld/%lld"
+          }
+        }
+      }
+    },
+    "Aktif Yap": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make Active"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktif Yap"
+          }
+        }
+      }
+    },
+    "Aktif özel ajanı değiştir": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change the active custom agent"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktif özel ajanı değiştir"
+          }
+        }
+      }
+    },
+    "Akıcı Trafik (38 dk)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light Traffic (38 min)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akıcı Trafik (38 dk)"
+          }
+        }
+      }
+    },
+    "Ayarlar > Widget Seçimi menüsünden istediğiniz widget'ları açabilirsiniz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can turn on the widgets you want in Settings > Widgets."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar > Widget Seçimi menüsünden istediğiniz widget'ları açabilirsiniz."
+          }
+        }
+      }
+    },
+    "Ayarlar ve Tercihler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings and Preferences"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar ve Tercihler"
+          }
+        }
+      }
+    },
+    "Ayarlar…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar…"
+          }
+        }
+      }
+    },
+    "AÇIK DÖNGÜLER": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OPEN LOOPS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AÇIK DÖNGÜLER"
+          }
+        }
+      }
+    },
+    "AÇIK DÖNGÜLER (ZİHİNSEL BERRAKLIK)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OPEN LOOPS (MENTAL CLARITY)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AÇIK DÖNGÜLER (ZİHİNSEL BERRAKLIK)"
+          }
+        }
+      }
+    },
+    "BAĞLI DOSYA ADI (İSTEĞE BAĞLI)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LINKED FILE NAME (OPTIONAL)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BAĞLI DOSYA ADI (İSTEĞE BAĞLI)"
+          }
+        }
+      }
+    },
+    "BAŞLANGIÇ MADDELERİ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "STARTING ITEMS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BAŞLANGIÇ MADDELERİ"
+          }
+        }
+      }
+    },
+    "BAŞLIK": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TITLE"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BAŞLIK"
+          }
+        }
+      }
+    },
+    "BELGE BAŞLIĞI": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DOCUMENT TITLE"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BELGE BAŞLIĞI"
+          }
+        }
+      }
+    },
+    "BELGE BİLGİLERİ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DOCUMENT DETAILS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BELGE BİLGİLERİ"
+          }
+        }
+      }
+    },
+    "BELGE NO": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DOCUMENT NO."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BELGE NO"
+          }
+        }
+      }
+    },
+    "Bazı yeni modeller (ör. akıl yürüten modeller) sıcaklığı kabul etmez; hata alırsanız kapatın.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some newer models (e.g. reasoning models) don't accept temperature; turn it off if you get an error."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bazı yeni modeller (ör. akıl yürüten modeller) sıcaklığı kabul etmez; hata alırsanız kapatın."
+          }
+        }
+      }
+    },
+    "Bağlam Paneli": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Context Panel"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlam Paneli"
+          }
+        }
+      }
+    },
+    "Bağlantıyı Test Et": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test Connection"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantıyı Test Et"
+          }
+        }
+      }
+    },
+    "Başlangıç Maddeleri (Virgülle ayırın: Pasaport, Şarj adaptörü, Cüzdan...)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting Items (comma separated: Passport, Charger, Wallet...)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç Maddeleri (Virgülle ayırın: Pasaport, Şarj adaptörü, Cüzdan...)"
+          }
+        }
+      }
+    },
+    "Başlık": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Title"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlık"
+          }
+        }
+      }
+    },
+    "Başlık (Örn: Q1 Sunucu Bütçesi)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Title (e.g. Q1 Server Budget)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlık (Örn: Q1 Sunucu Bütçesi)"
+          }
+        }
+      }
+    },
+    "Belge Adı (Örn: Bordo Pasaport, Kira Sözleşmesi)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document Name (e.g. Passport, Lease Agreement)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belge Adı (Örn: Bordo Pasaport, Kira Sözleşmesi)"
+          }
+        }
+      }
+    },
+    "Belge Başlığı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document Title"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belge Başlığı"
+          }
+        }
+      }
+    },
+    "Belge Bilgileri": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document Details"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belge Bilgileri"
+          }
+        }
+      }
+    },
+    "Belge No / Seri No (Opsiyonel)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document / Serial No. (Optional)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belge No / Seri No (Opsiyonel)"
+          }
+        }
+      }
+    },
+    "Belge Numarası": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document Number"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belge Numarası"
+          }
+        }
+      }
+    },
+    "Belge adlarını görmek için kilidi aç": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock to see document names"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belge adlarını görmek için kilidi aç"
+          }
+        }
+      }
+    },
+    "Belge başlığı...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document title..."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belge başlığı..."
+          }
+        }
+      }
+    },
+    "Belgeyi Düzenle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Document"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belgeyi Düzenle"
+          }
+        }
+      }
+    },
+    "Belgeyi Güncelle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update Document"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belgeyi Güncelle"
+          }
+        }
+      }
+    },
+    "Bir şablona dokunarak bilgileri ve talimatları anında doldurabilir, ardından dilediğiniz gibi düzenleyebilirsiniz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a template to fill in its details and instructions instantly, then edit them as you like."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir şablona dokunarak bilgileri ve talimatları anında doldurabilir, ardından dilediğiniz gibi düzenleyebilirsiniz."
+          }
+        }
+      }
+    },
+    "Bitiş / Yenileme Tarihi Var": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has Expiry / Renewal Date"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitiş / Yenileme Tarihi Var"
+          }
+        }
+      }
+    },
+    "Bitiş Tarihi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expiry Date"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitiş Tarihi"
+          }
+        }
+      }
+    },
+    "Bitiş: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expires: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitiş: %@"
+          }
+        }
+      }
+    },
+    "Brifing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Briefing"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brifing"
+          }
+        }
+      }
+    },
+    "Brifing Dinle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play Briefing"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brifing Dinle"
+          }
+        }
+      }
+    },
+    "Bu ajan devredeyken Eris'in benimseyeceği rol, tavır, teknik uzmanlık derinliği ve konuşma kuralları:": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The role, attitude, depth of expertise and conversation rules Eris adopts while this agent is active:"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ajan devredeyken Eris'in benimseyeceği rol, tavır, teknik uzmanlık derinliği ve konuşma kuralları:"
+          }
+        }
+      }
+    },
+    "Bu ajan etkinken Eris'in benimseyeceği rol, teknik uzmanlık, tavır ve eylem protokolü:": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The role, expertise, attitude and action protocol Eris adopts while this agent is active:"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ajan etkinken Eris'in benimseyeceği rol, teknik uzmanlık, tavır ve eylem protokolü:"
+          }
+        }
+      }
+    },
+    "Bu açık döngüyü listeden kaldırır": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removes this open loop from the list"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu açık döngüyü listeden kaldırır"
+          }
+        }
+      }
+    },
+    "Bu filtrede aktif liste bulunmuyor": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No active lists in this filter"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu filtrede aktif liste bulunmuyor"
+          }
+        }
+      }
+    },
+    "Bu kategoride liste bulunamadı.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No lists in this category."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kategoride liste bulunamadı."
+          }
+        }
+      }
+    },
+    "Bu kısayol Eris arka plandayken de sesli görüşmeyi açıp kapatır. Uygulama içindeyken Eris menüsündeki ⌘⇧E de çalışır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This shortcut starts and stops voice chat even while Eris is in the background. Inside the app, ⌘⇧E in the Eris menu works too."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kısayol Eris arka plandayken de sesli görüşmeyi açıp kapatır. Uygulama içindeyken Eris menüsündeki ⌘⇧E de çalışır."
+          }
+        }
+      }
+    },
+    "Bu sağlayıcı profili silinsin mi?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this provider profile?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sağlayıcı profili silinsin mi?"
+          }
+        }
+      }
+    },
+    "Bugün 3 toplantı, Nişantaşı kumaş seçimi ve seyir planlaması var.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today: 3 meetings, fabric selection in Nişantaşı and sailing plans."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün 3 toplantı, Nişantaşı kumaş seçimi ve seyir planlaması var."
+          }
+        }
+      }
+    },
+    "Bugün için kayıtlı etkinlik yok. 'Hey Eris' diyerek randevu ekleyebilirsin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No events today. Say 'Hey Eris' to add an appointment."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün için kayıtlı etkinlik yok. 'Hey Eris' diyerek randevu ekleyebilirsin."
+          }
+        }
+      }
+    },
+    "Canlı Trafik: Akıcı • Tahmini Varış: 09:20": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live Traffic: Light • ETA: 09:20"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canlı Trafik: Akıcı • Tahmini Varış: 09:20"
+          }
+        }
+      }
+    },
+    "Cevabı Seslendir / Durdur": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read Reply Aloud / Stop"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cevabı Seslendir / Durdur"
+          }
+        }
+      }
+    },
+    "Choose your preferred language / Dilinizi seçin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose your language"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dilinizi seçin"
+          }
+        }
+      }
+    },
+    "DENİZ & HAVA": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SEA & WEATHER"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DENİZ & HAVA"
+          }
+        }
+      }
+    },
+    "DENİZ & SEYİR GÜVENLİĞİ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SEA & SAILING SAFETY"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DENİZ & SEYİR GÜVENLİĞİ"
+          }
+        }
+      }
+    },
+    "Değişiklikler anında yerel veritabanına ve kasaya kaydedilir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes are saved instantly to the local database and vault."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişiklikler anında yerel veritabanına ve kasaya kaydedilir."
+          }
+        }
+      }
+    },
+    "Değişiklikleri Kaydet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Changes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişiklikleri Kaydet"
+          }
+        }
+      }
+    },
+    "Dil & Ses": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language & Voice"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dil & Ses"
+          }
+        }
+      }
+    },
+    "Dinle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinle"
+          }
+        }
+      }
+    },
+    "Dinle (%@)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen (%@)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinle (%@)"
+          }
+        }
+      }
+    },
+    "Direktifleri Kaydet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Directives"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direktifleri Kaydet"
+          }
+        }
+      }
+    },
+    "Dosya Adı (Örn: Butce.md)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File Name (e.g. Budget.md)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya Adı (Örn: Butce.md)"
+          }
+        }
+      }
+    },
+    "Dosya Adı (Örn: Butce_Q1.md)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File Name (e.g. Budget_Q1.md)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya Adı (Örn: Butce_Q1.md)"
+          }
+        }
+      }
+    },
+    "Dosya Adı (Örn: Rapor.md)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File Name (e.g. Report.md)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya Adı (Örn: Rapor.md)"
+          }
+        }
+      }
+    },
+    "DÜZENLEYEN KURUM / İHRAÇÇI": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ISSUING AUTHORITY / ISSUER"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DÜZENLEYEN KURUM / İHRAÇÇI"
+          }
+        }
+      }
+    },
+    "Düzenle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenle"
+          }
+        }
+      }
+    },
+    "Düzenleyen Kurum / Kişi (Opsiyonel)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Issuing Authority / Person (Optional)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenleyen Kurum / Kişi (Opsiyonel)"
+          }
+        }
+      }
+    },
+    "Düzenleyen Kurum / İhraççı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Issuing Authority / Issuer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenleyen Kurum / İhraççı"
+          }
+        }
+      }
+    },
+    "DİL & SES": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LANGUAGE & VOICE"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DİL & SES"
+          }
+        }
+      }
+    },
+    "DİNAMİK ROTA": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DYNAMIC ROUTE"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DİNAMİK ROTA"
+          }
+        }
+      }
+    },
+    "DİNAMİK ROTA & ÇIKIŞ SAYACI": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DYNAMIC ROUTE & DEPARTURE TIMER"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DİNAMİK ROTA & ÇIKIŞ SAYACI"
+          }
+        }
+      }
+    },
+    "Dışa Aktar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dışa Aktar"
+          }
+        }
+      }
+    },
+    "Dışa aktar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dışa aktar"
+          }
+        }
+      }
+    },
+    "ERIS": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ERIS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ERIS"
+          }
+        }
+      }
+    },
+    "ERIS ENTEGRE YAŞAM PLANI": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ERIS INTEGRATED LIFE PLAN"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ERIS ENTEGRE YAŞAM PLANI"
+          }
+        }
+      }
+    },
+    "ERIS LIFE OS": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ERIS LIFE OS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ERIS LIFE OS"
+          }
+        }
+      }
+    },
+    "ERIS SES TONU & KARAKTERİ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ERIS VOICE TONE & CHARACTER"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ERIS SES TONU & KARAKTERİ"
+          }
+        }
+      }
+    },
+    "ETKİLEŞİM & DİNLEME": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "INTERACTION & LISTENING"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ETKİLEŞİM & DİNLEME"
+          }
+        }
+      }
+    },
+    "ETİKETLER (VİRGÜLLE AYIRIN)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TAGS (COMMA SEPARATED)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ETİKETLER (VİRGÜLLE AYIRIN)"
+          }
+        }
+      }
+    },
+    "Ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekle"
+          }
+        }
+      }
+    },
+    "En fazla yanıt uzunluğu: %lld token": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max reply length: %lld tokens"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En fazla yanıt uzunluğu: %lld token"
+          }
+        }
+      }
+    },
+    "Eris": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris"
+          }
+        }
+      }
+    },
+    "Eris Penceresini Aç": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Eris Window"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris Penceresini Aç"
+          }
+        }
+      }
+    },
+    "Eris Ses Karakteri": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris Voice Character"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris Ses Karakteri"
+          }
+        }
+      }
+    },
+    "Eris Ses Tonu & Karakteri": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris Voice Tone & Character"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris Ses Tonu & Karakteri"
+          }
+        }
+      }
+    },
+    "Eris arayüzü Türkçe ve İngilizce destekler; ses tonu ve sistem talimatları seçilen dile göre uyarlanır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris's interface supports Turkish and English; voice tone and system instructions adapt to the selected language."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris arayüzü Türkçe ve İngilizce destekler; ses tonu ve sistem talimatları seçilen dile göre uyarlanır."
+          }
+        }
+      }
+    },
+    "Eris'e sor…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask Eris…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris'e sor…"
+          }
+        }
+      }
+    },
+    "Eris'in her zaman uygulamasını istediğiniz küresel özel tarz ve davranış kuralları:": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Global style and behavior rules you want Eris to always follow:"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris'in her zaman uygulamasını istediğiniz küresel özel tarz ve davranış kuralları:"
+          }
+        }
+      }
+    },
+    "Erişim, İzinler ve Güvenlik": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access, Permissions and Security"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişim, İzinler ve Güvenlik"
+          }
+        }
+      }
+    },
+    "Etiketler & Bağlı Dosya": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags & Linked File"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiketler & Bağlı Dosya"
+          }
+        }
+      }
+    },
+    "Etiketler & Dosya Referansı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags & File Reference"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiketler & Dosya Referansı"
+          }
+        }
+      }
+    },
+    "Etiketler (#finans, #proje)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags (#finance, #project)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiketler (#finans, #proje)"
+          }
+        }
+      }
+    },
+    "Etiketler (#finans, #sunucu)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags (#finance, #server)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiketler (#finans, #sunucu)"
+          }
+        }
+      }
+    },
+    "Etkileşim & Dinleme": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interaction & Listening"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etkileşim & Dinleme"
+          }
+        }
+      }
+    },
+    "Ev → Ofis & Atölye": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home → Office & Studio"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ev → Ofis & Atölye"
+          }
+        }
+      }
+    },
+    "Ev → Ofis / Atölye": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home → Office / Studio"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ev → Ofis / Atölye"
+          }
+        }
+      }
+    },
+    "Evet, Varsayılana Sıfırla": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes, Reset to Default"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evet, Varsayılana Sıfırla"
+          }
+        }
+      }
+    },
+    "FİNANS & DÖVİZ PİYASALARI": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FINANCE & CURRENCY MARKETS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FİNANS & DÖVİZ PİYASALARI"
+          }
+        }
+      }
+    },
+    "GENEL ÖZEL DİREKTİFLER": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GLOBAL CUSTOM DIRECTIVES"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GENEL ÖZEL DİREKTİFLER"
+          }
+        }
+      }
+    },
+    "GEÇERLİLİK & SÜRE BİTİMİ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VALIDITY & EXPIRY"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GEÇERLİLİK & SÜRE BİTİMİ"
+          }
+        }
+      }
+    },
+    "Geçerlilik / Bitiş Tarihi Var": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has Validity / Expiry Date"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçerlilik / Bitiş Tarihi Var"
+          }
+        }
+      }
+    },
+    "Geçerlilik Tarihi Var": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has Validity Date"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçerlilik Tarihi Var"
+          }
+        }
+      }
+    },
+    "Geçerlilik süresi ve evrak bilgileri güncellenir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Validity and document details are updated."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçerlilik süresi ve evrak bilgileri güncellenir."
+          }
+        }
+      }
+    },
+    "Gizlilik Beyanı: Apple Speech Recognition (Cloud STT), yüksek doğruluk için ses kesitlerini Apple sunucularında güvenle işleyebilir. Eris hiçbir ham ses kaydınızı saklamaz veya üçüncü taraflarla paylaşmaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy: Apple Speech Recognition (cloud speech-to-text) may process audio snippets on Apple's servers for higher accuracy. Eris never stores your raw audio or shares it with third parties."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizlilik Beyanı: Apple Speech Recognition (Cloud STT), yüksek doğruluk için ses kesitlerini Apple sunucularında güvenle işleyebilir. Eris hiçbir ham ses kaydınızı saklamaz veya üçüncü taraflarla paylaşmaz."
+          }
+        }
+      }
+    },
+    "Global kısayol:": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Global shortcut:"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Global kısayol:"
+          }
+        }
+      }
+    },
+    "GÜNÜN PLANI": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TODAY'S PLAN"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GÜNÜN PLANI"
+          }
+        }
+      }
+    },
+    "GÜNÜN PLANI & AJANDA": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TODAY'S PLAN & AGENDA"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GÜNÜN PLANI & AJANDA"
+          }
+        }
+      }
+    },
+    "GÜVENLİK KAPISI: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SECURITY GATE: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GÜVENLİK KAPISI: %@"
+          }
+        }
+      }
+    },
+    "Gönder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönder"
+          }
+        }
+      }
+    },
+    "Görünür Widget Yok": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Visible Widgets"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görünür Widget Yok"
+          }
+        }
+      }
+    },
+    "Günün Brifingini Dinle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play Today's Briefing"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günün Brifingini Dinle"
+          }
+        }
+      }
+    },
+    "HAVA DURUMU KONUMU": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WEATHER LOCATION"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HAVA DURUMU KONUMU"
+          }
+        }
+      }
+    },
+    "HAZIR AJAN ŞABLONLARI": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AGENT TEMPLATES"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HAZIR AJAN ŞABLONLARI"
+          }
+        }
+      }
+    },
+    "HIZLI SESLİ EYLEMLER": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QUICK VOICE ACTIONS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HIZLI SESLİ EYLEMLER"
+          }
+        }
+      }
+    },
+    "Hafıza & Not Analizi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory & Note Analysis"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hafıza & Not Analizi"
+          }
+        }
+      }
+    },
+    "Hafıza Kasası": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory Vault"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hafıza Kasası"
+          }
+        }
+      }
+    },
+    "Hafıza notların Apple iCloud üzerinden Mac ve iPhone arasında eşitlenir. Kasa belgeleri yalnızca bu cihazda, şifreli tutulur.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your memory notes sync between Mac and iPhone through Apple iCloud. Vault documents stay encrypted on this device only."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hafıza notların Apple iCloud üzerinden Mac ve iPhone arasında eşitlenir. Kasa belgeleri yalnızca bu cihazda, şifreli tutulur."
+          }
+        }
+      }
+    },
+    "Hava Durumu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weather"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hava Durumu"
+          }
+        }
+      }
+    },
+    "Hava Durumu Notu (Opsiyonel)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weather Note (Optional)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hava Durumu Notu (Opsiyonel)"
+          }
+        }
+      }
+    },
+    "Hava Durumu Notu (Örn: 15°C Yağmurlu)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weather Note (e.g. 15°C Rainy)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hava Durumu Notu (Örn: 15°C Yağmurlu)"
+          }
+        }
+      }
+    },
+    "Hava durumu ve takvime göre uyarlanan dinamik hazırlıklar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dynamic preparations adapted to weather and calendar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hava durumu ve takvime göre uyarlanan dinamik hazırlıklar"
+          }
+        }
+      }
+    },
+    "Hava durumu, seyahatler, market ve ev rutinlerine göre dinamik yönetilen akıllı listeler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smart lists managed around weather, travel, groceries and home routines"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hava durumu, seyahatler, market ve ev rutinlerine göre dinamik yönetilen akıllı listeler"
+          }
+        }
+      }
+    },
+    "Hava ve deniz bilgisi Open-Meteo'dan bu konum için alınır. Konumun cihazdan çıkan tek bilgi bu koordinatlardır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weather and sea data come from Open-Meteo for this location. These coordinates are the only location data that leaves the device."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hava ve deniz bilgisi Open-Meteo'dan bu konum için alınır. Konumun cihazdan çıkan tek bilgi bu koordinatlardır."
+          }
+        }
+      }
+    },
+    "Hazır Ajan Şablonları": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent Templates"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazır Ajan Şablonları"
+          }
+        }
+      }
+    },
+    "Hedef Şehir (Opsiyonel)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destination City (Optional)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef Şehir (Opsiyonel)"
+          }
+        }
+      }
+    },
+    "Hedef Şehir (Örn: Londra, Tokyo)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destination City (e.g. London, Tokyo)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef Şehir (Örn: Londra, Tokyo)"
+          }
+        }
+      }
+    },
+    "Hedef: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destination: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef: %@"
+          }
+        }
+      }
+    },
+    "Hem iPhone Widget Panosu'nda hem de Mac yan panelinde hangi modüllerin gösterileceğini seçin. Değişiklikler anında yansır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose which modules appear on the iPhone widget board and the Mac side panel. Changes apply instantly."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hem iPhone Widget Panosu'nda hem de Mac yan panelinde hangi modüllerin gösterileceğini seçin. Değişiklikler anında yansır."
+          }
+        }
+      }
+    },
+    "Henüz kayıtlı bir not yok. Sesli konuşurken Eris önemli bilgileri otomatik kasanıza kaydeder.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No notes yet. While you talk, Eris saves important details to your vault automatically."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz kayıtlı bir not yok. Sesli konuşurken Eris önemli bilgileri otomatik kasanıza kaydeder."
+          }
+        }
+      }
+    },
+    "Henüz kumaş fiyatı eklenmedi. 'Osmanbey'den ipek saten metresi 14 dolar fiyat aldım' diyerek anında kaydedebilirsin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No fabric prices yet. Say something like 'I got silk satin from Osmanbey for $14 a meter' to save one."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz kumaş fiyatı eklenmedi. 'Osmanbey'den ipek saten metresi 14 dolar fiyat aldım' diyerek anında kaydedebilirsin."
+          }
+        }
+      }
+    },
+    "Henüz tasarım fikri kaydedilmedi. 'Elimde şöyle bir drape fikri var' diyerek beyin fırtınası yapabilirsin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No design ideas yet. Say 'I have a drape idea' to start brainstorming."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz tasarım fikri kaydedilmedi. 'Elimde şöyle bir drape fikri var' diyerek beyin fırtınası yapabilirsin."
+          }
+        }
+      }
+    },
+    "Her Zaman Üstte": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Always on Top"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her Zaman Üstte"
+          }
+        }
+      }
+    },
+    "Her sabah saat 08:30'da günün takvimini, hava durumunu, piyasaları ve kasanızdaki önemli notları sesli özetler.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every morning at 08:30, reads out a summary of your calendar, weather, markets and important vault notes."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her sabah saat 08:30'da günün takvimini, hava durumunu, piyasaları ve kasanızdaki önemli notları sesli özetler."
+          }
+        }
+      }
+    },
+    "Hey Eris": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hey Eris"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hey Eris"
+          }
+        }
+      }
+    },
+    "Hızlı Erişim": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick Access"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hızlı Erişim"
+          }
+        }
+      }
+    },
+    "Hızlı erişim: brifing, kasa, listeler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick access: briefing, vault, lists"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hızlı erişim: brifing, kasa, listeler"
+          }
+        }
+      }
+    },
+    "Hızlı işlemler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick actions"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hızlı işlemler"
+          }
+        }
+      }
+    },
+    "Hızlı not veya dosya kaydı...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick note or file..."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hızlı not veya dosya kaydı..."
+          }
+        }
+      }
+    },
+    "Hızlı İşlemler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick Actions"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hızlı İşlemler"
+          }
+        }
+      }
+    },
+    "KATEGORİ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CATEGORY"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KATEGORİ"
+          }
+        }
+      }
+    },
+    "KUMAŞ & TEDARİKÇİ FİYATLARI": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FABRIC & SUPPLIER PRICES"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KUMAŞ & TEDARİKÇİ FİYATLARI"
+          }
+        }
+      }
+    },
+    "Kadıköy → Levent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadıköy → Levent"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadıköy → Levent"
+          }
+        }
+      }
+    },
+    "Kaldır": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaldır"
+          }
+        }
+      }
+    },
+    "Kapat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
+          }
+        }
+      }
+    },
+    "Kasa (%lld)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vault (%lld)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kasa (%lld)"
+          }
+        }
+      }
+    },
+    "Kasaya Kaydet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save to Vault"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kasaya Kaydet"
+          }
+        }
+      }
+    },
+    "Kategori": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategori"
+          }
+        }
+      }
+    },
+    "Kaydet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydet"
+          }
+        }
+      }
+    },
+    "Kaynak: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynak: %@"
+          }
+        }
+      }
+    },
+    "Kendi özel yapay zekâ ajanlarınızı yaratın, rol ve kurallarını belirleyin veya hazır şablonları uyarlayın.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create your own AI agents, set their roles and rules, or adapt the templates."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kendi özel yapay zekâ ajanlarınızı yaratın, rol ve kurallarını belirleyin veya hazır şablonları uyarlayın."
+          }
+        }
+      }
+    },
+    "Kendinize en yakın ses tonunu seçin ve önizleyin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose and preview the voice tone that suits you."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kendinize en yakın ses tonunu seçin ve önizleyin."
+          }
+        }
+      }
+    },
+    "Kişisel Panel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personal Board"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kişisel Panel"
+          }
+        }
+      }
+    },
+    "Kişisel Panel & iOS Widget'ları": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personal Board & iOS Widgets"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kişisel Panel & iOS Widget'ları"
+          }
+        }
+      }
+    },
+    "Konuşmalardan, takvimden ve kasadan tespit edilen açık taahhütler:": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open commitments found in your conversations, calendar and vault:"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konuşmalardan, takvimden ve kasadan tespit edilen açık taahhütler:"
+          }
+        }
+      }
+    },
+    "Kopyala": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyala"
+          }
+        }
+      }
+    },
+    "Kumaşlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fabrics"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kumaşlar"
+          }
+        }
+      }
+    },
+    "Kısa Rol / Uzmanlık (Örn: Swift, Mimari & Refactoring)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short Role / Expertise (e.g. Swift, Architecture & Refactoring)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kısa Rol / Uzmanlık (Örn: Swift, Mimari & Refactoring)"
+          }
+        }
+      }
+    },
+    "Kısa Uzmanlık (Örn: Swift, Mimari & Refactoring)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short Expertise (e.g. Swift, Architecture & Refactoring)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kısa Uzmanlık (Örn: Swift, Mimari & Refactoring)"
+          }
+        }
+      }
+    },
+    "Liste Başlığı (Örn: Paris Moda Haftası Bavulu)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "List Title (e.g. Paris Fashion Week Packing)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste Başlığı (Örn: Paris Moda Haftası Bavulu)"
+          }
+        }
+      }
+    },
+    "Liste Başlığı (Örn: Paris Moda Haftası)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "List Title (e.g. Paris Fashion Week)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste Başlığı (Örn: Paris Moda Haftası)"
+          }
+        }
+      }
+    },
+    "Listeyi Oluştur": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create List"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listeyi Oluştur"
+          }
+        }
+      }
+    },
+    "Listeyi Sil": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete List"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listeyi Sil"
+          }
+        }
+      }
+    },
+    "LİSTE BİLGİLERİ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LIST DETAILS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LİSTE BİLGİLERİ"
+          }
+        }
+      }
+    },
+    "Maddeleri virgülle (,) ayırarak toplu girebilirsiniz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Separate items with commas (,) to add several at once."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maddeleri virgülle (,) ayırarak toplu girebilirsiniz."
+          }
+        }
+      }
+    },
+    "Maddeyi Sil": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Item"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maddeyi Sil"
+          }
+        }
+      }
+    },
+    "Maliyet Analizi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cost Analysis"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maliyet Analizi"
+          }
+        }
+      }
+    },
+    "Markdown Olarak Dışa Aktar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export as Markdown"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markdown Olarak Dışa Aktar"
+          }
+        }
+      }
+    },
+    "Merhaba": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hello"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merhaba"
+          }
+        }
+      }
+    },
+    "Metni Panoya Kopyala": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy Text to Clipboard"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metni Panoya Kopyala"
+          }
+        }
+      }
+    },
+    "Metni temizle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear text"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metni temizle"
+          }
+        }
+      }
+    },
+    "Mikrofon & Konuşma Tanıma": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microphone & Speech Recognition"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofon & Konuşma Tanıma"
+          }
+        }
+      }
+    },
+    "Mikrofonla konuşurken söylediğiniz fiyatlar, görevler ve teknik detaylar buraya otomatik organize edilir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prices, tasks and technical details you mention while speaking are organized here automatically."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofonla konuşurken söylediğiniz fiyatlar, görevler ve teknik detaylar buraya otomatik organize edilir."
+          }
+        }
+      }
+    },
+    "NOTLAR": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOTES"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOTLAR"
+          }
+        }
+      }
+    },
+    "NOTLAR & DETAYLAR": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOTES & DETAILS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOTLAR & DETAYLAR"
+          }
+        }
+      }
+    },
+    "NOTLAR & DOSYALAR": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOTES & FILES"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOTLAR & DOSYALAR"
+          }
+        }
+      }
+    },
+    "NOTLAR & DOSYALAR KASASI": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOTES & FILES VAULT"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOTLAR & DOSYALAR KASASI"
+          }
+        }
+      }
+    },
+    "NOTU / DOSYAYI DÜZENLE": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EDIT NOTE / FILE"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOTU / DOSYAYI DÜZENLE"
+          }
+        }
+      }
+    },
+    "Not Başlığı & Kategori": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note Title & Category"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not Başlığı & Kategori"
+          }
+        }
+      }
+    },
+    "Not başlığı...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note title..."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not başlığı..."
+          }
+        }
+      }
+    },
+    "Not veya Belge İçeriği...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note or document content..."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not veya Belge İçeriği..."
+          }
+        }
+      }
+    },
+    "Notlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlar"
+          }
+        }
+      }
+    },
+    "Notlar & Dosyalar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes & Files"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlar & Dosyalar"
+          }
+        }
+      }
+    },
+    "Notlarda, etiketlerde veya dosyalarda ara...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search notes, tags or files..."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlarda, etiketlerde veya dosyalarda ara..."
+          }
+        }
+      }
+    },
+    "Notu / Dosyayı Düzenle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Note / File"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notu / Dosyayı Düzenle"
+          }
+        }
+      }
+    },
+    "Notu Düzenle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Note"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notu Düzenle"
+          }
+        }
+      }
+    },
+    "Notu Sil": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Note"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notu Sil"
+          }
+        }
+      }
+    },
+    "Notu sabit listeye alır ya da kaldırır": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pins or unpins the note"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notu sabit listeye alır ya da kaldırır"
+          }
+        }
+      }
+    },
+    "Notu veya Dosyayı Düzenle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Note or File"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notu veya Dosyayı Düzenle"
+          }
+        }
+      }
+    },
+    "Nöral Sesi Kaydet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Neural Voice"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nöral Sesi Kaydet"
+          }
+        }
+      }
+    },
+    "ONAY GEREKLİ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APPROVAL REQUIRED"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ONAY GEREKLİ"
+          }
+        }
+      }
+    },
+    "ONAY GEREKLİ (SIFIR-GÜVEN)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APPROVAL REQUIRED (ZERO TRUST)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ONAY GEREKLİ (SIFIR-GÜVEN)"
+          }
+        }
+      }
+    },
+    "OPTİMAL": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OPTIMAL"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OPTİMAL"
+          }
+        }
+      }
+    },
+    "Oluştur": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oluştur"
+          }
+        }
+      }
+    },
+    "Onayla": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approve"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onayla"
+          }
+        }
+      }
+    },
+    "Onayla & İcra Et": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approve & Run"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onayla & İcra Et"
+          }
+        }
+      }
+    },
+    "Onayla ve gönder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approve and send"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onayla ve gönder"
+          }
+        }
+      }
+    },
+    "OpenAI API Anahtarı (Opsiyonel)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenAI API Key (Optional)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenAI API Anahtarı (Opsiyonel)"
+          }
+        }
+      }
+    },
+    "PROAKTİF BELGE & SÜRE TAKİBİ (YAKLAŞAN BİTİŞLER)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PROACTIVE DOCUMENT TRACKING (UPCOMING EXPIRIES)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PROAKTİF BELGE & SÜRE TAKİBİ (YAKLAŞAN BİTİŞLER)"
+          }
+        }
+      }
+    },
+    "Panel widget'larını düzenler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edits the board widgets"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panel widget'larını düzenler"
+          }
+        }
+      }
+    },
+    "Panelde ve iOS Kilit/Ana ekranında aktif olan widget'lar:": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widgets active on the board and iOS Lock/Home Screen:"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panelde ve iOS Kilit/Ana ekranında aktif olan widget'lar:"
+          }
+        }
+      }
+    },
+    "Panele Git": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to Board"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panele Git"
+          }
+        }
+      }
+    },
+    "Personal Life OS": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personal Life OS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personal Life OS"
+          }
+        }
+      }
+    },
+    "Profil": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profile"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil"
+          }
+        }
+      }
+    },
+    "Profil adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profile name"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil adı"
+          }
+        }
+      }
+    },
+    "Profil ve Keychain'deki anahtarı kaldırılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The profile and its key in Keychain are removed."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil ve Keychain'deki anahtarı kaldırılır."
+          }
+        }
+      }
+    },
+    "PİYASALAR": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MARKETS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PİYASALAR"
+          }
+        }
+      }
+    },
+    "RESMÎ BELGEYİ / KASAYI DÜZENLE": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EDIT OFFICIAL DOCUMENT / VAULT"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RESMÎ BELGEYİ / KASAYI DÜZENLE"
+          }
+        }
+      }
+    },
+    "ROTA OPTİMAL": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ROUTE OPTIMAL"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ROTA OPTİMAL"
+          }
+        }
+      }
+    },
+    "Reddet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decline"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reddet"
+          }
+        }
+      }
+    },
+    "Rüzgar: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wind: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rüzgar: %@"
+          }
+        }
+      }
+    },
+    "SEYAHAT DETAYLARI": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TRAVEL DETAILS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SEYAHAT DETAYLARI"
+          }
+        }
+      }
+    },
+    "Saat %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat %@"
+          }
+        }
+      }
+    },
+    "Sabah Brifingi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morning Briefing"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sabah Brifingi"
+          }
+        }
+      }
+    },
+    "Sabah Brifingi (Saat 08:30)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morning Briefing (08:30)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sabah Brifingi (Saat 08:30)"
+          }
+        }
+      }
+    },
+    "Sabah Brifingi Dinle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play Morning Briefing"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sabah Brifingi Dinle"
+          }
+        }
+      }
+    },
+    "Sabitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pin"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sabitle"
+          }
+        }
+      }
+    },
+    "Sağ üstteki 'Yeni Liste' butonuna dokunarak hemen seyahat, kiler veya ev rutini listesi ekleyebilirsin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap 'New List' at the top right to add a travel, pantry or home routine list."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağ üstteki 'Yeni Liste' butonuna dokunarak hemen seyahat, kiler veya ev rutini listesi ekleyebilirsin."
+          }
+        }
+      }
+    },
+    "Sağlayıcı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Provider"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlayıcı"
+          }
+        }
+      }
+    },
+    "Ses": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses"
+          }
+        }
+      }
+    },
+    "Sesi Dinle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview Voice"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesi Dinle"
+          }
+        }
+      }
+    },
+    "Seslendir": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read Aloud"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seslendir"
+          }
+        }
+      }
+    },
+    "Seslendir veya durdur": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read aloud or stop"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seslendir veya durdur"
+          }
+        }
+      }
+    },
+    "Sesli": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesli"
+          }
+        }
+      }
+    },
+    "Sesli Oku": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read Aloud"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesli Oku"
+          }
+        }
+      }
+    },
+    "Sesli diyalog, Barge-in ve 'Hey Eris' komutu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice dialogue, barge-in and the 'Hey Eris' command."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesli diyalog, Barge-in ve 'Hey Eris' komutu."
+          }
+        }
+      }
+    },
+    "Sesli konuşmalardan yakalanan bilgiler, teknik kararlar, fiyatlar ve belgeler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details, technical decisions, prices and documents captured from voice chats"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesli konuşmalardan yakalanan bilgiler, teknik kararlar, fiyatlar ve belgeler"
+          }
+        }
+      }
+    },
+    "Sesli konuşmalardan yakalanan bilgiler, teknik notlar ve belgeler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details, technical notes and documents captured from voice chats"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesli konuşmalardan yakalanan bilgiler, teknik notlar ve belgeler"
+          }
+        }
+      }
+    },
+    "Sesli konuşurken Eris önemli bilgileri (fiyatlar, sözleşmeler, görevler) otomatik yakalar veya yukarıdaki '+ Yeni' butonuyla elinizle ekleyebilirsiniz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While you talk, Eris captures important details (prices, contracts, tasks) automatically, or you can add them with the '+ New' button above."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesli konuşurken Eris önemli bilgileri (fiyatlar, sözleşmeler, görevler) otomatik yakalar veya yukarıdaki '+ Yeni' butonuyla elinizle ekleyebilirsiniz."
+          }
+        }
+      }
+    },
+    "Sesli mesaj": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice message"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesli mesaj"
+          }
+        }
+      }
+    },
+    "Seyir Listesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sailing List"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seyir Listesi"
+          }
+        }
+      }
+    },
+    "Seç": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seç"
+          }
+        }
+      }
+    },
+    "Seçili": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili"
+          }
+        }
+      }
+    },
+    "Sil": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sil"
+          }
+        }
+      }
+    },
+    "Simge Seçimi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icon"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simge Seçimi"
+          }
+        }
+      }
+    },
+    "Son Geçerlilik / Bitiş": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valid Until / Expiry"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son Geçerlilik / Bitiş"
+          }
+        }
+      }
+    },
+    "Son yanıt: %@ · %lld token": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last reply: %@ · %lld tokens"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son yanıt: %@ · %lld token"
+          }
+        }
+      }
+    },
+    "Son: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son: %@"
+          }
+        }
+      }
+    },
+    "Sonuç bulunamadı.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No results."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonuç bulunamadı."
+          }
+        }
+      }
+    },
+    "Stüdyo Kalitesinde İnsan Sesi (OpenAI TTS):": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studio-Quality Human Voice (OpenAI TTS):"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stüdyo Kalitesinde İnsan Sesi (OpenAI TTS):"
+          }
+        }
+      }
+    },
+    "Sunucudaki modeller": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Models on server"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunucudaki modeller"
+          }
+        }
+      }
+    },
+    "SÜRE TAKİBİ • YAKLAŞAN BİTİŞLER": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EXPIRY TRACKING • UPCOMING"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SÜRE TAKİBİ • YAKLAŞAN BİTİŞLER"
+          }
+        }
+      }
+    },
+    "Süre & Geçerlilik": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Term & Validity"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süre & Geçerlilik"
+          }
+        }
+      }
+    },
+    "Sıfırla": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıfırla"
+          }
+        }
+      }
+    },
+    "TASARIM & KOLEKSİYON FİKİRLERİ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DESIGN & COLLECTION IDEAS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TASARIM & KOLEKSİYON FİKİRLERİ"
+          }
+        }
+      }
+    },
+    "Takvim & Hatırlatıcılar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendar & Reminders"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvim & Hatırlatıcılar"
+          }
+        }
+      }
+    },
+    "Takvime etkinlik yazmak gibi eylemler sen onaylamadan yapılmaz. Kasa Face ID ile açılır; bulut yapay zekâya veri gitmeden önce izin sorulur.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions like adding calendar events never happen without your approval. The vault opens with Face ID, and Eris asks before any data goes to a cloud AI."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvime etkinlik yazmak gibi eylemler sen onaylamadan yapılmaz. Kasa Face ID ile açılır; bulut yapay zekâya veri gitmeden önce izin sorulur."
+          }
+        }
+      }
+    },
+    "Tamam": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamam"
+          }
+        }
+      }
+    },
+    "Tamamlanan Maddeleri Temizle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Completed Items"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamamlanan Maddeleri Temizle"
+          }
+        }
+      }
+    },
+    "Tamamlananları Temizle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Completed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamamlananları Temizle"
+          }
+        }
+      }
+    },
+    "Tek Aktif Yap": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make Only Active"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tek Aktif Yap"
+          }
+        }
+      }
+    },
+    "Tüm Widget'ları Aktif Et": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn On All Widgets"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm Widget'ları Aktif Et"
+          }
+        }
+      }
+    },
+    "Tüm ajanlar için geçerli olmasını istediğiniz küresel kurallar:": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Global rules you want to apply to every agent:"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm ajanlar için geçerli olmasını istediğiniz küresel kurallar:"
+          }
+        }
+      }
+    },
+    "Tüm ajanlar varsayılan ayarlara döndürülsün mü?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset all agents to their defaults?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm ajanlar varsayılan ayarlara döndürülsün mü?"
+          }
+        }
+      }
+    },
+    "Tümü (%lld)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All (%lld)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tümü (%lld)"
+          }
+        }
+      }
+    },
+    "Tümünü Tamamla": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complete All"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tümünü Tamamla"
+          }
+        }
+      }
+    },
+    "Tümünü Tamamlandı İşaretle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark All as Done"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tümünü Tamamlandı İşaretle"
+          }
+        }
+      }
+    },
+    "Tümünü İndir (.md)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download All (.md)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tümünü İndir (.md)"
+          }
+        }
+      }
+    },
+    "Tür": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tür"
+          }
+        }
+      }
+    },
+    "Varsayılana Sıfırla": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset to Default"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varsayılana Sıfırla"
+          }
+        }
+      }
+    },
+    "Varsayılanlara Sıfırla": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset to Defaults"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varsayılanlara Sıfırla"
+          }
+        }
+      }
+    },
+    "Vazgeç": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
+        }
+      }
+    },
+    "Verilerin gönderilsin mi?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send your data?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verilerin gönderilsin mi?"
+          }
+        }
+      }
+    },
+    "Widget Görünürlük & Seçim Ayarları": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widget Visibility & Selection"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widget Görünürlük & Seçim Ayarları"
+          }
+        }
+      }
+    },
+    "Widget Seç": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Widgets"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widget Seç"
+          }
+        }
+      }
+    },
+    "Widget Seçimi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widgets"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widget Seçimi"
+          }
+        }
+      }
+    },
+    "Widget seç": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose widgets"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widget seç"
+          }
+        }
+      }
+    },
+    "WİDGET SEÇİMİ & YÖNETİMİ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WIDGET SELECTION & MANAGEMENT"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WİDGET SEÇİMİ & YÖNETİMİ"
+          }
+        }
+      }
+    },
+    "YAPAY ZEKÂ SAĞLAYICISI": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI PROVIDER"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YAPAY ZEKÂ SAĞLAYICISI"
+          }
+        }
+      }
+    },
+    "YAŞAYAN LİSTE": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LIVING LIST"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YAŞAYAN LİSTE"
+          }
+        }
+      }
+    },
+    "YAŞAYAN LİSTELER & HAZIRLIKLAR": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LIVING LISTS & PREPARATIONS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YAŞAYAN LİSTELER & HAZIRLIKLAR"
+          }
+        }
+      }
+    },
+    "Yakıt ikmali rotaya eklendi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refueling stop added to route"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakıt ikmali rotaya eklendi"
+          }
+        }
+      }
+    },
+    "Yanıtı Durdur": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop Reply"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanıtı Durdur"
+          }
+        }
+      }
+    },
+    "Yanıtı durdur": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop reply"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanıtı durdur"
+          }
+        }
+      }
+    },
+    "Yanıtı durdur (⌘.)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop reply (⌘.)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanıtı durdur (⌘.)"
+          }
+        }
+      }
+    },
+    "Yaşayan Listeler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Living Lists"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaşayan Listeler"
+          }
+        }
+      }
+    },
+    "Yedek zincirine dahil et": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include in fallback chain"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek zincirine dahil et"
+          }
+        }
+      }
+    },
+    "Yeni": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni"
+          }
+        }
+      }
+    },
+    "Yeni Ajan Yarat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create New Agent"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Ajan Yarat"
+          }
+        }
+      }
+    },
+    "Yeni Kasa Belgesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Vault Document"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Kasa Belgesi"
+          }
+        }
+      }
+    },
+    "Yeni Liste": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New List"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Liste"
+          }
+        }
+      }
+    },
+    "Yeni Not / Belge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Note / Document"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Not / Belge"
+          }
+        }
+      }
+    },
+    "Yeni Not Ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add New Note"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Not Ekle"
+          }
+        }
+      }
+    },
+    "Yeni Resmî Belge / Kasa": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Official Document / Vault"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Resmî Belge / Kasa"
+          }
+        }
+      }
+    },
+    "Yeni Sohbet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Chat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Sohbet"
+          }
+        }
+      }
+    },
+    "Yeni Yaşayan Liste": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Living List"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Yaşayan Liste"
+          }
+        }
+      }
+    },
+    "Yeni madde ekle...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add new item..."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni madde ekle..."
+          }
+        }
+      }
+    },
+    "Yeni Özel Ajan Oluştur": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create New Custom Agent"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Özel Ajan Oluştur"
+          }
+        }
+      }
+    },
+    "Yeni Özel Ajan Yarat...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create New Custom Agent..."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Özel Ajan Yarat..."
+          }
+        }
+      }
+    },
+    "Yukarıdaki 'Yeni Liste' butonundan seyahat, kiler veya ev rutini listesi oluşturabilirsiniz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the 'New List' button above to create a travel, pantry or home routine list."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yukarıdaki 'Yeni Liste' butonundan seyahat, kiler veya ev rutini listesi oluşturabilirsiniz."
+          }
+        }
+      }
+    },
+    "Yönet / Yeni Ajan": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage / New Agent"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yönet / Yeni Ajan"
+          }
+        }
+      }
+    },
+    "iCloud Eşitleme": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Sync"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Eşitleme"
+          }
+        }
+      }
+    },
+    "iPhone ana ekranında, kilit ekranında ve uygulama içi panelinde görünmesini istediğin widget'ları buradan açıp kapatabilirsin:": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on or off the widgets you want on your iPhone Home Screen, Lock Screen and in-app board:"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone ana ekranında, kilit ekranında ve uygulama içi panelinde görünmesini istediğin widget'ları buradan açıp kapatabilirsin:"
+          }
+        }
+      }
+    },
+    "· günlük kota uygulanır": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· daily quota applies"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· günlük kota uygulanır"
+          }
+        }
+      }
+    },
+    "ÇIKIŞA KALAN": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TIME TO LEAVE"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ÇIKIŞA KALAN"
+          }
+        }
+      }
+    },
+    "Çoğalt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicate"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çoğalt"
+          }
+        }
+      }
+    },
+    "Çıkış": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıkış"
+          }
+        }
+      }
+    },
+    "ÖRNEK SORULAR & TALİMATLAR": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SAMPLE QUESTIONS & INSTRUCTIONS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ÖRNEK SORULAR & TALİMATLAR"
+          }
+        }
+      }
+    },
+    "ÖZEL AJANLAR (CUSTOM AGENTS)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CUSTOM AGENTS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ÖZEL AJANLAR (CUSTOM AGENTS)"
+          }
+        }
+      }
+    },
+    "Önce Senin Onayın": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Approval First"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce Senin Onayın"
+          }
+        }
+      }
+    },
+    "Önerilen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggested"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önerilen"
+          }
+        }
+      }
+    },
+    "Önerilen Şablon Maddeleri Yükle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Load Suggested Template Items"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önerilen Şablon Maddeleri Yükle"
+          }
+        }
+      }
+    },
+    "Örn: #finans, #kumaş, #toplantı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. #finance, #fabric, #meeting"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örn: #finans, #kumaş, #toplantı"
+          }
+        }
+      }
+    },
+    "Örn: En az 6 ay geçerlilik süresi şartı var": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. Must be valid for at least 6 months"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örn: En az 6 ay geçerlilik süresi şartı var"
+          }
+        }
+      }
+    },
+    "Örn: Pasaport, Şarj adaptörü, Cüzdan": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. Passport, Charger, Wallet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örn: Pasaport, Şarj adaptörü, Cüzdan"
+          }
+        }
+      }
+    },
+    "Örn: Rapor.md veya Kod.swift": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. Report.md or Code.swift"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örn: Rapor.md veya Kod.swift"
+          }
+        }
+      }
+    },
+    "Örn: T.C. İçişleri Bakanlığı / Apple": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. Ministry of Interior / Apple"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örn: T.C. İçişleri Bakanlığı / Apple"
+          }
+        }
+      }
+    },
+    "Örn: U12345678": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. U12345678"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örn: U12345678"
+          }
+        }
+      }
+    },
+    "Özel Ajan Direktifleri & Serbest Kurallar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom Agent Directives & Free Rules"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özel Ajan Direktifleri & Serbest Kurallar"
+          }
+        }
+      }
+    },
+    "Özel Ajan Seçimi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom Agent"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özel Ajan Seçimi"
+          }
+        }
+      }
+    },
+    "Özel Ajanlar (Custom Agents)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom Agents"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özel Ajanlar (Custom Agents)"
+          }
+        }
+      }
+    },
+    "Özel sıcaklık (temperature)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom temperature"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özel sıcaklık (temperature)"
+          }
+        }
+      }
+    },
+    "Üste Sabitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pin to Top"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üste Sabitle"
+          }
+        }
+      }
+    },
+    "İptal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal"
+          }
+        }
+      }
+    },
+    "İÇERİK / NOT METNİ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONTENT / NOTE TEXT"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İÇERİK / NOT METNİ"
+          }
+        }
+      }
+    },
+    "İçerik": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Content"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçerik"
+          }
+        }
+      }
+    },
+    "Şablon Maddeleri Doldur": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill Template Items"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şablon Maddeleri Doldur"
+          }
+        }
+      }
+    },
+    "Şehir ara (ör. İzmir, Bodrum)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search city (e.g. Izmir, Bodrum)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şehir ara (ör. İzmir, Bodrum)"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
