@@ -249,7 +249,7 @@ final class ErisChatToolTests: XCTestCase {
     }
 
     func testNotePayload() throws {
-        let call = AIToolCall(id: "1", name: "save_note", argumentsJSON: #"{"title":"Kira","content":"Aylık kira 12 bin","category":"finance","tags":["#ev","kira"]}"#)
+        let call = AIToolCall(id: "1", name: "save_note", argumentsJSON: ##"{"title":"Kira","content":"Aylık kira 12 bin","category":"finance","tags":["#ev","kira"]}"##)
         let note = try XCTUnwrap(ErisChatTool.notePayload(from: call, source: "chat"))
         XCTAssertEqual(note.title, "Kira")
         XCTAssertEqual(note.category, .finance)
