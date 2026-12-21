@@ -95,12 +95,10 @@ final class ErisIntelligenceEnginesTests: XCTestCase {
             XCTFail("Expected .livingChecklistsSummary action")
         }
         
-        // Pantry and meals intent
+        // Kiler/yemek servisi v1.0'da sohbetten kapalı (Karar 4): yönlendirilmemeli.
         let pantryAction = engine.processIncomingMessage("Evde ne var, bu akşam ne pişirsem?", isVoice: false)
-        if case .pantryAndMeals(let reply, _) = pantryAction {
-            XCTAssertFalse(reply.isEmpty)
-        } else {
-            XCTFail("Expected .pantryAndMeals action")
+        if case .pantryAndMeals = pantryAction {
+            XCTFail("Pantry routing must be hidden in v1.0")
         }
     }
 }

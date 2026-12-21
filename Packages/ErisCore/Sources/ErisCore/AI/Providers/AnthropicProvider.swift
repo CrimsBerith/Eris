@@ -55,6 +55,15 @@ public struct AnthropicProvider: AIChatProvider {
         if stream {
             body["stream"] = true
         }
+        if !request.tools.isEmpty {
+            body["tools"] = request.tools.map { tool -> [String: Any] in
+                [
+                    "name": tool.name,
+                    "description": tool.description,
+                    "input_schema": tool.parametersObject
+                ]
+            }
+        }
 
         var urlRequest = URLRequest(url: try AIRequestRunner.url(base: endpoint.baseURL, path: "messages"))
         urlRequest.httpMethod = "POST"
@@ -87,7 +96,18 @@ public struct AnthropicProvider: AIChatProvider {
             .joined()
             .trimmingCharacters(in: .whitespacesAndNewlines)
         let stopReason = json["stop_reason"] as? String
-        if text.isEmpty {
+        let toolCalls: [AIToolCall] = blocks
+            .filter { ($0["type"] as? String) == "tool_use" }
+            .enumerated()
+            .compactMap { index, block in
+                guard let name = block["name"] as? String, !name.isEmpty else { return nil }
+                return AIToolCall(
+                    id: (block["id"] as? String) ?? "toolu_\(index)",
+                    name: name,
+                    argumentsJSON: AIToolCall.jsonString(from: block["input"])
+                )
+            }
+        if text.isEmpty && toolCalls.isEmpty {
             if stopReason == "refusal" { throw AIError.contentBlocked(reason: "refusal") }
             throw AIError.emptyResponse
         }
@@ -103,7 +123,8 @@ public struct AnthropicProvider: AIChatProvider {
             model: (json["model"] as? String) ?? requestedModel,
             providerKind: .anthropic,
             finishReason: stopReason,
-            usage: usage
+            usage: usage,
+            toolCalls: toolCalls
         )
     }
 
@@ -124,6 +145,8 @@ public struct AnthropicProvider: AIChatProvider {
     public struct StreamParser: AIStreamLineParser {
         public private(set) var isDone = false
         private var producedText = false
+        /// Akıştaki tool_use blokları (blok index'i → kimlik, ad, birikmiş JSON).
+        private var toolBlocks: [Int: (id: String, name: String, json: String)] = [:]
 
         public init() {}
 
@@ -131,12 +154,34 @@ public struct AnthropicProvider: AIChatProvider {
             guard let payload = AIServerSentEvents.payload(from: line), !payload.isEmpty else { return [] }
             let json = try AIServerSentEvents.jsonObject(from: payload)
             switch json["type"] as? String {
+            case "content_block_start":
+                if let block = json["content_block"] as? [String: Any],
+                   (block["type"] as? String) == "tool_use",
+                   let index = AIJSON.int(json["index"]),
+                   let name = block["name"] as? String {
+                    toolBlocks[index] = ((block["id"] as? String) ?? "toolu_\(index)", name, "")
+                }
+                return []
             case "content_block_delta":
-                if let delta = json["delta"] as? [String: Any],
-                   (delta["type"] as? String) == "text_delta",
-                   let text = delta["text"] as? String, !text.isEmpty {
+                guard let delta = json["delta"] as? [String: Any] else { return [] }
+                switch delta["type"] as? String {
+                case "text_delta":
+                    if let text = delta["text"] as? String, !text.isEmpty {
+                        producedText = true
+                        return [.textDelta(text)]
+                    }
+                case "input_json_delta":
+                    if let index = AIJSON.int(json["index"]), let part = delta["partial_json"] as? String, toolBlocks[index] != nil {
+                        toolBlocks[index]?.json += part
+                    }
+                default:
+                    break
+                }
+                return []
+            case "content_block_stop":
+                if let index = AIJSON.int(json["index"]), let block = toolBlocks.removeValue(forKey: index) {
                     producedText = true
-                    return [.textDelta(text)]
+                    return [.toolCall(AIToolCall(id: block.id, name: block.name, argumentsJSON: block.json))]
                 }
                 return []
             case "message_start":
