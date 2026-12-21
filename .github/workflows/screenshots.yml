@@ -1,0 +1,32 @@
+name: Mağaza ekran görüntüleri
+
+# Actions > Mağaza ekran görüntüleri > Run workflow: iPhone 6.9" için Türkçe ve
+# İngilizce ekran görüntülerini üretir, "screenshots" eki olarak indirilebilir.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/screenshots.yml
+      - scripts/take_screenshots.sh
+
+concurrency:
+  group: screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  iphone:
+    name: iPhone 6.9"
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode sürümü
+        run: xcodebuild -version
+      - name: Ekran görüntüleri
+        run: scripts/take_screenshots.sh "$RUNNER_TEMP/screenshots"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: ${{ runner.temp }}/screenshots
+          if-no-files-found: error

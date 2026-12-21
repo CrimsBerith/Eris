@@ -90,12 +90,22 @@ final class ErisIOSState: ErisChatSession {
         
         if UserDefaults.standard.bool(forKey: "sampleDataForScreenshots") {
             self.persistsChat = false
-            self.messages = [
-                Message(role: .user, content: "Hey Eris, bugünkü planlarımız nedir?"),
-                Message(role: .assistant, content: "Günaydın. Bugün saat 11:00'de Nişantaşı atölyesinde drapaj ve kumaş incelemen, 14:30'da İpek tedarikçisi görüşmen var. Hava 21°C ve açık."),
-                Message(role: .user, content: "Kumaş fiyat defterinde ipek şifon kaça kayıtlıydı?"),
-                Message(role: .assistant, content: "Osmanbey İpekçisi'nden metresi 18$ olarak kayıtlı. Dökümlü ve hafif kumaş, yaz koleksiyonu için uygun.")
-            ]
+            // Mağaza ekran görüntüleri genel kullanımı gösterir (Karar 2); dil seçimine göre.
+            if ErisLanguageManager.shared.currentLanguage == .english {
+                self.messages = [
+                    Message(role: .user, content: "Hey Eris, what does my day look like?"),
+                    Message(role: .assistant, content: "Good morning. You have a team call at 10:00 and the dentist at 15:30. It's 18°C and sunny, so the walk to the clinic is a nice option."),
+                    Message(role: .user, content: "Remind me to bring the insurance card."),
+                    Message(role: .assistant, content: "I've drafted a note: bring the insurance card to the dentist. Should I save it to your vault?")
+                ]
+            } else {
+                self.messages = [
+                    Message(role: .user, content: "Hey Eris, bugün neler var?"),
+                    Message(role: .assistant, content: "Günaydın. 10:00'da ekip görüşmen, 15:30'da diş hekimi randevun var. Hava 18°C ve güneşli, kliniğe yürüyerek gidebilirsin."),
+                    Message(role: .user, content: "Sigorta kartını almamı hatırlat."),
+                    Message(role: .assistant, content: "Not hazır: diş hekimine sigorta kartını götür. Kasana kaydedeyim mi?")
+                ]
+            }
         }
         
         Task { [weak self] in
