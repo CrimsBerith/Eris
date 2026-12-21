@@ -172,20 +172,28 @@ public struct AIProviderSettingsView: View {
                 .labelsHidden()
             }
 
-            labeled("Taban adres (Base URL)") {
-                TextField(draft.kind.defaultBaseURL.isEmpty ? "https://sunucunuz/v1" : draft.kind.defaultBaseURL, text: $draft.baseURL)
-                    .modifier(ErisFieldStyle(isURL: true))
-            }
-
-            labeled("Model") {
-                HStack(spacing: 6) {
-                    TextField(draft.kind.allowsEmptyModel ? "Boş = sunucudaki yüklü model" : "Model kimliği", text: $draft.model)
+            if draft.kind == .appleOnDevice {
+                Text(AppleOnDeviceModel.isAvailable
+                     ? "Anahtar gerekmez. Mesajların cihazından çıkmaz; yanıtlar internetsiz üretilir."
+                     : AppleOnDeviceModel.unavailableReason)
+                    .font(.caption)
+                    .foregroundColor(AppleOnDeviceModel.isAvailable ? ErisTheme.coldGray : ErisTheme.thinkingAmber)
+            } else {
+                labeled("Taban adres (Base URL)") {
+                    TextField(draft.kind.defaultBaseURL.isEmpty ? "https://sunucunuz/v1" : draft.kind.defaultBaseURL, text: $draft.baseURL)
                         .modifier(ErisFieldStyle(isURL: true))
-                    modelMenu
                 }
-            }
 
-            apiKeySection
+                labeled("Model") {
+                    HStack(spacing: 6) {
+                        TextField(draft.kind.allowsEmptyModel ? "Boş = sunucudaki yüklü model" : "Model kimliği", text: $draft.model)
+                            .modifier(ErisFieldStyle(isURL: true))
+                        modelMenu
+                    }
+                }
+
+                apiKeySection
+            }
 
             Toggle(isOn: Binding(
                 get: { draft.temperature != nil },

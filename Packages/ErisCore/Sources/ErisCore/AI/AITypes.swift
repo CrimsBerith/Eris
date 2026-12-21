@@ -26,6 +26,8 @@ public enum AIProviderKind: String, Codable, CaseIterable, Sendable, Identifiabl
     case ollama
     case lmStudio
     case customOpenAICompatible
+    /// Apple'ın cihaz üstü modeli (Foundation Models; iOS 26 / macOS 26, Apple Intelligence açık).
+    case appleOnDevice
 
     public var id: String { rawValue }
 
@@ -34,12 +36,14 @@ public enum AIProviderKind: String, Codable, CaseIterable, Sendable, Identifiabl
         case gemini
         case anthropic
         case openAICompatible
+        case appleOnDevice
     }
 
     public var family: APIFamily {
         switch self {
         case .gemini: return .gemini
         case .anthropic: return .anthropic
+        case .appleOnDevice: return .appleOnDevice
         default: return .openAICompatible
         }
     }
@@ -59,6 +63,7 @@ public enum AIProviderKind: String, Codable, CaseIterable, Sendable, Identifiabl
         case .ollama: return "Ollama (Yerel)"
         case .lmStudio: return "LM Studio (Yerel)"
         case .customOpenAICompatible: return "Özel (OpenAI Uyumlu)"
+        case .appleOnDevice: return "Apple (Cihazda)"
         }
     }
 
@@ -76,6 +81,7 @@ public enum AIProviderKind: String, Codable, CaseIterable, Sendable, Identifiabl
         case .azureOpenAI: return "cloud.fill"
         case .ollama, .lmStudio: return "desktopcomputer"
         case .customOpenAICompatible: return "slider.horizontal.3"
+        case .appleOnDevice: return "apple.logo"
         }
     }
 
@@ -95,6 +101,7 @@ public enum AIProviderKind: String, Codable, CaseIterable, Sendable, Identifiabl
         case .ollama: return "http://localhost:11434/v1"
         case .lmStudio: return "http://localhost:1234/v1"
         case .customOpenAICompatible: return ""
+        case .appleOnDevice: return AppleOnDeviceModel.endpointMarker
         }
     }
 
@@ -114,6 +121,7 @@ public enum AIProviderKind: String, Codable, CaseIterable, Sendable, Identifiabl
         case .ollama: return "llama3.2"
         case .lmStudio: return ""
         case .customOpenAICompatible: return ""
+        case .appleOnDevice: return AppleOnDeviceModel.modelID
         }
     }
 
@@ -131,24 +139,30 @@ public enum AIProviderKind: String, Codable, CaseIterable, Sendable, Identifiabl
         case .together: return ["meta-llama/Llama-3.3-70B-Instruct-Turbo"]
         case .ollama: return ["llama3.2", "qwen2.5", "mistral"]
         case .azureOpenAI, .lmStudio, .customOpenAICompatible: return []
+        case .appleOnDevice: return [AppleOnDeviceModel.modelID]
         }
     }
 
     public var requiresAPIKey: Bool {
         switch self {
-        case .ollama, .lmStudio, .customOpenAICompatible: return false
+        case .ollama, .lmStudio, .customOpenAICompatible, .appleOnDevice: return false
         default: return true
         }
     }
 
     /// Yerel sunucular geliştirici kotasını tüketmez.
     public var isLocal: Bool {
-        self == .ollama || self == .lmStudio
+        self == .ollama || self == .lmStudio || self == .appleOnDevice
+    }
+
+    /// Model araç çağırmayı destekliyor mu? (Cihaz üstü modelde Eris araçları kullanılmıyor.)
+    public var supportsToolCalling: Bool {
+        self != .appleOnDevice
     }
 
     /// Model alanı boş bırakılabilir mi (sunucunun yüklü modeli kullanılır).
     public var allowsEmptyModel: Bool {
-        self == .lmStudio
+        self == .lmStudio || self == .appleOnDevice
     }
 
     /// Ortam değişkeni / Info.plist anahtar adları (öncelik sırasıyla).
@@ -165,7 +179,7 @@ public enum AIProviderKind: String, Codable, CaseIterable, Sendable, Identifiabl
         case .together: return ["TOGETHER_API_KEY"]
         case .azureOpenAI: return ["AZURE_OPENAI_API_KEY"]
         case .customOpenAICompatible: return ["ERIS_AI_API_KEY"]
-        case .ollama, .lmStudio: return []
+        case .ollama, .lmStudio, .appleOnDevice: return []
         }
     }
 
@@ -199,7 +213,7 @@ public enum AIProviderKind: String, Codable, CaseIterable, Sendable, Identifiabl
         case .azureOpenAI: return "https://portal.azure.com"
         case .ollama: return "https://ollama.com/download"
         case .lmStudio: return "https://lmstudio.ai"
-        case .customOpenAICompatible: return nil
+        case .customOpenAICompatible, .appleOnDevice: return nil
         }
     }
 }

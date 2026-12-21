@@ -200,6 +200,7 @@ public final class AIProviderStore: ObservableObject, @unchecked Sendable {
     private let environment: [String: String]
     private let infoDictionary: [String: Any]
     private let legacyKeyLookup: @Sendable (AIProviderKind) -> String?
+    private let onDeviceModelAvailable: @Sendable () -> Bool
     private let lock = NSLock()
     private var state: State
 
@@ -210,20 +211,27 @@ public final class AIProviderStore: ObservableObject, @unchecked Sendable {
         secretStore: AISecretStore = KeychainManager.shared,
         environment: [String: String] = ProcessInfo.processInfo.environment,
         infoDictionary: [String: Any] = Bundle.main.infoDictionary ?? [:],
-        legacyKeyLookup: @escaping @Sendable (AIProviderKind) -> String? = AIProviderStore.defaultLegacyKeyLookup
+        legacyKeyLookup: @escaping @Sendable (AIProviderKind) -> String? = AIProviderStore.defaultLegacyKeyLookup,
+        onDeviceModelAvailable: @escaping @Sendable () -> Bool = { AppleOnDeviceModel.isAvailable }
     ) {
         self.defaults = defaults
         self.secretStore = secretStore
         self.environment = environment
         self.infoDictionary = infoDictionary
         self.legacyKeyLookup = legacyKeyLookup
+        self.onDeviceModelAvailable = onDeviceModelAvailable
 
+        let onDevice = onDeviceModelAvailable()
         if let data = defaults.data(forKey: Self.defaultsKey),
-           let decoded = try? JSONDecoder().decode(State.self, from: data),
+           var decoded = try? JSONDecoder().decode(State.self, from: data),
            !decoded.profiles.isEmpty {
+            // Önceki sürümden gelen kullanıcıya cihaz üstü modeli seçenek olarak ekle; etkin profili değiştirme.
+            if onDevice && !decoded.profiles.contains(where: { $0.kind == .appleOnDevice }) {
+                decoded.profiles.append(AIProviderProfile(kind: .appleOnDevice))
+            }
             self.state = decoded
         } else {
-            self.state = Self.makeInitialState(environment: environment, infoDictionary: infoDictionary)
+            self.state = Self.makeInitialState(environment: environment, infoDictionary: infoDictionary, onDeviceAvailable: onDevice)
         }
         self.state = Self.sanitized(state)
     }
@@ -244,9 +252,9 @@ public final class AIProviderStore: ObservableObject, @unchecked Sendable {
 
     // MARK: Başlangıç Durumu
 
-    /// İlk açılışta: Gemini (önceki sürümlerle uyumlu) + ortamda anahtarı bulunan her sağlayıcı.
-    /// ERIS_AI_PROVIDER / ERIS_AI_MODEL / ERIS_AI_BASE_URL ile varsayılan seçilebilir.
-    static func makeInitialState(environment: [String: String], infoDictionary: [String: Any]) -> State {
+    /// İlk açılışta: cihaz üstü model varsa o (Karar 1: anahtarsız varsayılan), ardından Gemini
+    /// ve ortamda anahtarı bulunan her sağlayıcı. ERIS_AI_PROVIDER / ERIS_AI_MODEL / ERIS_AI_BASE_URL ile varsayılan seçilebilir.
+    static func makeInitialState(environment: [String: String], infoDictionary: [String: Any], onDeviceAvailable: Bool = false) -> State {
         func configured(_ name: String) -> String? {
             let value = (environment[name] ?? (infoDictionary[name] as? String))?
                 .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -254,6 +262,9 @@ public final class AIProviderStore: ObservableObject, @unchecked Sendable {
         }
 
         var profiles: [AIProviderProfile] = [AIProviderProfile(kind: .gemini)]
+        if onDeviceAvailable {
+            profiles.insert(AIProviderProfile(kind: .appleOnDevice), at: 0)
+        }
         for kind in AIProviderKind.allCases where kind != .gemini && kind.requiresAPIKey {
             if kind.apiKeyEnvironmentNames.contains(where: { configured($0) != nil }) {
                 profiles.append(AIProviderProfile(kind: kind))
@@ -444,6 +455,9 @@ public final class AIProviderStore: ObservableObject, @unchecked Sendable {
 
     /// Profil gönderime hazır mı? (anahtar + model)
     public func readiness(of profile: AIProviderProfile) -> (ready: Bool, issue: String?) {
+        if profile.kind == .appleOnDevice {
+            return onDeviceModelAvailable() ? (true, nil) : (false, AppleOnDeviceModel.unavailableReason)
+        }
         let key = resolveAPIKey(for: profile)
         if !key.isUsable {
             return (false, "API anahtarı eksik")

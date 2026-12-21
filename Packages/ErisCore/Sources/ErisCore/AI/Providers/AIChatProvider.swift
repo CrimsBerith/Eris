@@ -54,6 +54,8 @@ public enum AIProviderFactory {
             return AnthropicProvider(endpoint: endpoint, transport: transport)
         case .openAICompatible:
             return OpenAICompatibleProvider(endpoint: endpoint, transport: transport)
+        case .appleOnDevice:
+            return AppleOnDeviceProvider(endpoint: endpoint)
         }
     }
 }
