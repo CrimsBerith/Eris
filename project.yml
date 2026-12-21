@@ -34,6 +34,9 @@ targets:
         buildPhase: resources
       - path: Shared/Localizable.xcstrings
         buildPhase: resources
+      - path: Shared/AppShortcuts.xcstrings
+        buildPhase: resources
+      - path: Shared/ErisAppIntents.swift
     dependencies:
       - package: ErisCore
     settings:
@@ -64,6 +67,9 @@ targets:
         buildPhase: resources
       - path: Shared/Localizable.xcstrings
         buildPhase: resources
+      - path: Shared/AppShortcuts.xcstrings
+        buildPhase: resources
+      - path: Shared/ErisAppIntents.swift
     dependencies:
       - package: ErisCore
     settings:

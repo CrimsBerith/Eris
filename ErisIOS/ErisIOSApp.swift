@@ -15,6 +15,14 @@ struct ErisIOSApp: App {
                     OnboardingView(isPresented: $appState.showOnboarding)
                 }
                 .erisLocale()
+                .onReceive(ErisIntentRouter.shared.$pendingAction.compactMap { $0 }) { _ in
+                    guard let action = ErisIntentRouter.shared.consume() else { return }
+                    appState.selectedTab = .chat
+                    switch action {
+                    case .morningBriefing: appState.playMorningBriefing()
+                    case .startListening: appState.startListening()
+                    }
+                }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { ErisVaultLock.shared.lock() }

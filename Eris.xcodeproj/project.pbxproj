@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C9D0E1F2A3B4C5D6E7F8A9B0 /* ErisAppIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7B8C9D0E1F2A3B4C5D6E7F8 /* ErisAppIntents.swift */; };
+		D0E1F2A3B4C5D6E7F8A9B0C1 /* ErisAppIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7B8C9D0E1F2A3B4C5D6E7F8 /* ErisAppIntents.swift */; };
+		E1F2A3B4C5D6E7F8A9B0C1D2 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B8C9D0E1F2A3B4C5D6E7F8A9 /* AppShortcuts.xcstrings */; };
+		F2A3B4C5D6E7F8A9B0C1D2E3 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B8C9D0E1F2A3B4C5D6E7F8A9 /* AppShortcuts.xcstrings */; };
 		E5F6A7B8C9D0E1F2A3B4C5D6 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C3D4E5F6A7B8C9D0E1F2A3B4 /* Localizable.xcstrings */; };
 		F6A7B8C9D0E1F2A3B4C5D6E7 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C3D4E5F6A7B8C9D0E1F2A3B4 /* Localizable.xcstrings */; };
 		13A8D96966BD08AA36498344 /* ErisCore in Frameworks */ = {isa = PBXBuildFile; productRef = EB1ED390E6697F24E39E763B /* ErisCore */; };
@@ -31,6 +35,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A7B8C9D0E1F2A3B4C5D6E7F8 /* ErisAppIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErisAppIntents.swift; sourceTree = "<group>"; };
+		B8C9D0E1F2A3B4C5D6E7F8A9 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		C3D4E5F6A7B8C9D0E1F2A3B4 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		11877A38A49777AE129FE60C /* ErisMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ErisMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13BE330CA8BBB2B43FC6846E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -78,6 +84,8 @@
 			isa = PBXGroup;
 			children = (
 				C3D4E5F6A7B8C9D0E1F2A3B4 /* Localizable.xcstrings */,
+				A7B8C9D0E1F2A3B4C5D6E7F8 /* ErisAppIntents.swift */,
+				B8C9D0E1F2A3B4C5D6E7F8A9 /* AppShortcuts.xcstrings */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -259,6 +267,7 @@
 				820DACD3163FE3DB201B3EE7 /* Assets.xcassets in Resources */,
 				46B6A4C7B4052409EC5B6993 /* PrivacyInfo.xcprivacy in Resources */,
 				E5F6A7B8C9D0E1F2A3B4C5D6 /* Localizable.xcstrings in Resources */,
+				F2A3B4C5D6E7F8A9B0C1D2E3 /* AppShortcuts.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -269,6 +278,7 @@
 				FD2767ECAE4A8E85938C5975 /* Assets.xcassets in Resources */,
 				CE7616B6D46DDF83D92D4065 /* PrivacyInfo.xcprivacy in Resources */,
 				F6A7B8C9D0E1F2A3B4C5D6E7 /* Localizable.xcstrings in Resources */,
+				E1F2A3B4C5D6E7F8A9B0C1D2 /* AppShortcuts.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -286,6 +296,7 @@
 				F7108AC01F62AF3197C12FCC /* MacVaultSheetView.swift in Sources */,
 				FD997E6C3E65658EB03C1661 /* MainWindowView.swift in Sources */,
 				A1E2B3C4D5E6F7A8B9C0D1E2 /* ErisGlobalHotKey.swift in Sources */,
+				C9D0E1F2A3B4C5D6E7F8A9B0 /* ErisAppIntents.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -299,6 +310,7 @@
 				CC0096C5BEDA456A4A9E9174 /* IOSMemoryView.swift in Sources */,
 				F57065D6BFC13F26DAC6D668 /* IOSSettingsView.swift in Sources */,
 				CAD84CA28B1F777D1567A840 /* IOSWidgetsDashboardView.swift in Sources */,
+				D0E1F2A3B4C5D6E7F8A9B0C1 /* ErisAppIntents.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
