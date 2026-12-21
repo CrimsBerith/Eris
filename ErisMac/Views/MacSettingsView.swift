@@ -13,6 +13,15 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     case modelApi = "Yapay Zekâ & Model"
     
     var id: String { rawValue }
+    
+    var icon: String {
+        switch self {
+        case .general: return "gearshape"
+        case .widgets: return "square.grid.2x2"
+        case .agentPersona: return "person.crop.circle.badge.questionmark"
+        case .modelApi: return "cpu"
+        }
+    }
 }
 
 struct SettingsView: View {
@@ -20,32 +29,19 @@ struct SettingsView: View {
     @State private var selectedTab: SettingsTab = .general
     
     var body: some View {
-        VStack(spacing: 0) {
-            Picker("", selection: $selectedTab) {
-                ForEach(SettingsTab.allCases) { tab in
-                    Text(tab.rawValue).tag(tab)
-                }
-            }
-            .pickerStyle(.segmented)
-            .padding(.horizontal, 20)
-            .padding(.top, 16)
-            .padding(.bottom, 12)
-            
-            Divider()
-            
-            Group {
-                switch selectedTab {
-                case .general:
-                    GeneralSettingsTab(appState: appState)
-                case .widgets:
-                    MacWidgetsSettingsTab()
-                case .agentPersona:
-                    AgentPersonaSettingsTab()
-                case .modelApi:
-                    ModelApiSettingsTab(appState: appState)
-                }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        TabView(selection: $selectedTab) {
+            GeneralSettingsTab(appState: appState)
+                .tabItem { Label(SettingsTab.general.rawValue, systemImage: SettingsTab.general.icon) }
+                .tag(SettingsTab.general)
+            MacWidgetsSettingsTab()
+                .tabItem { Label(SettingsTab.widgets.rawValue, systemImage: SettingsTab.widgets.icon) }
+                .tag(SettingsTab.widgets)
+            AgentPersonaSettingsTab()
+                .tabItem { Label(SettingsTab.agentPersona.rawValue, systemImage: SettingsTab.agentPersona.icon) }
+                .tag(SettingsTab.agentPersona)
+            ModelApiSettingsTab(appState: appState)
+                .tabItem { Label(SettingsTab.modelApi.rawValue, systemImage: SettingsTab.modelApi.icon) }
+                .tag(SettingsTab.modelApi)
         }
         .frame(width: 620, height: 570)
     }
