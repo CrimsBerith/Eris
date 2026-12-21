@@ -127,14 +127,14 @@ final class ErisCapabilitiesAndStorageTests: XCTestCase {
         }
     }
     
-    // MARK: - 4. 12-Language Manager & Localization
-    func test12LanguageSwitchingAndL10n() {
+    // MARK: - 4. Language Manager & Localization (TR + EN)
+    func testLanguageSwitchingAndL10n() {
         let manager = ErisLanguageManager.shared
         let originalLang = manager.currentLanguage
         
-        // Test switching across all 12 languages
+        // v1.0: Türkçe + İngilizce
         let allLanguages = ErisLanguage.allCases
-        XCTAssertEqual(allLanguages.count, 12, "Must support all 12 world languages")
+        XCTAssertEqual(Set(allLanguages), [.english, .turkish], "v1.0 supports Turkish and English")
         
         for lang in allLanguages {
             manager.setLanguage(lang)

@@ -32,6 +32,8 @@ targets:
         buildPhase: resources
       - path: ErisMac/Resources/PrivacyInfo.xcprivacy
         buildPhase: resources
+      - path: Shared/Localizable.xcstrings
+        buildPhase: resources
     dependencies:
       - package: ErisCore
     settings:
@@ -58,6 +60,8 @@ targets:
       - path: ErisIOS/Resources/Assets.xcassets
         buildPhase: resources
       - path: ErisIOS/Resources/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: Shared/Localizable.xcstrings
         buildPhase: resources
     dependencies:
       - package: ErisCore

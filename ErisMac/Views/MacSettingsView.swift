@@ -53,7 +53,7 @@ struct GeneralSettingsTab: View {
     
     var body: some View {
         Form {
-            Section(header: Text("Dünya Dilleri & Ses / Languages").font(.headline)) {
+            Section(header: Text("Dil & Ses").font(.headline)) {
                 Picker("Aktif Dil:", selection: Binding(
                     get: { ErisLanguageManager.shared.currentLanguage },
                     set: { newLang in
@@ -74,7 +74,7 @@ struct GeneralSettingsTab: View {
                 }
                 .pickerStyle(.menu)
                 
-                Text("Eris; İngilizce (Global Core), Türkçe (Native) dahil 12 dünya dilinde akıcı konuşur, ses tonlarını ve sistem talimatlarını seçilen dile göre uyarlar.")
+                Text("Eris arayüzü Türkçe ve İngilizce destekler; ses tonu ve sistem talimatları seçilen dile göre uyarlanır.")
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
