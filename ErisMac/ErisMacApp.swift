@@ -23,6 +23,13 @@ struct ErisMacApp: App {
                     appState.setupGlobalShortcuts()
                 }
                 .erisLocale()
+                .onReceive(ErisIntentRouter.shared.$pendingAction.compactMap { $0 }) { _ in
+                    guard let action = ErisIntentRouter.shared.consume() else { return }
+                    switch action {
+                    case .morningBriefing: appState.playMorningBriefing()
+                    case .startListening: appState.startListening()
+                    }
+                }
         }
         .commands {
             ErisMacCommands(appState: appState)

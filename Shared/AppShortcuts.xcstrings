@@ -1,0 +1,102 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Ask ${applicationName}" : {
+      "localizations" : {
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}'e sor"
+            ]
+          }
+        }
+      }
+    },
+    "Ask ${applicationName} a question" : {
+      "localizations" : {
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}'e bir şey sor"
+            ]
+          }
+        }
+      }
+    },
+    "Add a note in ${applicationName}" : {
+      "localizations" : {
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}'e not ekle"
+            ]
+          }
+        }
+      }
+    },
+    "Save a note to ${applicationName}" : {
+      "localizations" : {
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} notlarına kaydet"
+            ]
+          }
+        }
+      }
+    },
+    "Play my ${applicationName} briefing" : {
+      "localizations" : {
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} brifingimi oku"
+            ]
+          }
+        }
+      }
+    },
+    "${applicationName} morning briefing" : {
+      "localizations" : {
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} sabah brifingi"
+            ]
+          }
+        }
+      }
+    },
+    "Talk to ${applicationName}" : {
+      "localizations" : {
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} ile konuş"
+            ]
+          }
+        }
+      }
+    },
+    "Start ${applicationName}" : {
+      "localizations" : {
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}'i başlat"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

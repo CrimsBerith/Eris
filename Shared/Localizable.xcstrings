@@ -1157,6 +1157,23 @@
         }
       }
     },
+    "Bu soru bir bulut sağlayıcısına gidecek. Önce Eris'i açıp veri gönderimine onay ver.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This question would go to a cloud provider. Open Eris first and allow sending your data."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu soru bir bulut sağlayıcısına gidecek. Önce Eris'i açıp veri gönderimine onay ver."
+          }
+        }
+      }
+    },
     "Bugün 3 toplantı, Nişantaşı kumaş seçimi ve seyir planlaması var.": {
       "extractionState": "manual",
       "localizations": {
@@ -1803,6 +1820,108 @@
         }
       }
     },
+    "Eris ile konuş": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talk to Eris"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris ile konuş"
+          }
+        }
+      }
+    },
+    "Eris'e ${question} sor": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask Eris ${question}"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris'e ${question} sor"
+          }
+        }
+      }
+    },
+    "Eris'e ${text} notunu ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add ${text} to Eris notes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris'e ${text} notunu ekle"
+          }
+        }
+      }
+    },
+    "Eris'e bir soru sorar ve yanıtını gösterir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asks Eris a question and shows the answer."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris'e bir soru sorar ve yanıtını gösterir."
+          }
+        }
+      }
+    },
+    "Eris'e not ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a Note to Eris"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris'e not ekle"
+          }
+        }
+      }
+    },
+    "Eris'e sor": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask Eris"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris'e sor"
+          }
+        }
+      }
+    },
     "Eris'e sor…": {
       "extractionState": "manual",
       "localizations": {
@@ -1820,6 +1939,40 @@
         }
       }
     },
+    "Eris'i açar ve dinlemeye başlar.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens Eris and starts listening."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris'i açar ve dinlemeye başlar."
+          }
+        }
+      }
+    },
+    "Eris'i açar ve günün brifingini sesli okur.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens Eris and reads today's briefing aloud."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris'i açar ve günün brifingini sesli okur."
+          }
+        }
+      }
+    },
     "Eris'in her zaman uygulamasını istediğiniz küresel özel tarz ve davranış kuralları:": {
       "extractionState": "manual",
       "localizations": {
@@ -1833,6 +1986,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eris'in her zaman uygulamasını istediğiniz küresel özel tarz ve davranış kuralları:"
+          }
+        }
+      }
+    },
+    "Eris'te henüz bir yapay zekâ sağlayıcısı hazır değil. Uygulamayı açıp Ayarlar'dan bir sağlayıcı seç.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No AI provider is ready in Eris yet. Open the app and choose one in Settings."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris'te henüz bir yapay zekâ sağlayıcısı hazır değil. Uygulamayı açıp Ayarlar'dan bir sağlayıcı seç."
           }
         }
       }
@@ -3350,6 +3520,23 @@
         }
       }
     },
+    "Not": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not"
+          }
+        }
+      }
+    },
     "Not Başlığı & Kategori": {
       "extractionState": "manual",
       "localizations": {
@@ -3380,6 +3567,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not başlığı..."
+          }
+        }
+      }
+    },
+    "Not boş görünüyor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The note looks empty."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not boş görünüyor."
           }
         }
       }
@@ -3448,6 +3652,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notlarda, etiketlerde veya dosyalarda ara..."
+          }
+        }
+      }
+    },
+    "Notlarına ekledim.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added to your notes."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlarına ekledim."
           }
         }
       }
@@ -3996,6 +4217,23 @@
         }
       }
     },
+    "Sabah brifingini dinle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play Morning Briefing"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sabah brifingini dinle"
+          }
+        }
+      }
+    },
     "Sabitle": {
       "extractionState": "manual",
       "localizations": {
@@ -4387,6 +4625,40 @@
         }
       }
     },
+    "Soru": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Question"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soru"
+          }
+        }
+      }
+    },
+    "Soruyu duyamadım.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I didn't catch the question."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soruyu duyamadım."
+          }
+        }
+      }
+    },
     "Stüdyo Kalitesinde İnsan Sesi (OpenAI TTS):": {
       "extractionState": "manual",
       "localizations": {
@@ -4434,6 +4706,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "SÜRE TAKİBİ • YAKLAŞAN BİTİŞLER"
+          }
+        }
+      }
+    },
+    "Söylediğin ya da yazdığın metni Eris'in notlarına kaydeder.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saves what you say or type to your Eris notes."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Söylediğin ya da yazdığın metni Eris'in notlarına kaydeder."
           }
         }
       }
