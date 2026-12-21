@@ -53,6 +53,7 @@ struct SettingsView: View {
 
 struct GeneralSettingsTab: View {
     @ObservedObject var appState: ErisMacState
+    @State private var hotKeyPreset: ErisHotKeyPreset = .current
     
     var body: some View {
         Form {
@@ -115,7 +116,17 @@ struct GeneralSettingsTab: View {
             Section(header: Text("Etkileşim & Dinleme").font(.headline)) {
                 Toggle("'Hey Eris' Dinleme (Wake Word)", isOn: $appState.wakeWordEnabled)
                 
-                Text("Global Kısayol: ⌘ + ⇧ + E ile her zaman sesli görüşmeyi açıp kapatabilirsiniz.")
+                Picker("Global kısayol:", selection: $hotKeyPreset) {
+                    ForEach(ErisHotKeyPreset.allCases) { preset in
+                        Text(preset.symbol).tag(preset)
+                    }
+                }
+                .onChange(of: hotKeyPreset) { _, preset in
+                    ErisHotKeyPreset.current = preset
+                    ErisGlobalHotKey.shared.apply(preset)
+                }
+                
+                Text("Bu kısayol Eris arka plandayken de sesli görüşmeyi açıp kapatır. Uygulama içindeyken Eris menüsündeki ⌘⇧E de çalışır.")
                     .font(.caption2)
                     .foregroundColor(ErisTheme.coldGray)
             }

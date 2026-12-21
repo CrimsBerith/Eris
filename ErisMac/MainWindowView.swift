@@ -397,8 +397,7 @@ struct MainWindowView: View {
                             .foregroundColor(ErisTheme.bronzeHighlight)
                     }
                     .buttonStyle(.plain)
-                    .help("Yanıtı durdur")
-                    .keyboardShortcut(".", modifiers: .command)
+                    .help("Yanıtı durdur (⌘.)")
                 } else {
                     Button(action: {
                         appState.sendUserMessage(appState.inputText)
