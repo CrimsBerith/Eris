@@ -37,6 +37,7 @@ targets:
       - path: Shared/AppShortcuts.xcstrings
         buildPhase: resources
       - path: Shared/ErisAppIntents.swift
+      - path: Shared/ErisConversationListView.swift
     dependencies:
       - package: ErisCore
     settings:
@@ -70,6 +71,7 @@ targets:
       - path: Shared/AppShortcuts.xcstrings
         buildPhase: resources
       - path: Shared/ErisAppIntents.swift
+      - path: Shared/ErisConversationListView.swift
     dependencies:
       - package: ErisCore
     settings:

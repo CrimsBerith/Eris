@@ -579,6 +579,23 @@
         }
       }
     },
+    "Açık sohbet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current chat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık sohbet"
+          }
+        }
+      }
+    },
     "BAĞLI DOSYA ADI (İSTEĞE BAĞLI)": {
       "extractionState": "manual",
       "localizations": {
@@ -1170,6 +1187,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu soru bir bulut sağlayıcısına gidecek. Önce Eris'i açıp veri gönderimine onay ver."
+          }
+        }
+      }
+    },
+    "Bugün": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün"
           }
         }
       }
@@ -1833,6 +1867,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eris ile konuş"
+          }
+        }
+      }
+    },
+    "Eris ile yazıştığın sohbetler burada listelenir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your chats with Eris will appear here."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eris ile yazıştığın sohbetler burada listelenir."
           }
         }
       }
@@ -2721,6 +2772,23 @@
         }
       }
     },
+    "Henüz sohbet yok": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No chats yet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz sohbet yok"
+          }
+        }
+      }
+    },
     "Henüz tasarım fikri kaydedilmedi. 'Elimde şöyle bir drape fikri var' diyerek beyin fırtınası yapabilirsin.": {
       "extractionState": "manual",
       "localizations": {
@@ -2959,6 +3027,23 @@
         }
       }
     },
+    "Kasa": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vault"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kasa"
+          }
+        }
+      }
+    },
     "Kasa (%lld)": {
       "extractionState": "manual",
       "localizations": {
@@ -3040,6 +3125,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaynak: %@"
+          }
+        }
+      }
+    },
+    "Kayıtlı sohbetleri listeler ve aramayı açar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lists saved chats and lets you search them"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı sohbetleri listeler ve aramayı açar"
           }
         }
       }
@@ -3227,6 +3329,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Liste Başlığı (Örn: Paris Moda Haftası)"
+          }
+        }
+      }
+    },
+    "Listeler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lists"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listeler"
           }
         }
       }
@@ -4553,6 +4672,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "Simge Seçimi"
+          }
+        }
+      }
+    },
+    "Sohbet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbet"
+          }
+        }
+      }
+    },
+    "Sohbeti açar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the chat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbeti açar"
+          }
+        }
+      }
+    },
+    "Sohbetler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chats"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbetler"
+          }
+        }
+      }
+    },
+    "Sohbetlerde ara": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search chats"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbetlerde ara"
           }
         }
       }

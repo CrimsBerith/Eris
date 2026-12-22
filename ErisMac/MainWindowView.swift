@@ -11,13 +11,14 @@ enum MacSidebarTab: String, CaseIterable, Identifiable {
 
 /// Ana pencerenin kenar çubuğu bölümleri.
 enum MacSection: String, CaseIterable, Identifiable, Hashable {
-    case chat, today, vault, lists
+    case chat, history, today, vault, lists
     
     var id: String { rawValue }
     
-    var title: String {
+    var title: LocalizedStringKey {
         switch self {
         case .chat: return "Sohbet"
+        case .history: return "Sohbetler"
         case .today: return "Bugün"
         case .vault: return "Kasa"
         case .lists: return "Listeler"
@@ -27,6 +28,7 @@ enum MacSection: String, CaseIterable, Identifiable, Hashable {
     var icon: String {
         switch self {
         case .chat: return "bubble.left.and.bubble.right"
+        case .history: return "clock.arrow.circlepath"
         case .today: return "sun.max"
         case .vault: return "brain.head.profile"
         case .lists: return "checklist.checked"
@@ -96,6 +98,10 @@ struct MainWindowView: View {
                     contextPanel
                         .inspectorColumnWidth(min: 240, ideal: 280, max: 360)
                 }
+        case .history:
+            ErisConversationListView(session: appState) {
+                selection = .chat
+            }
         case .today:
             contextPanel
         case .vault:
