@@ -15,6 +15,7 @@ struct IOSChatView: View {
     @State private var showSaveToast: Bool = false
     @State private var lastSavedCategory: MemoryCategory = .document
     @State private var showQuickActionMenu: Bool = false
+    @State private var showConversations: Bool = false
     
     var body: some View {
         VStack(spacing: 0) {
@@ -92,6 +93,22 @@ struct IOSChatView: View {
                 }
                 .buttonStyle(.plain)
                 
+                // Sohbet listesi ve arama
+                Button(action: {
+                    ErisHaptics.light()
+                    showConversations = true
+                }) {
+                    Image(systemName: "clock.arrow.circlepath")
+                        .font(.caption.weight(.bold))
+                        .foregroundColor(ErisTheme.bronzeHighlight)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 6)
+                        .background(Capsule().fill(ErisTheme.ink.opacity(0.06)))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Sohbetler"))
+                .accessibilityHint(Text("Kayıtlı sohbetleri listeler ve aramayı açar"))
+
                 // Yeni Sohbet Butonu (Yalnızca mesaj varken gösterilir)
                 if appState.messages.count > 1 {
                     Button(action: {
@@ -370,6 +387,28 @@ struct IOSChatView: View {
             .padding(.horizontal, 14)
             .padding(.bottom, 12)
             .animation(.easeOut(duration: 0.22), value: isInputFocused)
+        }
+        .sheet(isPresented: $showConversations) {
+            NavigationStack {
+                ErisConversationListView(session: appState) {
+                    showConversations = false
+                }
+                .navigationTitle("Sohbetler")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Kapat") { showConversations = false }
+                    }
+                    ToolbarItem(placement: .primaryAction) {
+                        Button {
+                            appState.startNewConversation()
+                            showConversations = false
+                        } label: {
+                            Label("Yeni Sohbet", systemImage: "square.and.pencil")
+                        }
+                    }
+                }
+            }
         }
         .sheet(isPresented: $showAgentPicker) {
             IOSAgentQuickSwitcherView {

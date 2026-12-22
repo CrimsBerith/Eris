@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		527165DA4014482453BD726F /* ErisConversationListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 625BEDA42D5911CB226D1C50 /* ErisConversationListView.swift */; };
+		379AD0C59C681BEA8B670406 /* ErisConversationListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 625BEDA42D5911CB226D1C50 /* ErisConversationListView.swift */; };
 		C9D0E1F2A3B4C5D6E7F8A9B0 /* ErisAppIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7B8C9D0E1F2A3B4C5D6E7F8 /* ErisAppIntents.swift */; };
 		D0E1F2A3B4C5D6E7F8A9B0C1 /* ErisAppIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7B8C9D0E1F2A3B4C5D6E7F8 /* ErisAppIntents.swift */; };
 		E1F2A3B4C5D6E7F8A9B0C1D2 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B8C9D0E1F2A3B4C5D6E7F8A9 /* AppShortcuts.xcstrings */; };
@@ -35,6 +37,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		625BEDA42D5911CB226D1C50 /* ErisConversationListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErisConversationListView.swift; sourceTree = "<group>"; };
 		A7B8C9D0E1F2A3B4C5D6E7F8 /* ErisAppIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErisAppIntents.swift; sourceTree = "<group>"; };
 		B8C9D0E1F2A3B4C5D6E7F8A9 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		C3D4E5F6A7B8C9D0E1F2A3B4 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -85,6 +88,7 @@
 			children = (
 				C3D4E5F6A7B8C9D0E1F2A3B4 /* Localizable.xcstrings */,
 				A7B8C9D0E1F2A3B4C5D6E7F8 /* ErisAppIntents.swift */,
+				625BEDA42D5911CB226D1C50 /* ErisConversationListView.swift */,
 				B8C9D0E1F2A3B4C5D6E7F8A9 /* AppShortcuts.xcstrings */,
 			);
 			path = Shared;
@@ -297,6 +301,7 @@
 				FD997E6C3E65658EB03C1661 /* MainWindowView.swift in Sources */,
 				A1E2B3C4D5E6F7A8B9C0D1E2 /* ErisGlobalHotKey.swift in Sources */,
 				C9D0E1F2A3B4C5D6E7F8A9B0 /* ErisAppIntents.swift in Sources */,
+				527165DA4014482453BD726F /* ErisConversationListView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -311,6 +316,7 @@
 				F57065D6BFC13F26DAC6D668 /* IOSSettingsView.swift in Sources */,
 				CAD84CA28B1F777D1567A840 /* IOSWidgetsDashboardView.swift in Sources */,
 				D0E1F2A3B4C5D6E7F8A9B0C1 /* ErisAppIntents.swift in Sources */,
+				379AD0C59C681BEA8B670406 /* ErisConversationListView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
