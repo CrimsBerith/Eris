@@ -38,20 +38,38 @@ open class ErisChatSession: ObservableObject {
 
     private var generationTask: Task<Void, Never>?
     private var saveTask: Task<Void, Never>?
-    private let chatStore: ErisChatStore
+    private let conversationStore: ErisConversationStore
+    /// Açık sohbetin kimliği.
+    @Published public private(set) var currentConversationID = UUID()
+    private var currentConversationCreatedAt = Date()
+    /// Kayıtlı sohbetlerin özetleri, en son konuşulan önce.
+    @Published public private(set) var conversations: [ErisConversationSummary] = []
+    /// Açık sohbette henüz diske yazılmamış değişiklik var mı.
+    private var hasUnsavedChanges = false
     /// Sohbetin diske yazılıp yazılmayacağı (ekran görüntüsü örnek verisinde kapatılır).
     public var persistsChat: Bool = true
     /// Yapay zekâya araç (not kaydet, takvime ekle, listeleri göster…) verilsin mi.
     public var chatToolsEnabled: Bool = true
 
     /// Yeni ya da temizlenmiş sohbetin ilk mesajı.
-    public static let greeting = "Eris hazır. Dinliyorum."
+    public static let greeting = ErisConversation.greeting
 
-    public init(chatStore: ErisChatStore = .shared) {
-        self.chatStore = chatStore
+    /// - Parameters:
+    ///   - chatStore: Eski tek dosyalık geçmiş; varsa ilk açılışta bir sohbete taşınır.
+    ///   - conversationStore: Sohbet listesinin saklandığı yer.
+    public init(chatStore: ErisChatStore = .shared, conversationStore: ErisConversationStore = .shared) {
+        self.conversationStore = conversationStore
         self.memories = ErisMemoryDatabase.shared.getAllMemories()
-        let saved = chatStore.load()
-        self.messages = saved.isEmpty ? [Message(role: .assistant, content: Self.greeting)] : saved
+        conversationStore.migrateLegacy(from: chatStore)
+        let saved = conversationStore.loadAll()
+        if let latest = saved.first {
+            self.currentConversationID = latest.id
+            self.currentConversationCreatedAt = latest.createdAt
+            self.messages = latest.messages
+        } else {
+            self.messages = [Message(role: .assistant, content: Self.greeting)]
+        }
+        self.conversations = saved.map(ErisConversationSummary.init)
         setupVoiceCallbacks()
         MorningBriefingService.shared.scheduleDailyBriefing()
 
@@ -68,16 +86,115 @@ open class ErisChatSession: ObservableObject {
     /// Akış sırasında her harfte diske yazmamak için kısa bir gecikmeyle kaydeder.
     private func scheduleSave() {
         guard persistsChat else { return }
+        hasUnsavedChanges = true
         saveTask?.cancel()
-        let snapshot = messages
-        let store = chatStore
-        saveTask = Task {
+        saveTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: 600_000_000)
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled, let self else { return }
+            let conversation = self.currentConversation
+            let store = self.conversationStore
+            self.hasUnsavedChanges = false
             await Task.detached(priority: .utility) {
-                store.save(snapshot)
+                store.save(conversation)
             }.value
+            self.upsertSummary(conversation)
         }
+    }
+
+    private var currentConversation: ErisConversation {
+        ErisConversation(id: currentConversationID, createdAt: currentConversationCreatedAt, messages: messages)
+    }
+
+    /// Bekleyen kaydı hemen yazar (sohbet değiştirmeden ya da aramadan önce).
+    private func flushPendingSave() {
+        saveTask?.cancel()
+        saveTask = nil
+        guard persistsChat, hasUnsavedChanges else { return }
+        hasUnsavedChanges = false
+        let conversation = currentConversation
+        conversationStore.save(conversation)
+        upsertSummary(conversation)
+    }
+
+    /// Listedeki özeti diski yeniden okumadan günceller.
+    private func upsertSummary(_ conversation: ErisConversation) {
+        guard conversation.hasUserMessage else { return }
+        var titled = conversation
+        if titled.title.isEmpty {
+            titled.title = ErisConversation.makeTitle(from: conversation.messages)
+        }
+        var list = conversations.filter { $0.id != conversation.id }
+        list.append(ErisConversationSummary(titled))
+        list.sort { $0.updatedAt > $1.updatedAt }
+        conversations = Array(list.prefix(conversationStore.maxConversations))
+    }
+
+    /// Kayıtlı sohbet listesini diskten yeniden okur.
+    public func refreshConversations() {
+        flushPendingSave()
+        conversations = conversationStore.summaries()
+    }
+
+    /// Başlıkta ya da mesajlarda arar; büyük/küçük harf ve Türkçe karakter farkını yok sayar.
+    public func searchConversations(_ query: String) -> [ErisConversationSearchHit] {
+        flushPendingSave()
+        return conversationStore.search(query)
+    }
+
+    /// Kayıtlı bir sohbeti açar; açık sohbet kayıtlı kalır.
+    public func openConversation(id: UUID) {
+        guard id != currentConversationID else { return }
+        guard let conversation = conversationStore.load(id: id) else {
+            conversations.removeAll { $0.id == id }
+            return
+        }
+        resetTransientState()
+        flushPendingSave()
+        withAnimation(.easeInOut(duration: 0.25)) {
+            show(conversation)
+        }
+    }
+
+    /// Yeni, boş bir sohbet başlatır; önceki sohbet listede kalır.
+    public func startNewConversation() {
+        resetTransientState()
+        flushPendingSave()
+        withAnimation(.easeInOut(duration: 0.25)) {
+            show(ErisConversation(messages: [Message(role: .assistant, content: Self.greeting)]))
+        }
+    }
+
+    /// Sohbeti siler. Açık olan silinirse yeni bir sohbet başlar.
+    public func deleteConversation(id: UUID) {
+        if id == currentConversationID {
+            resetTransientState()
+            saveTask?.cancel()
+            saveTask = nil
+            hasUnsavedChanges = false
+            conversationStore.delete(id: id)
+            withAnimation(.easeInOut(duration: 0.25)) {
+                show(ErisConversation(messages: [Message(role: .assistant, content: Self.greeting)]))
+            }
+        } else {
+            conversationStore.delete(id: id)
+        }
+        conversations.removeAll { $0.id == id }
+    }
+
+    private func resetTransientState() {
+        stopGenerating()
+        ErisSpeaker.shared.stopSpeaking()
+        isSpeaking = false
+        pendingApproval = nil
+        aiConsentRequest = nil
+        inputText = ""
+    }
+
+    private func show(_ conversation: ErisConversation) {
+        currentConversationID = conversation.id
+        currentConversationCreatedAt = conversation.createdAt
+        messages = conversation.messages
+        hasUnsavedChanges = false
     }
 
     // MARK: - Ses
@@ -217,16 +334,9 @@ open class ErisChatSession: ObservableObject {
         speak(briefing)
     }
 
+    /// Yeni sohbet başlatır; eski sohbet silinmez, sohbet listesinde kalır.
     public func clearChat() {
-        stopGenerating()
-        ErisSpeaker.shared.stopSpeaking()
-        isSpeaking = false
-        withAnimation(.easeInOut(duration: 0.25)) {
-            messages = [Message(role: .assistant, content: Self.greeting)]
-            pendingApproval = nil
-            aiConsentRequest = nil
-            inputText = ""
-        }
+        startNewConversation()
     }
 
     public func sendUserMessage(_ text: String) {
